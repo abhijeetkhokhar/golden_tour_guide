@@ -1,0 +1,44 @@
+import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, Phone } from "lucide-react";
+import logo from "@/assets/golden-logo.png.asset.json";
+
+export function Footer() {
+  return (
+    <footer className="relative border-t border-white/10 bg-navy-deep/60">
+      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <Link to="/" className="flex items-center gap-3">
+            <img src={logo.url} alt="Golden Tour Guide" width={48} height={48} className="h-12 w-auto" />
+            <span className="font-display text-xl text-gold">Golden Tour Guide</span>
+          </Link>
+          <p className="mt-4 max-w-md text-sm text-muted-foreground">
+            An award-winning travel agency providing certified guided tours, private excursions and small-group experiences across Spain.
+          </p>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold tracking-widest text-gold uppercase">Company</h4>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/about" className="hover:text-gold transition">About us</Link></li>
+            <li><Link to="/contact" className="hover:text-gold transition">Contact us</Link></li>
+            <li><Link to="/affiliate" className="hover:text-gold transition">Join Affiliate</Link></li>
+            <li><Link to="/tours" className="hover:text-gold transition">All Tours</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold tracking-widest text-gold uppercase">Get in touch</h4>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <li className="flex gap-2"><MapPin className="size-4 mt-0.5 text-gold shrink-0" /><span>Calle Rossello 132, 3-1, 08036 Barcelona, Spain</span></li>
+            <li className="flex gap-2"><Mail className="size-4 mt-0.5 text-gold shrink-0" /><a href="mailto:hello@goldentourguide.com" className="hover:text-gold">hello@goldentourguide.com</a></li>
+            <li className="flex gap-2"><Phone className="size-4 mt-0.5 text-gold shrink-0" /><a href="tel:+34623414709" className="hover:text-gold">+34 623 414 709</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 py-5 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Golden Tour Guide S.L. All rights reserved.
+      </div>
+    </footer>
+  );
+}
