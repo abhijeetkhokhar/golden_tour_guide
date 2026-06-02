@@ -8,7 +8,7 @@ import { tours } from "@/data/tours";
 const cities = ["All", "Barcelona", "Madrid"] as const;
 type City = typeof cities[number];
 
-export const Route = createFileRoute("/tours")({
+export const Route = createFileRoute("/tours/")({
   head: () => ({
     meta: [
       { title: "All Tours — Golden Tour Guide" },
