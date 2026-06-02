@@ -148,7 +148,7 @@ function TourDetail() {
             <p className="mt-4 text-muted-foreground leading-relaxed">{tour.description}</p>
             <h3 className="mt-10 text-xl font-display text-gold">Highlights</h3>
             <ul className="mt-4 space-y-3">
-              {tour.highlights.map((h) => (
+              {tour.highlights.map((h: string) => (
                 <li key={h} className="flex gap-3 text-sm">
                   <Check className="size-5 text-gold shrink-0" /> {h}
                 </li>
@@ -160,7 +160,7 @@ function TourDetail() {
             <div className="rounded-2xl border border-white/10 bg-card p-6">
               <h3 className="text-xl font-display text-gold">What's included</h3>
               <ul className="mt-4 space-y-3">
-                {tour.includes.map((i) => (
+                {tour.includes.map((i: string) => (
                   <li key={i} className="flex gap-3 text-sm">
                     <Check className="size-5 text-gold shrink-0" /> {i}
                   </li>
