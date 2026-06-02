@@ -4,11 +4,11 @@ import { motion } from "framer-motion";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CTASection } from "@/components/CTASection";
 import { Reveal } from "@/components/Reveal";
-import { getTourBySlug, tours } from "@/data/tours";
+import { getTourBySlug, tours, type Tour } from "@/data/tours";
 import { TourCard } from "@/components/TourCard";
 
 export const Route = createFileRoute("/tours/$slug")({
-  loader: ({ params }) => {
+  loader: ({ params }): { tour: Tour } => {
     const tour = getTourBySlug(params.slug);
     if (!tour) throw notFound();
     return { tour };
