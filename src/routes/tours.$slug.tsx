@@ -74,64 +74,38 @@ function TourDetail() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy-deep/85 to-background" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 pt-20">
+        <div className="max-w-5xl mx-auto px-6 pt-20">
           <Link to="/tours" className="text-sm text-muted-foreground hover:text-gold">← All tours</Link>
 
-          <div className="mt-6 grid lg:grid-cols-[1.2fr,1fr] gap-12 items-start">
-            <div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-                <div className="flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
-                    <MapPin className="size-3 text-gold" /> {tour.city}
-                  </span>
-                  {tour.award && (
-                    <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-1 text-xs font-semibold">
-                      {tour.award}
-                    </span>
-                  )}
-                </div>
-                <h1 className="mt-5 text-4xl md:text-6xl font-display leading-[1.05]">{tour.title}</h1>
-                <p className="mt-4 text-lg text-foreground/85">{tour.tagline}</p>
-
-                <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
-                  <span className="inline-flex items-center gap-1 text-gold">
-                    <Star className="size-4 fill-gold" /> {tour.rating.toFixed(1)}
-                  </span>
-                  <span>{tour.reviews.toLocaleString()} reviews</span>
-                  <span className="inline-flex items-center gap-1"><Clock className="size-4" /> {tour.duration}</span>
-                  <span className="inline-flex items-center gap-1"><Globe className="size-4" /> {tour.languages.join(", ")}</span>
-                </div>
-              </motion.div>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="mt-6">
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
+                <MapPin className="size-3 text-gold" /> {tour.city}
+              </span>
+              {tour.award && (
+                <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-1 text-xs font-semibold">
+                  {tour.award}
+                </span>
+              )}
             </div>
+            <h1 className="mt-5 text-4xl md:text-6xl font-display leading-[1.05]">{tour.title}</h1>
+            <p className="mt-4 text-lg text-foreground/85">{tour.tagline}</p>
 
-            <motion.aside
-              initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}
-              className="rounded-2xl border border-gold/30 bg-card/90 backdrop-blur p-6 shadow-gold sticky top-28"
-            >
-              <p className="text-sm text-muted-foreground">From</p>
-              <p className="mt-1 text-5xl font-display text-gradient-gold">€{tour.price}</p>
-              <p className="mt-1 text-xs text-muted-foreground">per person · free cancellation</p>
-              <a
-                href={tour.rezdyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-6 py-3.5 font-semibold shadow-gold hover:scale-[1.02] active:scale-95 transition"
-              >
-                Book Now <ArrowUpRight className="size-4" />
-              </a>
-              <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-                <li>✓ Skip the entrance queue</li>
-                <li>✓ Mobile voucher accepted</li>
-                <li>✓ Reserve now, pay later</li>
-              </ul>
-            </motion.aside>
-          </div>
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-1 text-gold">
+                <Star className="size-4 fill-gold" /> {tour.rating.toFixed(1)}
+              </span>
+              <span>{tour.reviews.toLocaleString()} reviews</span>
+              <span className="inline-flex items-center gap-1"><Clock className="size-4" /> {tour.duration}</span>
+              <span className="inline-flex items-center gap-1"><Globe className="size-4" /> {tour.languages.join(", ")}</span>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* IMAGE */}
       <section className="px-6">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="rounded-3xl overflow-hidden border border-white/10 shadow-elegant">
               <img src={tour.image} alt={tour.title} className="w-full h-[60vh] object-cover" />
@@ -173,6 +147,36 @@ function TourDetail() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* BOOK NOW */}
+      <section className="pb-20">
+        <div className="max-w-2xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6 }}
+            className="rounded-2xl border border-gold/30 bg-card/90 backdrop-blur p-8 shadow-gold text-center"
+          >
+            <p className="text-sm text-muted-foreground">From</p>
+            <p className="mt-1 text-5xl font-display text-gradient-gold">€{tour.price}</p>
+            <p className="mt-1 text-xs text-muted-foreground">per person · free cancellation</p>
+            <a
+              href={tour.rezdyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-6 py-3.5 font-semibold shadow-gold hover:scale-[1.02] active:scale-95 transition"
+            >
+              Book Now <ArrowUpRight className="size-4" />
+            </a>
+            <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+              <li>✓ Skip the entrance queue</li>
+              <li>✓ Mobile voucher accepted</li>
+              <li>✓ Reserve now, pay later</li>
+            </ul>
+          </motion.div>
         </div>
       </section>
 
