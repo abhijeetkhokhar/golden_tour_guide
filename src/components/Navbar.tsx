@@ -57,12 +57,6 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
-          <Link
-            to="/tours"
-            className="inline-flex items-center rounded-full bg-gradient-gold text-gold-foreground px-5 py-2 text-sm font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform"
-          >
-            Book Now
-          </Link>
         </nav>
 
         <button
@@ -89,13 +83,6 @@ export function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <Link
-              to="/tours"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex justify-center rounded-full bg-gradient-gold text-gold-foreground px-5 py-3 text-sm font-semibold shadow-gold"
-            >
-              Book Now
-            </Link>
           </nav>
         </div>
       )}
