@@ -44,7 +44,7 @@ export function Navbar() {
             <Link
               key={l.to}
               to={l.to}
-              className="text-sm font-medium text-foreground/80 hover:text-gold transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:scale-x-0 after:origin-left after:bg-gold after:transition-transform hover:after:scale-x-100"
+              className="text-lg font-medium text-foreground/80 hover:text-gold transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:scale-x-0 after:origin-left after:bg-gold after:transition-transform hover:after:scale-x-100"
               activeProps={{ className: "text-gold after:scale-x-100" }}
               activeOptions={{ exact: l.to === "/" }}
             >
