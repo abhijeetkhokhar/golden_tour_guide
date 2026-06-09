@@ -35,7 +35,7 @@ export function Navbar() {
           <img
             src={logo.url}
             alt="Golden Tour Guide"
-            className="h-12 md:h-14 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
+            className="h-16 md:h-20 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
           />
         </Link>
 
