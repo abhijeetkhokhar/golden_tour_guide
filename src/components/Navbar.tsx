@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/golden-logo.png.asset.json";
+import logo from "@/assets/golden-logo-full.png.asset.json";
 
 const links = [
   { to: "/", label: "Home" },
@@ -31,18 +31,12 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link to="/" className="flex items-center group">
           <img
             src={logo.url}
             alt="Golden Tour Guide"
-            width={44}
-            height={44}
-            className="h-11 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
+            className="h-12 md:h-14 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
           />
-          <span className="hidden sm:block font-display text-lg leading-tight">
-            <span className="block text-gold">Golden</span>
-            <span className="block text-xs tracking-[0.3em] text-muted-foreground">TOUR GUIDE</span>
-          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
