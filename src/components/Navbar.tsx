@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/golden-logo-full.png.asset.json";
+import logo from "@/assets/main_logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -26,16 +26,16 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-navy-deep/85 backdrop-blur-md border-b border-white/10 py-3"
-          : "bg-transparent py-5"
+          ? "bg-navy-deep/85 backdrop-blur-md border-b border-white/10 "
+          : "bg-transparent py-0"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-2 flex items-center justify-between">
         <Link to="/" className="flex items-center group">
           <img
-            src={logo.url}
+            src={logo}
             alt="Golden Tour Guide"
-            className="h-16 md:h-20 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
+            className="h-16 md:h-30 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
           />
         </Link>
 
@@ -57,6 +57,7 @@ export function Navbar() {
           className="md:hidden text-foreground p-2"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           {open ? <X /> : <Menu />}
         </button>

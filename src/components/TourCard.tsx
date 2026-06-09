@@ -48,7 +48,10 @@ export function TourCard({ tour, index = 0 }: { tour: Tour; index?: number }) {
             <span>·</span>
             <span>{tour.reviews.toLocaleString()} reviews</span>
             <span>·</span>
-            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{tour.duration}</span>
+            <span className="inline-flex items-center gap-1">
+              <Clock className="size-3.5" />
+              {tour.duration}
+            </span>
           </div>
           <h3 className="mt-3 text-xl font-display leading-tight group-hover:text-gold transition-colors">
             {tour.shortTitle}

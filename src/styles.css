@@ -1,6 +1,5 @@
 @import "tailwindcss" source(none);
 @source "../src";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -46,10 +45,10 @@
   --radius: 0.75rem;
 
   /* Brand */
-  --brand-gold: oklch(0.82 0.16 80);          /* #F5A623-ish */
+  --brand-gold: oklch(0.82 0.16 80); /* #F5A623-ish */
   --brand-gold-foreground: oklch(0.18 0.04 265);
-  --brand-navy: oklch(0.28 0.12 265);          /* #1E3A8A-ish */
-  --brand-navy-deep: oklch(0.16 0.07 265);     /* deep base */
+  --brand-navy: oklch(0.28 0.12 265); /* #1E3A8A-ish */
+  --brand-navy-deep: oklch(0.16 0.07 265); /* deep base */
   --brand-navy-soft: oklch(0.22 0.09 265);
 
   /* Dark-by-default surface palette */
@@ -79,8 +78,9 @@
   --chart-4: oklch(0.5 0.18 30);
   --chart-5: oklch(0.65 0.18 320);
 
-  --gradient-hero: radial-gradient(ellipse at top, oklch(0.28 0.12 265 / 0.6), transparent 60%),
-                   linear-gradient(180deg, oklch(0.13 0.05 265 / 0.2) 0%, oklch(0.10 0.04 265) 100%);
+  --gradient-hero:
+    radial-gradient(ellipse at top, oklch(0.28 0.12 265 / 0.6), transparent 60%),
+    linear-gradient(180deg, oklch(0.13 0.05 265 / 0.2) 0%, oklch(0.1 0.04 265) 100%);
   --gradient-gold: linear-gradient(135deg, oklch(0.86 0.17 85), oklch(0.76 0.18 70));
   --shadow-gold: 0 20px 60px -20px oklch(0.82 0.16 80 / 0.45);
   --shadow-elegant: 0 30px 80px -30px oklch(0 0 0 / 0.55);
@@ -108,7 +108,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
@@ -121,13 +124,22 @@
     background-clip: text;
     color: transparent;
   }
-  .bg-gradient-hero { background: var(--gradient-hero); }
-  .bg-gradient-gold { background: var(--gradient-gold); }
-  .shadow-gold { box-shadow: var(--shadow-gold); }
-  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
   .grain::after {
     content: "";
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     pointer-events: none;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.4  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     opacity: 0.5;
@@ -136,12 +148,27 @@
 }
 
 @keyframes slow-zoom {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.12); }
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.12);
+  }
 }
 @keyframes sparkle {
-  0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.1) rotate(180deg); }
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(180deg);
+  }
 }
-.animate-slow-zoom { animation: slow-zoom 20s ease-out forwards; }
-.animate-sparkle { animation: sparkle 3s ease-in-out infinite; }
+.animate-slow-zoom {
+  animation: slow-zoom 20s ease-out forwards;
+}
+.animate-sparkle {
+  animation: sparkle 3s ease-in-out infinite;
+}

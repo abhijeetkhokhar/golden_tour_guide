@@ -2,10 +2,22 @@ import { Award, Smartphone, ShieldCheck, Headphones } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 const items = [
-  { icon: ShieldCheck, title: "Free Cancellation", text: "100% refund up to 24 hours before your activity." },
+  {
+    icon: ShieldCheck,
+    title: "Free Cancellation",
+    text: "100% refund up to 24 hours before your activity.",
+  },
   { icon: Award, title: "Certified Guides", text: "Officially licensed by the Tourism Authority." },
-  { icon: Smartphone, title: "Mobile Voucher", text: "No printing required — just show your phone." },
-  { icon: Headphones, title: "24/7 Help", text: "We're standing by around the clock for travellers." },
+  {
+    icon: Smartphone,
+    title: "Mobile Voucher",
+    text: "No printing required — just show your phone.",
+  },
+  {
+    icon: Headphones,
+    title: "24/7 Help",
+    text: "We're standing by around the clock for travellers.",
+  },
 ];
 
 export function ValueProps() {

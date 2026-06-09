@@ -35,7 +35,11 @@ export const Route = createFileRoute("/tours/$slug")({
             image: t.image,
             description: t.description,
             offers: { "@type": "Offer", price: t.price, priceCurrency: "EUR" },
-            aggregateRating: { "@type": "AggregateRating", ratingValue: t.rating, reviewCount: t.reviews },
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: t.rating,
+              reviewCount: t.reviews,
+            },
           }),
         },
       ],
@@ -46,7 +50,9 @@ export const Route = createFileRoute("/tours/$slug")({
       <div className="min-h-[60vh] grid place-items-center text-center px-6">
         <div>
           <h1 className="text-4xl font-display">Tour not found</h1>
-          <Link to="/tours" className="mt-6 inline-block text-gold hover:underline">← Back to all tours</Link>
+          <Link to="/tours" className="mt-6 inline-block text-gold hover:underline">
+            ← Back to all tours
+          </Link>
         </div>
       </div>
     </SiteLayout>
@@ -70,14 +76,25 @@ function TourDetail() {
       {/* HERO */}
       <section className="relative pt-28 pb-16">
         <div className="absolute inset-0 -z-10">
-          <img src={tour.image} alt={tour.title} className="w-full h-full object-cover opacity-30" />
+          <img
+            src={tour.image}
+            alt={tour.title}
+            className="w-full h-full object-cover opacity-30"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy-deep/85 to-background" />
         </div>
 
         <div className="max-w-5xl mx-auto px-6 pt-20">
-          <Link to="/tours" className="text-sm text-muted-foreground hover:text-gold">← All tours</Link>
+          <Link to="/tours" className="text-sm text-muted-foreground hover:text-gold">
+            ← All tours
+          </Link>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="mt-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mt-6"
+          >
             <div className="flex flex-wrap gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
                 <MapPin className="size-3 text-gold" /> {tour.city}
@@ -96,8 +113,12 @@ function TourDetail() {
                 <Star className="size-4 fill-gold" /> {tour.rating.toFixed(1)}
               </span>
               <span>{tour.reviews.toLocaleString()} reviews</span>
-              <span className="inline-flex items-center gap-1"><Clock className="size-4" /> {tour.duration}</span>
-              <span className="inline-flex items-center gap-1"><Globe className="size-4" /> {tour.languages.join(", ")}</span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="size-4" /> {tour.duration}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Globe className="size-4" /> {tour.languages.join(", ")}
+              </span>
             </div>
           </motion.div>
         </div>
@@ -141,9 +162,15 @@ function TourDetail() {
                 ))}
               </ul>
               <div className="mt-6 border-t border-white/10 pt-6 text-sm text-muted-foreground">
-                <p><b className="text-foreground">Duration:</b> {tour.duration}</p>
-                <p className="mt-1"><b className="text-foreground">Languages:</b> {tour.languages.join(", ")}</p>
-                <p className="mt-1"><b className="text-foreground">Group:</b> Small group</p>
+                <p>
+                  <b className="text-foreground">Duration:</b> {tour.duration}
+                </p>
+                <p className="mt-1">
+                  <b className="text-foreground">Languages:</b> {tour.languages.join(", ")}
+                </p>
+                <p className="mt-1">
+                  <b className="text-foreground">Group:</b> Small group
+                </p>
               </div>
             </div>
           </Reveal>

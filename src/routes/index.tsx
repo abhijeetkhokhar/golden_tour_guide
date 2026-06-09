@@ -15,9 +15,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Golden Tour Guide — Skip-the-Line Tours in Barcelona & Madrid" },
-      { name: "description", content: "Book certified, award-winning guided tours: Park Güell, Sagrada Familia, Royal Palace and more. Skip-the-line, small groups, real local guides." },
+      {
+        name: "description",
+        content:
+          "Book certified, award-winning guided tours: Park Güell, Sagrada Familia, Royal Palace and more. Skip-the-line, small groups, real local guides.",
+      },
       { property: "og:title", content: "Golden Tour Guide — Skip-the-Line Tours in Spain" },
-      { property: "og:description", content: "Award-winning certified guided tours in Barcelona and Madrid." },
+      {
+        property: "og:description",
+        content: "Award-winning certified guided tours in Barcelona and Madrid.",
+      },
     ],
   }),
   component: HomePage,
@@ -45,7 +52,7 @@ function HomePage() {
             transition={{ duration: 0.6 }}
             className="text-xs tracking-[0.5em] text-gold uppercase"
           >
-            ★  Certified by Barcelona Tourism Authority
+            {/* ★  Certified by Barcelona Tourism Authority */}
           </motion.p>
 
           <motion.h1
@@ -64,7 +71,8 @@ function HomePage() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="mt-8 max-w-xl text-lg text-foreground/85"
           >
-            Skip the queues. Walk with certified local guides. From Park Güell's mosaics to Madrid's Royal Palace — see Spain the way it deserves.
+            Skip the queues. Walk with certified local guides. From Park Güell's mosaics to Madrid's
+            Royal Palace — see Spain the way it deserves.
           </motion.p>
 
           <motion.div
@@ -95,15 +103,21 @@ function HomePage() {
             className="mt-14 flex items-center gap-6 text-sm text-foreground/80"
           >
             <div className="flex -space-x-1 text-gold">
-              {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-gold" />)}
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-4 fill-gold" />
+              ))}
             </div>
-            <span><b className="text-foreground">4.9/5</b> from 45,000+ travellers</span>
+            <span>
+              <b className="text-foreground">4.9/5</b> from 45,000+ travellers
+            </span>
           </motion.div>
         </div>
 
         {/* scroll cue */}
         <motion.div
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs tracking-[0.4em] text-foreground/60"
         >
           SCROLL
@@ -118,17 +132,23 @@ function HomePage() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="text-xs tracking-[0.4em] text-gold uppercase">The best guided tours</p>
+                <p className="text-xs tracking-[0.4em] text-gold uppercase">
+                  The best guided tours
+                </p>
                 <h2 className="mt-3 text-4xl md:text-5xl font-display max-w-2xl">
                   Most-loved experiences in <span className="text-gradient-gold">Spain</span>.
                 </h2>
               </div>
-              <Link to="/tours" className="text-sm text-gold hover:underline underline-offset-4">View all tours →</Link>
+              <Link to="/tours" className="text-sm text-gold hover:underline underline-offset-4">
+                View all tours →
+              </Link>
             </div>
           </Reveal>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {tours.map((t, i) => <TourCard key={t.slug} tour={t} index={i} />)}
+            {tours.map((t, i) => (
+              <TourCard key={t.slug} tour={t} index={i} />
+            ))}
           </div>
         </div>
       </section>

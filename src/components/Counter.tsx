@@ -1,7 +1,15 @@
 import { animate, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-export function Counter({ to, suffix = "+", duration = 1.6 }: { to: number; suffix?: string; duration?: number }) {
+export function Counter({
+  to,
+  suffix = "+",
+  duration = 1.6,
+}: {
+  to: number;
+  suffix?: string;
+  duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
   const [val, setVal] = useState(0);

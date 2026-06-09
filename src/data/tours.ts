@@ -127,11 +127,7 @@ export const tours: Tour[] = [
       "Personal audio headset",
       "Visits to Cathedral, Las Ramblas, Boqueria, Plaça Reial",
     ],
-    highlights: [
-      "Hidden Gothic plazas",
-      "La Boqueria market",
-      "Plaça Reial & Las Ramblas",
-    ],
+    highlights: ["Hidden Gothic plazas", "La Boqueria market", "Plaça Reial & Las Ramblas"],
     image: walking,
     rezdyUrl: "https://goldentourguide.com/barcelona-walking-tour/",
   },

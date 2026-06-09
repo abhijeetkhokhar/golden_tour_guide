@@ -6,13 +6,17 @@ import { Reveal } from "@/components/Reveal";
 import { tours } from "@/data/tours";
 
 const cities = ["All", "Barcelona", "Madrid"] as const;
-type City = typeof cities[number];
+type City = (typeof cities)[number];
 
 export const Route = createFileRoute("/tours/")({
   head: () => ({
     meta: [
       { title: "All Tours — Golden Tour Guide" },
-      { name: "description", content: "Browse our certified skip-the-line guided tours in Barcelona and Madrid: Park Güell, Sagrada Familia, Royal Palace and more." },
+      {
+        name: "description",
+        content:
+          "Browse our certified skip-the-line guided tours in Barcelona and Madrid: Park Güell, Sagrada Familia, Royal Palace and more.",
+      },
       { property: "og:title", content: "All Tours — Golden Tour Guide" },
       { property: "og:description", content: "Certified skip-the-line guided tours across Spain." },
     ],
@@ -34,7 +38,8 @@ function ToursPage() {
               Every <span className="text-gradient-gold">moment</span>, expertly guided.
             </h1>
             <p className="mt-5 text-muted-foreground max-w-2xl">
-              Skip-the-line tickets, certified local guides, small groups. Pick your city and start exploring.
+              Skip-the-line tickets, certified local guides, small groups. Pick your city and start
+              exploring.
             </p>
           </Reveal>
 
@@ -58,7 +63,9 @@ function ToursPage() {
 
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((t, i) => <TourCard key={t.slug} tour={t} index={i} />)}
+          {filtered.map((t, i) => (
+            <TourCard key={t.slug} tour={t} index={i} />
+          ))}
         </div>
       </section>
     </SiteLayout>

@@ -45,8 +45,18 @@ export function Testimonials() {
         </div>
 
         <div className="mt-8 flex gap-3">
-          <button onClick={prev} className="rounded-full border border-white/20 hover:border-gold hover:text-gold px-4 py-2 text-sm transition">← Prev</button>
-          <button onClick={next} className="rounded-full border border-white/20 hover:border-gold hover:text-gold px-4 py-2 text-sm transition">Next →</button>
+          <button
+            onClick={prev}
+            className="rounded-full border border-white/20 hover:border-gold hover:text-gold px-4 py-2 text-sm transition"
+          >
+            ← Prev
+          </button>
+          <button
+            onClick={next}
+            className="rounded-full border border-white/20 hover:border-gold hover:text-gold px-4 py-2 text-sm transition"
+          >
+            Next →
+          </button>
         </div>
       </div>
     </section>

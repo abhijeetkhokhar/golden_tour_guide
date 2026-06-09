@@ -7,7 +7,11 @@ export const Route = createFileRoute("/affiliate")({
   head: () => ({
     meta: [
       { title: "Affiliate Program — Earn 20% Commission" },
-      { name: "description", content: "Join the Golden Tour Guide affiliate program and earn 20% commission on every booking you refer." },
+      {
+        name: "description",
+        content:
+          "Join the Golden Tour Guide affiliate program and earn 20% commission on every booking you refer.",
+      },
       { property: "og:title", content: "Affiliate Program — Golden Tour Guide" },
       { property: "og:description", content: "Earn 20% commission on every booking you refer." },
     ],
@@ -37,11 +41,13 @@ function AffiliatePage() {
               Earn <span className="text-gradient-gold">20%</span> on every booking.
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Bloggers, creators, hotels, concierges — if your audience travels to Spain, you'll love working with us.
+              Bloggers, creators, hotels, concierges — if your audience travels to Spain, you'll
+              love working with us.
             </p>
             <a
               href="https://goldentourguide.com/affiliate/"
-              target="_blank" rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-10 inline-flex items-center rounded-full bg-gradient-gold text-gold-foreground px-8 py-4 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition"
             >
               Apply now
