@@ -35,7 +35,7 @@ export function Navbar() {
           <img
             src={logo.url}
             alt="Golden Tour Guide"
-            className="h-12 md:h-14 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
+            className="h-16 md:h-20 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
           />
         </Link>
 
@@ -44,7 +44,7 @@ export function Navbar() {
             <Link
               key={l.to}
               to={l.to}
-              className="text-sm font-medium text-foreground/80 hover:text-gold transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:scale-x-0 after:origin-left after:bg-gold after:transition-transform hover:after:scale-x-100"
+              className="text-lg font-medium text-foreground/80 hover:text-gold transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:scale-x-0 after:origin-left after:bg-gold after:transition-transform hover:after:scale-x-100"
               activeProps={{ className: "text-gold after:scale-x-100" }}
               activeOptions={{ exact: l.to === "/" }}
             >
