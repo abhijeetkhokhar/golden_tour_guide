@@ -9,13 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as MeetingPointRouteImport } from './routes/meeting-point'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AffiliateRouteImport } from './routes/affiliate'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ToursIndexRouteImport } from './routes/tours.index'
+import { Route as MeetingPointIndexRouteImport } from './routes/meeting-point.index'
 import { Route as ToursSlugRouteImport } from './routes/tours.$slug'
+import { Route as MeetingPointSlugRouteImport } from './routes/meeting-point.$slug'
 
+const MeetingPointRoute = MeetingPointRouteImport.update({
+  id: '/meeting-point',
+  path: '/meeting-point',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -41,10 +49,20 @@ const ToursIndexRoute = ToursIndexRouteImport.update({
   path: '/tours/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeetingPointIndexRoute = MeetingPointIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MeetingPointRoute,
+} as any)
 const ToursSlugRoute = ToursSlugRouteImport.update({
   id: '/tours/$slug',
   path: '/tours/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const MeetingPointSlugRoute = MeetingPointSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MeetingPointRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -52,7 +70,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/affiliate': typeof AffiliateRoute
   '/contact': typeof ContactRoute
+  '/meeting-point': typeof MeetingPointRouteWithChildren
+  '/meeting-point/$slug': typeof MeetingPointSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
+  '/meeting-point/': typeof MeetingPointIndexRoute
   '/tours/': typeof ToursIndexRoute
 }
 export interface FileRoutesByTo {
@@ -60,7 +81,9 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/affiliate': typeof AffiliateRoute
   '/contact': typeof ContactRoute
+  '/meeting-point/$slug': typeof MeetingPointSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
+  '/meeting-point': typeof MeetingPointIndexRoute
   '/tours': typeof ToursIndexRoute
 }
 export interface FileRoutesById {
@@ -69,7 +92,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/affiliate': typeof AffiliateRoute
   '/contact': typeof ContactRoute
+  '/meeting-point': typeof MeetingPointRouteWithChildren
+  '/meeting-point/$slug': typeof MeetingPointSlugRoute
   '/tours/$slug': typeof ToursSlugRoute
+  '/meeting-point/': typeof MeetingPointIndexRoute
   '/tours/': typeof ToursIndexRoute
 }
 export interface FileRouteTypes {
@@ -79,17 +105,31 @@ export interface FileRouteTypes {
     | '/about'
     | '/affiliate'
     | '/contact'
+    | '/meeting-point'
+    | '/meeting-point/$slug'
     | '/tours/$slug'
+    | '/meeting-point/'
     | '/tours/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/affiliate' | '/contact' | '/tours/$slug' | '/tours'
+  to:
+    | '/'
+    | '/about'
+    | '/affiliate'
+    | '/contact'
+    | '/meeting-point/$slug'
+    | '/tours/$slug'
+    | '/meeting-point'
+    | '/tours'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/affiliate'
     | '/contact'
+    | '/meeting-point'
+    | '/meeting-point/$slug'
     | '/tours/$slug'
+    | '/meeting-point/'
     | '/tours/'
   fileRoutesById: FileRoutesById
 }
@@ -98,12 +138,20 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AffiliateRoute: typeof AffiliateRoute
   ContactRoute: typeof ContactRoute
+  MeetingPointRoute: typeof MeetingPointRouteWithChildren
   ToursSlugRoute: typeof ToursSlugRoute
   ToursIndexRoute: typeof ToursIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/meeting-point': {
+      id: '/meeting-point'
+      path: '/meeting-point'
+      fullPath: '/meeting-point'
+      preLoaderRoute: typeof MeetingPointRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -139,6 +187,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToursIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/meeting-point/': {
+      id: '/meeting-point/'
+      path: '/'
+      fullPath: '/meeting-point/'
+      preLoaderRoute: typeof MeetingPointIndexRouteImport
+      parentRoute: typeof MeetingPointRoute
+    }
     '/tours/$slug': {
       id: '/tours/$slug'
       path: '/tours/$slug'
@@ -146,14 +201,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToursSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/meeting-point/$slug': {
+      id: '/meeting-point/$slug'
+      path: '/$slug'
+      fullPath: '/meeting-point/$slug'
+      preLoaderRoute: typeof MeetingPointSlugRouteImport
+      parentRoute: typeof MeetingPointRoute
+    }
   }
 }
+
+interface MeetingPointRouteChildren {
+  MeetingPointSlugRoute: typeof MeetingPointSlugRoute
+  MeetingPointIndexRoute: typeof MeetingPointIndexRoute
+}
+
+const MeetingPointRouteChildren: MeetingPointRouteChildren = {
+  MeetingPointSlugRoute: MeetingPointSlugRoute,
+  MeetingPointIndexRoute: MeetingPointIndexRoute,
+}
+
+const MeetingPointRouteWithChildren = MeetingPointRoute._addFileChildren(
+  MeetingPointRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AffiliateRoute: AffiliateRoute,
   ContactRoute: ContactRoute,
+  MeetingPointRoute: MeetingPointRouteWithChildren,
   ToursSlugRoute: ToursSlugRoute,
   ToursIndexRoute: ToursIndexRoute,
 }

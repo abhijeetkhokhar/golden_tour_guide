@@ -15,16 +15,20 @@ export function Footer() {
               height={48}
               className="h-12 w-auto"
             />
-            <span className="font-display text-xl text-gold">Golden Tour Guide</span>
+            <span className="font-display text-xl text-gold">
+              Golden Tour Guide
+            </span>
           </Link>
           <p className="mt-4 max-w-md text-sm text-muted-foreground">
-            An award-winning travel agency providing certified guided tours, private excursions and
-            small-group experiences across Spain.
+            An award-winning travel agency providing certified guided tours,
+            private excursions and small-group experiences across Spain.
           </p>
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold tracking-widest text-gold uppercase">Company</h4>
+          <h4 className="text-sm font-semibold tracking-widest text-gold uppercase">
+            Company
+          </h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
               <Link to="/about" className="hover:text-gold transition">
@@ -46,6 +50,11 @@ export function Footer() {
                 All Tours
               </Link>
             </li>
+            <li>
+              <Link to="/meeting-point" className="hover:text-gold transition">
+                Meeting Points
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -60,7 +69,10 @@ export function Footer() {
             </li>
             <li className="flex gap-2">
               <Mail className="size-4 mt-0.5 text-gold shrink-0" />
-              <a href="mailto:hello@goldentourguide.com" className="hover:text-gold">
+              <a
+                href="mailto:hello@goldentourguide.com"
+                className="hover:text-gold"
+              >
                 hello@goldentourguide.com
               </a>
             </li>
