@@ -5,8 +5,8 @@ import logo from "@/assets/main_logo.png";
 export function Footer() {
   return (
     <footer className="relative border-t border-white/10 bg-navy-deep/60">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-4">
-        <div className="md:col-span-2">
+      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="sm:col-span-2 lg:col-span-2">
           <Link to="/" className="flex items-center gap-3">
             <img
               src={logo}
@@ -31,14 +31,14 @@ export function Footer() {
           </h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <Link to="/about" className="hover:text-gold transition">
+              <a href="/#about" className="hover:text-gold transition">
                 About us
-              </Link>
+              </a>
             </li>
             <li>
-              <Link to="/contact" className="hover:text-gold transition">
+              <a href="/#contact" className="hover:text-gold transition">
                 Contact us
-              </Link>
+              </a>
             </li>
             <li>
               <Link to="/affiliate" className="hover:text-gold transition">
