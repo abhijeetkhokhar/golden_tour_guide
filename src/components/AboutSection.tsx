@@ -38,9 +38,12 @@ export function AboutSection() {
             <span className="text-gradient-gold">We tell its stories.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Golden Tour Guide is a Barcelona-born travel agency. Since 2011
-            we've helped over 250,000 travellers skip queues, meet certified
-            local guides and walk away with stories worth retelling.
+            Golden Tour Guide is a travel agency dedicated to iconic
+            attractions. You can find, compare, and book amazing tours and
+            incredible experiences. Different types of tours, tickets, and
+            activities are available at your fingertips. We offer the best price
+            guarantee for all Tours, Tickets, and Activities with a 100% refund
+            policy on cancellations.
           </p>
         </Reveal>
       </div>

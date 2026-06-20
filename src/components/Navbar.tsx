@@ -52,12 +52,12 @@ export function Navbar() {
           : "bg-transparent py-0"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-2 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 flex items-center justify-between">
         <Link to="/" className="flex items-center group">
           <img
             src={logo}
             alt="Golden Tour Guide"
-            className="h-16 md:h-30 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
+            className="h-18 md:h-30 w-auto drop-shadow-[0_0_20px_oklch(0.82_0.16_80/0.35)]"
           />
         </Link>
 

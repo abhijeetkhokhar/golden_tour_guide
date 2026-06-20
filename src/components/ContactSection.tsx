@@ -45,8 +45,8 @@ export function ContactSection() {
             Say <span className="text-gradient-gold">hola</span>.
           </h2>
           <p className="mt-5 text-muted-foreground max-w-xl">
-            Standing by 24/7. Tell us what you'd like to see and we'll match you
-            with the perfect guide.
+            For any inquiries regarding our tours, feel free to either send us
+            an email or give us a call.
           </p>
         </Reveal>
 

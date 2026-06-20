@@ -77,7 +77,7 @@ function TourDetail() {
   return (
     <SiteLayout>
       {/* HERO */}
-      <section className="relative pt-28 pb-16">
+      <section className="relative pt-18 pb-16">
         <div className="absolute inset-0 -z-10">
           <img
             src={tour.image}
@@ -133,7 +133,7 @@ function TourDetail() {
       </section>
 
       {/* BOOKING BAR — top priority */}
-      <section className="py-6 px-6 -mt-2">
+      <section className="py-6 px-6 -mt-10">
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="rounded-2xl border border-gold/20 bg-card/80 backdrop-blur-md p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
@@ -170,21 +170,6 @@ function TourDetail() {
               >
                 Book Now <ArrowUpRight className="size-4" />
               </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* IMAGE */}
-      <section className="px-6">
-        <div className="max-w-5xl mx-auto">
-          <Reveal>
-            <div className="rounded-3xl overflow-hidden border border-white/10 shadow-elegant">
-              <img
-                src={tour.image}
-                alt={tour.title}
-                className="w-full h-[60vh] object-cover"
-              />
             </div>
           </Reveal>
         </div>
@@ -232,6 +217,21 @@ function TourDetail() {
                   <b className="text-foreground">Group:</b> Small group
                 </p>
               </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* IMAGE */}
+      <section className="px-6">
+        <div className="max-w-5xl mx-auto">
+          <Reveal>
+            <div className="rounded-3xl overflow-hidden border border-white/10 shadow-elegant">
+              <img
+                src={tour.image}
+                alt={tour.title}
+                className="w-full h-[60vh] object-cover"
+              />
             </div>
           </Reveal>
         </div>

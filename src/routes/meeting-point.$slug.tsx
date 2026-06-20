@@ -1,5 +1,12 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, Play, Star, AlertTriangle } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  MapPin,
+  Play,
+  Star,
+  AlertTriangle,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
@@ -67,7 +74,7 @@ function MeetingPointDetail() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/90 to-background" />
         </div>
 
-        <div className="max-w-5xl mx-auto px-6 pt-16">
+        <div className="max-w-5xl mx-auto px-6 pt-13">
           <Link
             to="/meeting-point"
             className="text-sm text-muted-foreground hover:text-gold"
@@ -79,44 +86,70 @@ function MeetingPointDetail() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="mt-6 grid md:grid-cols-[1fr_auto] gap-6 items-end"
           >
-            <div>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
-                  <MapPin className="size-3 text-gold" /> {tour.city}
+            <div className="flex flex-wrap gap-2 mb-4 py-6">
+              <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
+                <MapPin className="size-3 text-gold" /> {tour.city}
+              </span>
+              {tour.award && (
+                <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-1 text-xs font-semibold">
+                  {tour.award}
                 </span>
-                {tour.award && (
-                  <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-1 text-xs font-semibold">
-                    {tour.award}
-                  </span>
-                )}
-              </div>
-              <h1 className="text-3xl md:text-5xl font-display leading-[1.1]">
-                {tour.title}
-              </h1>
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-1 text-gold">
-                  <Star className="size-4 fill-gold" /> {tour.rating.toFixed(1)}
-                </span>
-                <span>{tour.reviews.toLocaleString()} reviews</span>
-              </div>
+              )}
             </div>
-            <div className="text-right">
-              <p className="text-sm text-muted-foreground">From</p>
-              <p className="text-4xl font-display text-gradient-gold">
-                €{tour.price}
-              </p>
+            <h1 className="text-3xl md:text-5xl font-display leading-[1.1]">
+              {tour.title}
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-1 text-gold">
+                <Star className="size-4 fill-gold" /> {tour.rating.toFixed(1)}
+              </span>
+              <span>{tour.reviews.toLocaleString()} reviews</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* BOOKING BAR — top priority */}
+      <section className="py-1 px-6 -mt-2">
+        <div className="max-w-5xl mx-auto">
+          <Reveal>
+            <div className="rounded-2xl border border-gold/20 bg-card/80 backdrop-blur-md p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+              <div className="flex items-center gap-4">
+                <div className="text-center sm:text-left">
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                    From
+                  </p>
+                  <p className="text-3xl md:text-4xl font-display text-gradient-gold leading-tight">
+                    €{tour.price}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    per person
+                  </p>
+                </div>
+                <div className="hidden sm:block h-10 w-px bg-white/10" />
+                <div className="hidden sm:flex items-center gap-3 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Check className="size-3 text-gold" /> Skip the queue
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Check className="size-3 text-gold" /> Mobile voucher
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Check className="size-3 text-gold" /> Free cancellation
+                  </span>
+                </div>
+              </div>
               <a
                 href={tour.rezdyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-6 py-2.5 text-sm font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-8 py-3.5 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform text-base"
               >
-                Book Now <ArrowUpRight className="size-3.5" />
+                Book Now <ArrowUpRight className="size-4" />
               </a>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
