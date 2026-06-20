@@ -18,7 +18,10 @@ export const Route = createFileRoute("/tours/")({
           "Browse our certified skip-the-line guided tours in Barcelona and Madrid: Park Güell, Sagrada Familia, Royal Palace and more.",
       },
       { property: "og:title", content: "All Tours — Golden Tour Guide" },
-      { property: "og:description", content: "Certified skip-the-line guided tours across Spain." },
+      {
+        property: "og:description",
+        content: "Certified skip-the-line guided tours across Spain.",
+      },
     ],
   }),
   component: ToursPage,
@@ -26,20 +29,24 @@ export const Route = createFileRoute("/tours/")({
 
 function ToursPage() {
   const [city, setCity] = useState<City>("All");
-  const filtered = city === "All" ? tours : tours.filter((t) => t.city === city);
+  const filtered =
+    city === "All" ? tours : tours.filter((t) => t.city === city);
 
   return (
     <SiteLayout>
-      <section className="pt-40 pb-16 border-b border-white/10">
+      <section className="pt-24 md:pt-40 pb-16 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
-            <p className="text-xs tracking-[0.4em] text-gold uppercase">Our tours</p>
+            <p className="text-xs tracking-[0.4em] text-gold uppercase">
+              Our tours
+            </p>
             <h1 className="mt-3 text-5xl md:text-6xl font-display max-w-3xl">
-              Every <span className="text-gradient-gold">moment</span>, expertly guided.
+              Every <span className="text-gradient-gold">moment</span>, expertly
+              guided.
             </h1>
             <p className="mt-5 text-muted-foreground max-w-2xl">
-              Skip-the-line tickets, certified local guides, small groups. Pick your city and start
-              exploring.
+              Skip-the-line tickets, certified local guides, small groups. Pick
+              your city and start exploring.
             </p>
           </Reveal>
 

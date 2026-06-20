@@ -77,7 +77,7 @@ function TourDetail() {
   return (
     <SiteLayout>
       {/* HERO */}
-      <section className="relative pt-18 pb-16">
+      <section className="relative pt-16 md:pt-18 pb-16">
         <div className="absolute inset-0 -z-10">
           <img
             src={tour.image}
@@ -87,7 +87,7 @@ function TourDetail() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy-deep/85 to-background" />
         </div>
 
-        <div className="max-w-5xl mx-auto px-6 pt-20">
+        <div className="max-w-5xl mx-auto px-6 pt-12 md:pt-20">
           <Link
             to="/tours"
             className="text-sm text-muted-foreground hover:text-gold"

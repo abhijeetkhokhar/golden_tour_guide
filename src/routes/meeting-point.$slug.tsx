@@ -64,7 +64,7 @@ function MeetingPointDetail() {
   return (
     <SiteLayout>
       {/* HERO — Tour Summary */}
-      <section className="relative pt-28 pb-12">
+      <section className="relative pt-20 md:pt-28 pb-12">
         <div className="absolute inset-0 -z-10">
           <img
             src={tour.image}
@@ -74,7 +74,7 @@ function MeetingPointDetail() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/90 to-background" />
         </div>
 
-        <div className="max-w-5xl mx-auto px-6 pt-13">
+        <div className="max-w-5xl mx-auto px-6 pt-8 md:pt-13">
           <Link
             to="/meeting-point"
             className="text-sm text-muted-foreground hover:text-gold"

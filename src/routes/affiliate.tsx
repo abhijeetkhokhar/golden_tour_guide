@@ -12,8 +12,14 @@ export const Route = createFileRoute("/affiliate")({
         content:
           "Join the Golden Tour Guide affiliate program and earn 20% commission on every booking you refer.",
       },
-      { property: "og:title", content: "Affiliate Program — Golden Tour Guide" },
-      { property: "og:description", content: "Earn 20% commission on every booking you refer." },
+      {
+        property: "og:title",
+        content: "Affiliate Program — Golden Tour Guide",
+      },
+      {
+        property: "og:description",
+        content: "Earn 20% commission on every booking you refer.",
+      },
     ],
   }),
   component: AffiliatePage,
@@ -30,19 +36,22 @@ const perks = [
 function AffiliatePage() {
   return (
     <SiteLayout>
-      <section className="pt-40 pb-24 relative overflow-hidden">
+      <section className="pt-24 md:pt-40 pb-24 relative overflow-hidden">
         <div className="absolute -top-32 -left-32 size-[500px] rounded-full bg-gold/10 blur-3xl" />
         <div className="absolute -bottom-32 -right-32 size-[500px] rounded-full bg-navy-soft/40 blur-3xl" />
         <div className="relative max-w-5xl mx-auto px-6 text-center">
           <Reveal>
             <Sparkles className="size-8 text-gold mx-auto animate-sparkle" />
-            <p className="mt-3 text-xs tracking-[0.4em] text-gold uppercase">Affiliate program</p>
+            <p className="mt-3 text-xs tracking-[0.4em] text-gold uppercase">
+              Affiliate program
+            </p>
             <h1 className="mt-3 text-5xl md:text-7xl font-display leading-[1.05]">
-              Earn <span className="text-gradient-gold">20%</span> on every booking.
+              Earn <span className="text-gradient-gold">20%</span> on every
+              booking.
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Bloggers, creators, hotels, concierges — if your audience travels to Spain, you'll
-              love working with us.
+              Bloggers, creators, hotels, concierges — if your audience travels
+              to Spain, you'll love working with us.
             </p>
             <a
               href="https://goldentourguide.com/affiliate/"

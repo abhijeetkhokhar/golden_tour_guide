@@ -53,7 +53,7 @@ function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/55 to-navy-deep" />
         <div className="absolute inset-0 grain" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 md:pt-32 pb-24 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

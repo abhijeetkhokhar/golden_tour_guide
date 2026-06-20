@@ -20,7 +20,7 @@ const meetingPoints = tours.map((tour) => ({
 function MeetingPointPage() {
   return (
     <SiteLayout>
-      <section className="relative pt-40 pb-24 overflow-hidden">
+      <section className="relative pt-24 md:pt-40 pb-24 overflow-hidden">
         <img
           src={hero}
           alt=""
