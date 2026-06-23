@@ -224,7 +224,7 @@ function TourDetail() {
       </section>
 
       {/* VIDEO */}
-      <section className="px-6">
+      <section className="px-6 pb-12 md:pb-16">
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="rounded-3xl overflow-hidden border border-white/10 shadow-elegant">
