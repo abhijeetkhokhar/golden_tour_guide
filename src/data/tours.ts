@@ -3,6 +3,11 @@ import sagrada from "@/assets/tour-sagrada-familia.jpg";
 import royalPalace from "@/assets/tour-royal-palace.jpg";
 import walking from "@/assets/tour-walking.jpg";
 
+import parkVideo from "@/assets/park_video.mp4";
+import sagradaVideo from "@/assets/sagrada_video.mp4";
+import royalVideo from "@/assets/royal_video.mp4";
+import walkingVideo from "@/assets/barca_walking.mp4";
+
 export type Tour = {
   slug: string;
   city: "Barcelona" | "Madrid";
@@ -19,7 +24,9 @@ export type Tour = {
   highlights: string[];
   award?: string;
   image: string;
+  video: string;
   rezdyUrl: string;
+  meetingPointRoute: string;
   meetingPoint: {
     videoUrl: string;
     mapEmbedUrl: string;
@@ -28,6 +35,7 @@ export type Tour = {
     entranceNote: string;
   };
 };
+
 
 export const tours: Tour[] = [
   {
@@ -56,8 +64,10 @@ export const tours: Tour[] = [
     ],
     award: "Travelers' Choice 2023 & 2024",
     image: parkGuell,
+    video: parkVideo,
     rezdyUrl:
       "https://goldentourguide.rezdy.com/494710/english-park-g-ell-guided-tour",
+    meetingPointRoute: "/meeting-point/park-guell",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
@@ -95,8 +105,10 @@ export const tours: Tour[] = [
     ],
     award: "Top Selling 2025",
     image: sagrada,
+    video: sagradaVideo,
     rezdyUrl:
       "https://goldentourguide.rezdy.com/552427/english-sagrada-familia-skip-the-line-tour-with-certified-guide",
+    meetingPointRoute: "/meeting-point/sagrada-familia",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
@@ -133,8 +145,10 @@ export const tours: Tour[] = [
       "Gasparini Room and Royal Chapel",
     ],
     image: royalPalace,
+    video: royalVideo,
     rezdyUrl:
       "https://goldentourguide.rezdy.com/620299/madrid-royal-palace-guided-tour-with-skip-the-line-tickets",
+    meetingPointRoute: "/meeting-point/royal-palace-madrid",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
@@ -171,7 +185,9 @@ export const tours: Tour[] = [
       "Plaça Reial & Las Ramblas",
     ],
     image: walking,
+    video: walkingVideo,
     rezdyUrl: "https://goldentourguide.com/barcelona-walking-tour/",
+    meetingPointRoute: "/meeting-point/barcelona-walking-tour",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:

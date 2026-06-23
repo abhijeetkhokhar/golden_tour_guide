@@ -81,7 +81,8 @@ function TourDetail() {
         <div className="absolute inset-0 -z-10">
           <img
             src={tour.image}
-            alt={tour.title}
+            alt=""
+            aria-hidden
             className="w-full h-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy-deep/85 to-background" />
@@ -222,14 +223,18 @@ function TourDetail() {
         </div>
       </section>
 
-      {/* IMAGE */}
+      {/* VIDEO */}
       <section className="px-6">
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="rounded-3xl overflow-hidden border border-white/10 shadow-elegant">
-              <img
-                src={tour.image}
-                alt={tour.title}
+              <video
+                src={tour.video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label={tour.title}
                 className="w-full h-[60vh] object-cover"
               />
             </div>

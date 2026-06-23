@@ -13,14 +13,17 @@ export function CTASection() {
               className="absolute bottom-8 left-10 size-4 text-gold animate-sparkle"
               style={{ animationDelay: "1s" }}
             />
-            <p className="text-xs tracking-[0.4em] text-gold uppercase">Ready when you are</p>
+            <p className="text-xs tracking-[0.4em] text-gold uppercase">
+              Ready when you are
+            </p>
             <h2 className="mt-4 text-3xl md:text-5xl font-display">
               Bid farewell to city living. <br />
-              Step into <span className="text-gradient-gold">architectural wonders.</span>
+              Step into{" "}
+              <span className="text-gradient-gold">architectural wonders.</span>
             </h2>
             <p className="mt-5 text-muted-foreground max-w-xl mx-auto">
-              Skip the queues. Hear the stories. Walk away with memories that last longer than a
-              souvenir.
+              Skip the queues. Hear the stories. Walk away with memories that
+              last longer than a souvenir.
             </p>
             <div className="mt-8 flex flex-wrap gap-4 justify-center">
               <Link
@@ -29,12 +32,12 @@ export function CTASection() {
               >
                 Browse all tours
               </Link>
-              <Link
-                to="/contact"
+              <a
+                href="/#contact"
                 className="inline-flex items-center rounded-full border border-white/20 hover:border-gold hover:text-gold px-7 py-3 font-semibold transition"
               >
                 Talk to us
-              </Link>
+              </a>
             </div>
           </div>
         </Reveal>

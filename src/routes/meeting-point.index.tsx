@@ -15,6 +15,7 @@ const meetingPoints = tours.map((tour) => ({
   title: tour.shortTitle,
   fullTitle: tour.title,
   image: tour.image,
+  route: tour.meetingPointRoute,
 }));
 
 function MeetingPointPage() {
