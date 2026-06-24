@@ -1,7 +1,7 @@
-import parkGuell from "@/assets/tour-park-guell.png";
-import sagrada from "@/assets/tour-sagrada-familia.png";
-import royalPalace from "@/assets/tour-royal-palace.png";
-import walking from "@/assets/tour-walking.png";
+import parkGuell from "@/assets/tour-park-guell.jpg";
+import sagrada from "@/assets/tour-sagrada-familia.jpg";
+import royalPalace from "@/assets/tour-royal-palace.jpg";
+import walking from "@/assets/tour-walking.jpg";
 
 import parkVideo from "@/assets/park_video.mp4";
 import sagradaVideo from "@/assets/sagrada_video.mp4";
