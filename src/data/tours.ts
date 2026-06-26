@@ -30,7 +30,7 @@ export type Tour = {
   award?: string;
   image: string;
   video: string;
-  rezdyUrl: string;
+  bookingOptions: { language: string; rezdyUrl: string }[];
   meetingPointRoute: string;
   meetingPoint: {
     videoUrl: string;
@@ -71,8 +71,33 @@ export const tours: Tour[] = [
     award: "Travelers' Choice 2023 & 2024",
     image: parkGuell,
     video: parkVideo,
-    rezdyUrl:
-      "https://goldentourguide.rezdy.com/494710/english-park-g-ell-guided-tour",
+    bookingOptions: [
+      {
+        language: "English",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/494710/english-park-g-ell-guided-tour",
+      },
+      {
+        language: "French",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/504291/french-park-g-ell-guided-tour",
+      },
+      {
+        language: "German",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/531124/german-park-g-ell-guided-tour",
+      },
+      {
+        language: "Italian",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/667422/italian-park-g-ell-guided-tour",
+      },
+      {
+        language: "Spanish",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/531128/spanish-park-g-ell-guided-tour",
+      },
+    ],
     meetingPointRoute: "/meeting-point/park-guell",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
@@ -98,7 +123,7 @@ export const tours: Tour[] = [
     duration: "1h 30m",
     rating: 5,
     reviews: 13839,
-    languages: ["English", "Spanish"],
+    languages: ["English"],
     includes: [
       "Skip-the-line Sagrada Familia tickets",
       "Certified guide from Barcelona Tourism Authority",
@@ -113,8 +138,13 @@ export const tours: Tour[] = [
     award: "Top Selling 2025",
     image: sagrada,
     video: sagradaVideo,
-    rezdyUrl:
-      "https://goldentourguide.rezdy.com/552427/english-sagrada-familia-skip-the-line-tour-with-certified-guide",
+    bookingOptions: [
+      {
+        language: "English",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/552427/english-sagrada-familia-skip-the-line-tour-with-certified-guide",
+      },
+    ],
     meetingPointRoute: "/meeting-point/sagrada-familia",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
@@ -140,7 +170,7 @@ export const tours: Tour[] = [
     duration: "2h",
     rating: 5,
     reviews: 3972,
-    languages: ["English", "Spanish"],
+    languages: ["English", "Spanish", "Italian"],
     includes: [
       "Skip-the-line Royal Palace tickets",
       "Certified guide from Madrid Tourism Authority",
@@ -154,8 +184,23 @@ export const tours: Tour[] = [
     ],
     image: royalPalace,
     video: royalVideo,
-    rezdyUrl:
-      "https://goldentourguide.rezdy.com/620299/madrid-royal-palace-guided-tour-with-skip-the-line-tickets",
+    bookingOptions: [
+      {
+        language: "English",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/620299/madrid-royal-palace-guided-tour-with-skip-the-line-tickets",
+      },
+      {
+        language: "Spanish",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/647370/spanish-royal-palace-guided-tour-with-skip-the-line-tickets",
+      },
+      {
+        language: "Italian",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/767031/italian-royal-palace-guided-tour-with-skip-the-line-tickets",
+      },
+    ],
     meetingPointRoute: "/meeting-point/royal-palace-madrid",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
@@ -195,7 +240,13 @@ export const tours: Tour[] = [
     ],
     image: walking,
     video: walkingVideo,
-    rezdyUrl: "https://goldentourguide.com/barcelona-walking-tour/",
+    bookingOptions: [
+      {
+        language: "English",
+        rezdyUrl:
+          "https://goldentourguide.rezdy.com/710228/barcelona-walking-tour-old-town-hidden-gems-gothic-quarter-secrets",
+      },
+    ],
     meetingPointRoute: "/meeting-point/barcelona-walking-tour",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",

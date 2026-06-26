@@ -1,9 +1,10 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Clock, Globe, MapPin, Star } from "lucide-react";
+import { Check, Clock, Globe, MapPin, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CTASection } from "@/components/CTASection";
 import { Reveal } from "@/components/Reveal";
+import { BookNowButton } from "@/components/BookNowButton";
 import { getTourBySlug, tours, type Tour } from "@/data/tours";
 import { TourCard } from "@/components/TourCard";
 
@@ -163,14 +164,10 @@ function TourDetail() {
                   </span>
                 </div>
               </div>
-              <a
-                href={tour.rezdyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookNowButton
+                tour={tour}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-8 py-3.5 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform text-base"
-              >
-                Book Now <ArrowUpRight className="size-4" />
-              </a>
+              />
             </div>
           </Reveal>
         </div>
