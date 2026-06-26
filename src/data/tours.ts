@@ -8,6 +8,11 @@ import sagradaVideo from "@/assets/sagrada_video.mp4";
 import royalVideo from "@/assets/royal_video.mp4";
 import walkingVideo from "@/assets/barca_walking.mp4";
 
+import meetingPointParkGuell from "@/assets/meeting_point_parkGuell.jpg";
+import meetingPointSagrada from "@/assets/meeting_point_sagrada.jpg";
+import meetingPointRoyalPalace from "@/assets/meeting_point_royalPalace.jpg";
+import meetingPointWalkingTour from "@/assets/meeting_point_walkingTour.jpg";
+
 export type Tour = {
   slug: string;
   city: "Barcelona" | "Madrid";
@@ -33,6 +38,7 @@ export type Tour = {
     address: string;
     mapNote: string;
     entranceNote: string;
+    entranceImage: string;
   };
 };
 
@@ -77,6 +83,7 @@ export const tours: Tour[] = [
         "Please note, that any navigation system that instructs you to walk through the Park to reach the meeting point is incorrect. Watch the video above.",
       entranceNote:
         "This is your entrance. If you do not see this entrance, that means you are at the wrong place. Watch the video above.",
+      entranceImage: meetingPointParkGuell,
     },
   },
   {
@@ -118,6 +125,7 @@ export const tours: Tour[] = [
         "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign near the Nativity Façade.",
       entranceNote:
         "Meet your guide at the Nativity Façade entrance. If you do not see our guide, please watch the video above or contact us immediately.",
+      entranceImage: meetingPointSagrada,
     },
   },
   {
@@ -158,6 +166,7 @@ export const tours: Tour[] = [
         "Please arrive 15 minutes before your tour. Your guide will be waiting near the main entrance gate with a Golden Tour Guide sign.",
       entranceNote:
         "This is the main entrance of the Royal Palace. Your guide will be standing right next to the ticket booth area.",
+      entranceImage: meetingPointRoyalPalace,
     },
   },
   {
@@ -197,6 +206,7 @@ export const tours: Tour[] = [
         "Meet at Plaça de Catalunya, near the Hard Rock Café. Look for the guide with the Golden Tour Guide umbrella.",
       entranceNote:
         "Your guide will be standing near the fountain at Plaça de Catalunya holding a yellow umbrella. Please arrive 10 minutes early.",
+      entranceImage: meetingPointWalkingTour,
     },
   },
 ];

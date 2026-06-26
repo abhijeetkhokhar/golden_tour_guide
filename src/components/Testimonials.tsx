@@ -44,14 +44,7 @@ export function Testimonials() {
                     "{t.quote}"
                   </p>
                   <div className="mt-6 flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold">{t.name}</p>
-                      {t.tour && (
-                        <p className="text-xs text-muted-foreground">
-                          {t.tour} Tour
-                        </p>
-                      )}
-                    </div>
+                    <p className="font-semibold">{t.name}</p>
                     <div className="flex gap-0.5 text-gold">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star key={i} className="size-4 fill-gold" />

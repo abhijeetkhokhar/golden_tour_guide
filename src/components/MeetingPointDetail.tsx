@@ -179,7 +179,7 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
             </div>
             <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
               <img
-                src={tour.image}
+                src={mp.entranceImage}
                 alt={`Meeting point entrance for ${tour.shortTitle}`}
                 className="w-full h-[350px] object-cover"
               />
