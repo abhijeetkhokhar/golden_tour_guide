@@ -48,6 +48,8 @@ function HomePage() {
           alt="Park Güell overlooking Barcelona at golden hour"
           width={1920}
           height={1088}
+          fetchPriority="high"
+          decoding="sync"
           className="absolute inset-0 w-full h-full object-cover animate-slow-zoom"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/55 to-navy-deep" />

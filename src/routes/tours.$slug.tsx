@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { BookNowButton } from "@/components/BookNowButton";
 import { getTourBySlug, tours, type Tour } from "@/data/tours";
 import { TourCard } from "@/components/TourCard";
+import { LazyVideo } from "@/components/LazyVideo";
 
 export const Route = createFileRoute("/tours/$slug")({
   loader: ({ params }): { tour: Tour } => {
@@ -84,6 +85,8 @@ function TourDetail() {
             src={tour.image}
             alt=""
             aria-hidden
+            fetchPriority="high"
+            decoding="sync"
             className="w-full h-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 via-navy-deep/85 to-background" />
@@ -225,13 +228,10 @@ function TourDetail() {
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <div className="rounded-3xl overflow-hidden border border-white/10 shadow-elegant">
-              <video
+              <LazyVideo
                 src={tour.video}
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label={tour.title}
+                poster={tour.image}
+                ariaLabel={tour.title}
                 className="w-full h-[60vh] object-cover"
               />
             </div>

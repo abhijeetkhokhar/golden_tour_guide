@@ -123,6 +123,7 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
                   src={mp.videoUrl}
                   title={`${tour.shortTitle} Meeting Point Location`}
                   className="absolute inset-0 w-full h-full"
+                  loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
