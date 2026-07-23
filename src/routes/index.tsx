@@ -7,8 +7,6 @@ import { TourCard } from "@/components/TourCard";
 import { Counter } from "@/components/Counter";
 import { Testimonials } from "@/components/Testimonials";
 import { CTASection } from "@/components/CTASection";
-import { AboutSection } from "@/components/AboutSection";
-import { ContactSection } from "@/components/ContactSection";
 import { Reveal } from "@/components/Reveal";
 import { tours } from "@/data/tours";
 import hero from "@/assets/hero-barcelona.jpg";
@@ -89,12 +87,12 @@ function HomePage() {
               Discover tours
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <a
-              href="#about"
+            <Link
+              to="/about"
               className="inline-flex items-center rounded-full border border-white/25 hover:border-gold hover:text-gold px-7 py-4 font-semibold transition"
             >
               Why travellers love us
-            </a>
+            </Link>
           </motion.div>
 
           <motion.div
@@ -168,10 +166,10 @@ function HomePage() {
       <section className="relative py-24 border-y border-white/10 bg-navy-deep/40">
         <div className="max-w-6xl mx-auto px-6 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-center">
           {[
-            { v: 250, s: "K+", l: "Happy Travellers" },
-            { v: 12, s: "+", l: "Locations" },
-            { v: 80, s: "+", l: "Professional Guides" },
-            { v: 14, s: "+", l: "Years Experience" },
+            { v: 1, s: "M+", l: "Happy Travellers" },
+            { v: 4, s: "+", l: "Locations" },
+            { v: 150, s: "+", l: "Professional Guides" },
+            { v: 4, s: "+", l: "Years Experience" },
           ].map((s, i) => (
             <Reveal key={s.l} delay={i * 0.08}>
               <div className="text-5xl md:text-6xl font-display text-gradient-gold">
@@ -186,8 +184,6 @@ function HomePage() {
       </section>
 
       <Testimonials />
-      <AboutSection />
-      <ContactSection />
       <CTASection />
     </SiteLayout>
   );

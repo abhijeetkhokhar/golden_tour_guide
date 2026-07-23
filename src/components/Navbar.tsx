@@ -10,9 +10,9 @@ type NavLink =
 const links: NavLink[] = [
   { kind: "route", to: "/", label: "Home", exact: true },
   { kind: "route", to: "/tours", label: "Tours" },
-  { kind: "anchor", href: "/#about", label: "About" },
+  { kind: "route", to: "/about", label: "About" },
   { kind: "route", to: "/affiliate", label: "Affiliate" },
-  { kind: "anchor", href: "/#contact", label: "Contact" },
+  { kind: "route", to: "/contact", label: "Contact" },
 ];
 
 const linkClass =

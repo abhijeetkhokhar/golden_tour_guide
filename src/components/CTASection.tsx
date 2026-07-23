@@ -32,12 +32,12 @@ export function CTASection() {
               >
                 Browse all tours
               </Link>
-              <a
-                href="/#contact"
+              <Link
+                to="/contact"
                 className="inline-flex items-center rounded-full border border-white/20 hover:border-gold hover:text-gold px-7 py-3 font-semibold transition"
               >
                 Talk to us
-              </a>
+              </Link>
             </div>
           </div>
         </Reveal>
