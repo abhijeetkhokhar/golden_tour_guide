@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -71,8 +70,8 @@ function ContactPage() {
               Say <span className="text-gradient-gold">hola</span>.
             </h1>
             <p className="mt-4 text-muted-foreground max-w-xl text-sm sm:text-base">
-              Planning your Spain adventure or need assistance with a booking? 
-              Drop us a line and our human team will reply within 24 hours.
+              For any inquiries regarding our tours, feel free to either send us
+              an email or give us a call.
             </p>
           </Reveal>
         </div>
@@ -82,7 +81,6 @@ function ContactPage() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
-            
             {/* Contact Form Column */}
             <div className="lg:col-span-7">
               <Reveal>
@@ -91,7 +89,10 @@ function ContactPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div>
-                        <label htmlFor="name-input" className="block text-sm font-medium text-foreground/80">
+                        <label
+                          htmlFor="name-input"
+                          className="block text-sm font-medium text-foreground/80"
+                        >
                           First Name
                         </label>
                         <input
@@ -104,7 +105,10 @@ function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="lastname-input" className="block text-sm font-medium text-foreground/80">
+                        <label
+                          htmlFor="lastname-input"
+                          className="block text-sm font-medium text-foreground/80"
+                        >
                           Last Name
                         </label>
                         <input
@@ -118,7 +122,10 @@ function ContactPage() {
                       </div>
                     </div>
                     <div>
-                      <label htmlFor="email-input" className="block text-sm font-medium text-foreground/80">
+                      <label
+                        htmlFor="email-input"
+                        className="block text-sm font-medium text-foreground/80"
+                      >
                         Email Address
                       </label>
                       <input
@@ -131,7 +138,10 @@ function ContactPage() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="message-input" className="block text-sm font-medium text-foreground/80">
+                      <label
+                        htmlFor="message-input"
+                        className="block text-sm font-medium text-foreground/80"
+                      >
                         How can we help?
                       </label>
                       <textarea
@@ -163,7 +173,9 @@ function ContactPage() {
                     <MapPin className="size-5" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg text-gold">Visit Our Office</h3>
+                    <h3 className="font-display text-lg text-gold">
+                      Visit Our Office
+                    </h3>
                     <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
                       Calle Rossello 132, 3-1, <br />
                       08036 Barcelona, Spain
@@ -178,7 +190,9 @@ function ContactPage() {
                     <Mail className="size-5" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg text-gold">Email Support</h3>
+                    <h3 className="font-display text-lg text-gold">
+                      Email Support
+                    </h3>
                     <p className="text-sm text-muted-foreground mt-1">
                       Our customer team is ready to assist.
                     </p>
@@ -223,15 +237,16 @@ function ContactPage() {
                     <MessageCircle className="size-6" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg text-emerald-400">Direct WhatsApp</h3>
+                    <h3 className="font-display text-lg text-emerald-400">
+                      Direct WhatsApp
+                    </h3>
                     <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                      Fastest way to reach us for immediate on-the-go booking updates or guide coordinates. Usually replies in minutes.
+                      Fastest way to reach us for immediate support.
                     </p>
                   </div>
                 </a>
               </Reveal>
             </div>
-
           </div>
         </div>
       </section>
@@ -243,7 +258,9 @@ function ContactPage() {
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-2xl font-display">Office Location</h2>
-                <p className="text-sm text-muted-foreground">Find us in the heart of Barcelona's Eixample district.</p>
+                <p className="text-sm text-muted-foreground">
+                  Find us in the heart of Barcelona's Eixample district.
+                </p>
               </div>
               <a
                 href="https://maps.google.com/?q=Calle+Rossello+132,+Barcelona,+Spain"

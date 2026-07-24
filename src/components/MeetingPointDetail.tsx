@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
 import { BookNowButton } from "@/components/BookNowButton";
-import type { Tour } from "@/data/tours";
+import { getMeetingPointBookTour, type Tour } from "@/data/tours";
 
 export function MeetingPointDetail({ tour }: { tour: Tour }) {
   const mp = tour.meetingPoint;
+  const bookTour = getMeetingPointBookTour(tour);
 
   return (
     <SiteLayout>
@@ -15,8 +16,8 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
       <section className="relative pt-20 md:pt-28 pb-12">
         <div className="absolute inset-0 -z-10">
           <img
-            src={tour.image}
-            alt={tour.title}
+            src={bookTour.image}
+            alt={bookTour.title}
             className="w-full h-full object-cover opacity-20"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/90 to-background" />
@@ -37,22 +38,22 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
           >
             <div className="flex flex-wrap gap-2 mb-4 py-6">
               <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
-                <MapPin className="size-3 text-gold" /> {tour.city}
+                <MapPin className="size-3 text-gold" /> {bookTour.city}
               </span>
-              {tour.award && (
+              {bookTour.award && (
                 <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-1 text-xs font-semibold">
-                  {tour.award}
+                  {bookTour.award}
                 </span>
               )}
             </div>
             <h1 className="text-3xl md:text-5xl font-display leading-[1.1]">
-              {tour.title}
+              {bookTour.title}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1 text-gold">
-                <Star className="size-4 fill-gold" /> {tour.rating.toFixed(1)}
+                <Star className="size-4 fill-gold" /> {bookTour.rating.toFixed(1)}
               </span>
-              <span>{tour.reviews.toLocaleString()} reviews</span>
+              <span>{bookTour.reviews.toLocaleString()} reviews</span>
             </div>
           </motion.div>
         </div>
@@ -66,10 +67,10 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
               <div className="flex items-center gap-4">
                 <div className="text-center sm:text-left">
                   <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                    From
+                    {bookTour.shortTitle} from
                   </p>
                   <p className="text-3xl md:text-4xl font-display text-gradient-gold leading-tight">
-                    €{tour.price}
+                    €{bookTour.price}
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     per person
@@ -89,7 +90,7 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
                 </div>
               </div>
               <BookNowButton
-                tour={tour}
+                tour={bookTour}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-8 py-3.5 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform text-base"
               />
             </div>

@@ -32,6 +32,7 @@ export type Tour = {
   video: string;
   bookingOptions: { language: string; rezdyUrl: string }[];
   meetingPointRoute: string;
+  meetingPointBookSlug: string;
   meetingPoint: {
     videoUrl: string;
     mapEmbedUrl: string;
@@ -99,6 +100,7 @@ export const tours: Tour[] = [
       },
     ],
     meetingPointRoute: "/meeting-point/park-guell",
+    meetingPointBookSlug: "sagrada-familia",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
@@ -146,6 +148,7 @@ export const tours: Tour[] = [
       },
     ],
     meetingPointRoute: "/meeting-point/sagrada-familia",
+    meetingPointBookSlug: "park-guell",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
@@ -202,6 +205,7 @@ export const tours: Tour[] = [
       },
     ],
     meetingPointRoute: "/meeting-point/royal-palace-madrid",
+    meetingPointBookSlug: "sagrada-familia",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
@@ -248,6 +252,7 @@ export const tours: Tour[] = [
       },
     ],
     meetingPointRoute: "/meeting-point/barcelona-walking-tour",
+    meetingPointBookSlug: "royal-palace-madrid",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
@@ -264,3 +269,6 @@ export const tours: Tour[] = [
 
 export const getTourBySlug = (slug: string) =>
   tours.find((t) => t.slug === slug);
+
+export const getMeetingPointBookTour = (tour: Tour) =>
+  getTourBySlug(tour.meetingPointBookSlug) ?? tour;
