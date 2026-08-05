@@ -157,7 +157,7 @@ export const tours: Tour[] = [
       mapNote:
         "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign near the Nativity Façade.",
       entranceNote:
-        "Meet your guide at the Nativity Façade entrance. If you do not see our guide, please watch the video above or contact us immediately.",
+        "Meet your guide at the Nativity Façade entrance. If you do not see our guide, please contact us immediately.",
       entranceImage: meetingPointSagrada,
     },
   },

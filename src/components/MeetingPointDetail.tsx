@@ -99,45 +99,55 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
       </section>
 
       {/* VIDEO SECTION */}
-      <section className="py-16">
-        <div className="max-w-5xl mx-auto px-6">
-          <Reveal>
-            <div className="flex items-center gap-3 mb-2">
-              <MapPin className="size-5 text-gold" />
-              <h2 className="text-2xl md:text-3xl font-display">
-                {tour.shortTitle} Meeting Point Direction
-              </h2>
-            </div>
-            <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 p-4 mb-6">
-              <AlertTriangle className="size-5 text-amber-400 shrink-0 mt-0.5" />
-              <p className="text-sm text-amber-200/90">
-                To avoid losing your tour and money, please ensure that you
-                watch the entire video.
-              </p>
-            </div>
-            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
-              <div
-                className="relative w-full"
-                style={{ paddingBottom: "56.25%" }}
-              >
-                <iframe
-                  src={mp.videoUrl}
-                  title={`${tour.shortTitle} Meeting Point Location`}
-                  className="absolute inset-0 w-full h-full"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+      {tour.slug === "park-guell" && (
+        <section className="py-16">
+          <div className="max-w-5xl mx-auto px-6">
+            <Reveal>
+              <div className="flex items-center gap-3 mb-2">
+                <MapPin className="size-5 text-gold" />
+                <h2 className="text-2xl md:text-3xl font-display">
+                  {tour.shortTitle} Meeting Point Direction
+                </h2>
               </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+              <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 p-4 mb-6">
+                <AlertTriangle className="size-5 text-amber-400 shrink-0 mt-0.5" />
+                <p className="text-sm text-amber-200/90">
+                  To avoid losing your tour and money, please ensure that you
+                  watch the entire video.
+                </p>
+              </div>
+              <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
+                <div
+                  className="relative w-full"
+                  style={{ paddingBottom: "56.25%" }}
+                >
+                  <iframe
+                    src={mp.videoUrl}
+                    title={`${tour.shortTitle} Meeting Point Location`}
+                    className="absolute inset-0 w-full h-full"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* GOOGLE MAP DIRECTION */}
-      <section className="py-16 border-t border-white/10">
+      <section className={`py-16 ${tour.slug === "park-guell" ? "border-t border-white/10" : ""}`}>
         <div className="max-w-5xl mx-auto px-6">
           <Reveal>
+            {tour.slug !== "park-guell" && (
+              <div className="flex items-center gap-3 mb-2">
+                <MapPin className="size-5 text-gold" />
+                <h2 className="text-2xl md:text-3xl font-display">
+                  {tour.shortTitle} Meeting Point Direction
+                </h2>
+              </div>
+            )}
             <h2 className="text-2xl md:text-3xl font-display mb-6">
               Google Map Direction
             </h2>
