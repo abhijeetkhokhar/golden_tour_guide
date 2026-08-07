@@ -104,8 +104,11 @@ function AffiliatePage() {
               booking.
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Bloggers, creators, hotels, concierges — if your audience travels
-              to Spain, you'll love working with us.
+              Whether you share your content on social media, your website, or
+              both, we have a program that’s built for you. <br></br>
+              From sponsored activities to earning commission with affiliate links, explore the
+              ways you can grow your online presence and earn with Golden Tour
+              Guide.
             </p>
             <a
               href="#apply-now"
@@ -123,10 +126,15 @@ function AffiliatePage() {
           <div className="lg:col-span-5">
             <Reveal>
               <div className="rounded-2xl border border-white/10 bg-card p-8 h-full animate-fadeIn">
-                <h2 className="text-2xl font-display text-gold">What you get</h2>
+                <h2 className="text-2xl font-display text-gold">
+                  What you get
+                </h2>
                 <ul className="mt-6 space-y-4">
                   {perks.map((p) => (
-                    <li key={p} className="flex gap-3 text-sm text-muted-foreground">
+                    <li
+                      key={p}
+                      className="flex gap-3 text-sm text-muted-foreground"
+                    >
                       <Check className="size-5 text-gold shrink-0" /> {p}
                     </li>
                   ))}
@@ -139,7 +147,9 @@ function AffiliatePage() {
           <div className="lg:col-span-7">
             <Reveal delay={0.1}>
               <div className="rounded-2xl border border-white/10 bg-card p-8 h-full animate-fadeIn">
-                <h2 className="text-2xl font-display text-white">How It Works</h2>
+                <h2 className="text-2xl font-display text-white">
+                  How It Works
+                </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
                   Make money through your website, blog, or offline.
                 </p>
@@ -174,14 +184,16 @@ function AffiliatePage() {
                 Join Us Now !
               </h2>
               <p className="mt-2 text-sm text-center text-muted-foreground max-w-lg mx-auto">
-                let’s help travelers experience the world with confidence and joy.
+                let’s help travelers experience the world with confidence and
+                joy.
               </p>
 
               <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <label className="block">
                     <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
-                      First Name <span className="text-red-500 font-sans">*</span>
+                      First Name{" "}
+                      <span className="text-red-500 font-sans">*</span>
                     </span>
                     <input
                       name="firstName"
@@ -192,7 +204,8 @@ function AffiliatePage() {
                   </label>
                   <label className="block">
                     <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
-                      Last Name <span className="text-red-500 font-sans">*</span>
+                      Last Name{" "}
+                      <span className="text-red-500 font-sans">*</span>
                     </span>
                     <input
                       name="lastName"
@@ -206,7 +219,8 @@ function AffiliatePage() {
                 <div className="grid sm:grid-cols-2 gap-6">
                   <label className="block">
                     <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
-                      Email Address <span className="text-red-500 font-sans">*</span>
+                      Email Address{" "}
+                      <span className="text-red-500 font-sans">*</span>
                     </span>
                     <input
                       name="email"

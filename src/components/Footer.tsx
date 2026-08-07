@@ -20,8 +20,8 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-4 max-w-md text-lm text-muted-foreground">
-            An award-winning travel agency providing certified guided tours,
-            private excursions and small-group experiences across Spain.
+            A dedicated and award winning travel agency providing certified
+            guided tours, private excursions, and group tours across Spain.
           </p>
         </div>
 
@@ -87,7 +87,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Golden Tour Guide S.L, All rights reserved. NIF: B09790684.
+        © {new Date().getFullYear()} Golden Tour Guide S.L, All rights reserved.
+        NIF: B09790684.
       </div>
     </footer>
   );

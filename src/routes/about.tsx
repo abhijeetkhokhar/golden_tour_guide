@@ -73,8 +73,12 @@ function AboutPage() {
               <span className="text-gradient-gold">We tell its stories.</span>
             </h1>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
-              Golden Tour Guide is a dedicated travel agency for iconic attractions. 
-              We craft intimate, expert-led walks that connect you to local culture.
+              Golden Tour Guide is a travel agency dedicated to iconic
+              attractions. You can find, compare, and book amazing tours and
+              incredible experiences. Different types of tours, tickets, and
+              activities are available at your fingertips. We offer the best
+              price guarantee for all Tours, Tickets, and Activities with a 100%
+              refund policy on cancellations.
             </p>
           </motion.div>
         </div>
@@ -90,10 +94,21 @@ function AboutPage() {
                   Our Mission & Philosophy
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Golden Tour Guide was created with a simple purpose: to rescue historical tours from corporate formula. We believe that visiting architectural landmarks like the Sagrada Família, Park Güell, or Madrid's Royal Palace shouldn't feel like a transaction. It should feel like a conversation with a passionate local friend.
+                  Our vision is to become one of the most trusted names in the
+                  tourism industry by delivering exceptional travel experiences
+                  that inspire and create lasting memories. We believe every
+                  journey should be enjoyable, seamless, and filled with
+                  meaningful moments. Through quality service, careful planning,
+                  and a commitment to customer satisfaction, we strive to make
+                  every trip truly unforgettable.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Every tour we coordinate features skip-the-line admissions, small group settings, and official, certified guides. We offer a best-price guarantee alongside a 100% refund policy on cancellations made up to 24 hours in advance — because we believe travel should be flexible, comfortable, and reliable.
+                  We are dedicated to exceeding expectations by providing
+                  reliable support, personalized experiences, and outstanding
+                  value. As we continue to grow, our focus remains on
+                  innovation, excellence, and building lasting relationships
+                  with travelers while creating memorable journeys that people
+                  can trust and enjoy.
                 </p>
               </Reveal>
             </div>
@@ -142,7 +157,8 @@ function AboutPage() {
                 The pillars of our experiences
               </h2>
               <p className="mt-4 text-muted-foreground text-sm md:text-base">
-                We design and operate every single itinerary around four core values to ensure your time in Spain is unforgettable.
+                We design and operate every single itinerary around four core
+                values to ensure your time in Spain is unforgettable.
               </p>
             </Reveal>
           </div>
@@ -160,8 +176,12 @@ function AboutPage() {
                         {v.tag}
                       </span>
                     </div>
-                    <h3 className="mt-6 text-lg font-display group-hover:text-gold transition-colors">{v.title}</h3>
-                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{v.text}</p>
+                    <h3 className="mt-6 text-lg font-display group-hover:text-gold transition-colors">
+                      {v.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                      {v.text}
+                    </p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-white/5 text-xs text-gold">
                     Pillar 0{i + 1}
@@ -180,29 +200,48 @@ function AboutPage() {
           <Reveal>
             <div className="inline-flex items-center gap-1 text-gold mb-4">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-5 fill-gold animate-pulse" style={{ animationDelay: `${i * 0.15}s` }} />
+                <Star
+                  key={i}
+                  className="size-5 fill-gold animate-pulse"
+                  style={{ animationDelay: `${i * 0.15}s` }}
+                />
               ))}
             </div>
             <h3 className="text-3xl md:text-4xl font-display text-gradient-gold">
               Award-Winning Guided Experiences
             </h3>
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              In 2023 and 2024, our Park Güell and Sagrada Família guided walks were rated among the best experiences in Barcelona, achieving high traveller accolades.
+              In 2023 and 2024, our Park Güell and Sagrada Família guided walks
+              were rated among the best experiences in Barcelona, achieving high
+              traveller accolades.
             </p>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 max-w-2xl mx-auto">
               <div className="border border-white/10 bg-card shadow-elegant rounded-2xl p-6 text-center hover:border-gold/30 transition-colors">
-                <span className="block text-3xl font-display text-gradient-gold font-bold">2023</span>
-                <span className="block text-sm font-semibold mt-1">Best Guided Tour Agency</span>
-                <span className="block text-xs text-muted-foreground mt-1">Barcelona Tourism Focus</span>
+                <span className="block text-3xl font-display text-gradient-gold font-bold">
+                  2023
+                </span>
+                <span className="block text-sm font-semibold mt-1">
+                  Best Guided Tour Agency
+                </span>
+                <span className="block text-xs text-muted-foreground mt-1">
+                  Barcelona Tourism Focus
+                </span>
               </div>
               <div className="border border-white/10 bg-card shadow-elegant rounded-2xl p-6 text-center hover:border-gold/30 transition-colors">
-                <span className="block text-3xl font-display text-gradient-gold font-bold">2024</span>
-                <span className="block text-sm font-semibold mt-1">Travellers' Choice Award</span>
-                <span className="block text-xs text-muted-foreground mt-1">Iconic Attractions Excellence</span>
+                <span className="block text-3xl font-display text-gradient-gold font-bold">
+                  2024
+                </span>
+                <span className="block text-sm font-semibold mt-1">
+                  Travellers' Choice Award
+                </span>
+                <span className="block text-xs text-muted-foreground mt-1">
+                  Iconic Attractions Excellence
+                </span>
               </div>
             </div>
             <p className="mt-8 text-sm text-muted-foreground italic">
-              "We're a small, hands-on team — every booking is read by a human, and every guide is personally hand-picked."
+              "We're a small, hands-on team — every booking is read by a human,
+              and every guide is personally hand-picked."
             </p>
           </Reveal>
         </div>
@@ -216,7 +255,8 @@ function AboutPage() {
               Ready to explore with us?
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto mb-10 text-sm md:text-base">
-              Browse our small-group guided tours and private excursions. Secure your spot today with flexible cancellations.
+              Browse our small-group guided tours and private excursions. Secure
+              your spot today with flexible cancellations.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
