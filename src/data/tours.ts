@@ -102,7 +102,7 @@ export const tours: Tour[] = [
     meetingPointRoute: "/meeting-point/park-guell",
     meetingPointBookSlug: "sagrada-familia",
     meetingPoint: {
-      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      videoUrl: "https://www.youtube.com/embed/EnnTOdXUo18",
       mapEmbedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2991.8!2d2.1526!3d41.4145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a2f60e47b4f9%3A0x9a1b7b9c0e3d2f1a!2sCtra.%20del%20Carmel%2C%2023%2C%2008024%20Barcelona!5e0!3m2!1sen!2ses!4v1700000000000",
       address: "Ctra. del Carmel, 23, 08024 Barcelona, Spain",
@@ -212,9 +212,9 @@ export const tours: Tour[] = [
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.5!2d-3.7143!3d40.4180!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42287e4b12b1b%3A0x6a08f4e0e0e0e0e0!2sRoyal%20Palace%20of%20Madrid!5e0!3m2!1sen!2ses!4v1700000000002",
       address: "Calle de Bailén, s/n, 28071 Madrid, Spain",
       mapNote:
-        "Please arrive 15 minutes before your tour. Your guide will be waiting near the main entrance gate with a Golden Tour Guide sign.",
+        "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign near the Nativity Façade.",
       entranceNote:
-        "This is the main entrance of the Royal Palace. Your guide will be standing right next to the ticket booth area.",
+        "Meet your guide at the Nativity Façade entrance. If you do not see our guide, please contact us immediately.",
       entranceImage: meetingPointRoyalPalace,
     },
   },
