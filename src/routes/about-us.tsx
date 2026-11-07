@@ -4,7 +4,7 @@ import { Award, Globe2, Heart, Users, ShieldCheck, ArrowRight, Star } from "luci
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
 
-export const Route = createFileRoute("/about")({
+export const Route = createFileRoute("/about-us")({
   head: () => ({
     meta: [
       { title: "About Us — Golden Tour Guide" },
@@ -267,7 +267,7 @@ function AboutPage() {
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/contact"
+                to="/contact-us"
                 className="inline-flex items-center rounded-full border border-white/20 hover:border-gold hover:text-gold px-7 py-3.5 font-semibold transition"
               >
                 Get In Touch

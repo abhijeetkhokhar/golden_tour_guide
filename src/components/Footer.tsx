@@ -19,24 +19,24 @@ export function Footer() {
               Golden Tour Guide
             </span>
           </Link>
-          <p className="mt-4 max-w-md text-lm text-muted-foreground">
+          <p className="mt-4 max-w-md text-base text-muted-foreground">
             A dedicated and award winning travel agency providing certified
             guided tours, private excursions, and group tours across Spain.
           </p>
         </div>
 
         <div>
-          <h4 className="text-lm font-semibold tracking-widest text-gold uppercase">
+          <h4 className="text-base font-semibold tracking-widest text-gold uppercase">
             Company
           </h4>
-          <ul className="mt-4 space-y-2 text-lm">
+          <ul className="mt-4 space-y-2 text-base">
             <li>
-              <Link to="/about" className="hover:text-gold transition">
+              <Link to="/about-us" className="hover:text-gold transition">
                 About us
               </Link>
             </li>
             <li>
-              <Link to="/contact" className="hover:text-gold transition">
+              <Link to="/contact-us" className="hover:text-gold transition">
                 Contact us
               </Link>
             </li>
@@ -59,10 +59,10 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-lm font-semibold tracking-widest text-gold uppercase">
+          <h4 className="text-base font-semibold tracking-widest text-gold uppercase">
             Get in touch
           </h4>
-          <ul className="mt-4 space-y-3 text-lm text-muted-foreground">
+          <ul className="mt-4 space-y-3 text-base text-muted-foreground">
             <li className="flex gap-2">
               <MapPin className="size-4 mt-0.5 text-gold shrink-0" />
               <span>Calle Rossello 132, 3-1, 08036 Barcelona, Spain</span>

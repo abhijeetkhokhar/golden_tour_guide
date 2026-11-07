@@ -12,7 +12,7 @@ export function TourCard({ tour, index = 0 }: { tour: Tour; index?: number }) {
       transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card shadow-elegant hover:border-gold/40 transition-colors"
     >
-      <Link to="/tours/$slug" params={{ slug: tour.slug }} className="block">
+      <Link to="/$slug" params={{ slug: tour.slug }} className="block">
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
             src={tour.image}

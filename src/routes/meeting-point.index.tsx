@@ -73,8 +73,7 @@ function MeetingPointPage() {
                       the meeting point.
                     </p>
                     <Link
-                      to="/meeting-point/$slug"
-                      params={{ slug: mp.slug }}
+                      to={mp.route}
                       className="mt-5 inline-flex items-center justify-center rounded-full bg-gradient-gold text-gold-foreground px-5 py-2.5 text-sm font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform"
                     >
                       Meeting Point

@@ -5,11 +5,11 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { CTASection } from "@/components/CTASection";
 import { Reveal } from "@/components/Reveal";
 import { BookNowButton } from "@/components/BookNowButton";
-import { getTourBySlug, tours, type Tour } from "@/data/tours";
+import { absoluteUrl, getTourBySlug, tours, type Tour } from "@/data/tours";
 import { TourCard } from "@/components/TourCard";
 import { LazyVideo } from "@/components/LazyVideo";
 
-export const Route = createFileRoute("/tours/$slug")({
+export const Route = createFileRoute("/$slug")({
   loader: ({ params }): { tour: Tour } => {
     const tour = getTourBySlug(params.slug);
     if (!tour) throw notFound();
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/tours/$slug")({
         { name: "description", content: t.tagline },
         { property: "og:title", content: t.title },
         { property: "og:description", content: t.tagline },
-        { property: "og:image", content: t.image },
+        { property: "og:image", content: absoluteUrl(t.image) },
         { property: "og:type", content: "product" },
       ],
       scripts: [
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/tours/$slug")({
             "@context": "https://schema.org",
             "@type": "Product",
             name: t.title,
-            image: t.image,
+            image: absoluteUrl(t.image),
             description: t.description,
             offers: { "@type": "Offer", price: t.price, priceCurrency: "EUR" },
             aggregateRating: {
@@ -51,7 +51,7 @@ export const Route = createFileRoute("/tours/$slug")({
     <SiteLayout>
       <div className="min-h-[60vh] grid place-items-center text-center px-6">
         <div>
-          <h1 className="text-4xl font-display">Tour not found</h1>
+          <h1 className="text-4xl font-display">Page not found</h1>
           <Link
             to="/tours"
             className="mt-6 inline-block text-gold hover:underline"

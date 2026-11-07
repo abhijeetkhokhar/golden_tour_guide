@@ -88,7 +88,7 @@ function HomePage() {
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              to="/about"
+              to="/about-us"
               className="inline-flex items-center rounded-full border border-white/25 hover:border-gold hover:text-gold px-7 py-4 font-semibold transition"
             >
               Why travellers love us

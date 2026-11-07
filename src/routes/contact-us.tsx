@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { submitContact } from "@/lib/api/contact.functions";
 
-export const Route = createFileRoute("/contact")({
+export const Route = createFileRoute("/contact-us")({
   head: () => ({
     meta: [
       { title: "Contact Us — Golden Tour Guide" },

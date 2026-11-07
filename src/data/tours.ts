@@ -13,6 +13,13 @@ import meetingPointSagrada from "@/assets/meeting_point_sagrada.jpg";
 import meetingPointRoyalPalace from "@/assets/meeting_point_royalPalace.jpg";
 import meetingPointWalkingTour from "@/assets/meeting_point_walkingTour.jpg";
 
+// Meeting point URLs match the existing live site (goldentourguide.com).
+export type MeetingPointRoute =
+  | "/park-guell-meeting-point"
+  | "/sagrada-familia-meeting-point"
+  | "/royal-palace-meeting-point"
+  | "/bcn-walking-tour-meeting-point";
+
 export type Tour = {
   slug: string;
   city: "Barcelona" | "Madrid";
@@ -31,10 +38,9 @@ export type Tour = {
   image: string;
   video: string;
   bookingOptions: { language: string; rezdyUrl: string }[];
-  meetingPointRoute: string;
-  meetingPointBookSlug: string;
+  meetingPointRoute: MeetingPointRoute;
   meetingPoint: {
-    videoUrl: string;
+    videoUrl?: string;
     mapEmbedUrl: string;
     address: string;
     mapNote: string;
@@ -99,12 +105,11 @@ export const tours: Tour[] = [
           "https://goldentourguide.rezdy.com/531128/spanish-park-g-ell-guided-tour",
       },
     ],
-    meetingPointRoute: "/meeting-point/park-guell",
-    meetingPointBookSlug: "sagrada-familia",
+    meetingPointRoute: "/park-guell-meeting-point",
     meetingPoint: {
       videoUrl: "https://www.youtube.com/embed/EnnTOdXUo18",
       mapEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2991.8!2d2.1526!3d41.4145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a2f60e47b4f9%3A0x9a1b7b9c0e3d2f1a!2sCtra.%20del%20Carmel%2C%2023%2C%2008024%20Barcelona!5e0!3m2!1sen!2ses!4v1700000000000",
+        "https://www.google.com/maps?q=Ctra.%20del%20Carmel%2C%2023%2C%2008024%20Barcelona%2C%20Spain&output=embed",
       address: "Ctra. del Carmel, 23, 08024 Barcelona, Spain",
       mapNote:
         "Please note, that any navigation system that instructs you to walk through the Park to reach the meeting point is incorrect. Watch the video above.",
@@ -147,12 +152,10 @@ export const tours: Tour[] = [
           "https://goldentourguide.rezdy.com/552427/english-sagrada-familia-skip-the-line-tour-with-certified-guide",
       },
     ],
-    meetingPointRoute: "/meeting-point/sagrada-familia",
-    meetingPointBookSlug: "park-guell",
+    meetingPointRoute: "/sagrada-familia-meeting-point",
     meetingPoint: {
-      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.2!2d2.1744!3d41.4036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a25c38e26a57%3A0x4b0e0f0e0a0b0c0d!2sSagrada%20Familia!5e0!3m2!1sen!2ses!4v1700000000001",
+        "https://www.google.com/maps?q=Carrer%20de%20Proven%C3%A7a%2C%20440%2C%2008025%20Barcelona%2C%20Spain&output=embed",
       address: "Carrer de Provença, 440, 08025 Barcelona, Spain",
       mapNote:
         "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign near the Nativity Façade.",
@@ -204,17 +207,15 @@ export const tours: Tour[] = [
           "https://goldentourguide.rezdy.com/767031/italian-royal-palace-guided-tour-with-skip-the-line-tickets",
       },
     ],
-    meetingPointRoute: "/meeting-point/royal-palace-madrid",
-    meetingPointBookSlug: "sagrada-familia",
+    meetingPointRoute: "/royal-palace-meeting-point",
     meetingPoint: {
-      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.5!2d-3.7143!3d40.4180!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42287e4b12b1b%3A0x6a08f4e0e0e0e0e0!2sRoyal%20Palace%20of%20Madrid!5e0!3m2!1sen!2ses!4v1700000000002",
+        "https://www.google.com/maps?q=Calle%20de%20Bail%C3%A9n%2C%20s/n%2C%2028071%20Madrid%2C%20Spain&output=embed",
       address: "Calle de Bailén, s/n, 28071 Madrid, Spain",
       mapNote:
-        "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign near the Nativity Façade.",
+        "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign outside the Royal Palace entrance on Calle de Bailén.",
       entranceNote:
-        "Meet your guide at the Nativity Façade entrance. If you do not see our guide, please contact us immediately.",
+        "Meet your guide outside the Royal Palace entrance on Calle de Bailén. If you do not see our guide, please contact us immediately.",
       entranceImage: meetingPointRoyalPalace,
     },
   },
@@ -251,12 +252,10 @@ export const tours: Tour[] = [
           "https://goldentourguide.rezdy.com/710228/barcelona-walking-tour-old-town-hidden-gems-gothic-quarter-secrets",
       },
     ],
-    meetingPointRoute: "/meeting-point/barcelona-walking-tour",
-    meetingPointBookSlug: "royal-palace-madrid",
+    meetingPointRoute: "/bcn-walking-tour-meeting-point",
     meetingPoint: {
-      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       mapEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.5!2d2.1735!3d41.3851!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a2f9c0e0b0a0%3A0xb0b0b0b0b0b0b0b0!2sPla%C3%A7a%20de%20Catalunya!5e0!3m2!1sen!2ses!4v1700000000003",
+        "https://www.google.com/maps?q=Pla%C3%A7a%20de%20Catalunya%2C%2008002%20Barcelona%2C%20Spain&output=embed",
       address: "Plaça de Catalunya, 08002 Barcelona, Spain",
       mapNote:
         "Meet at Plaça de Catalunya, near the Hard Rock Café. Look for the guide with the Golden Tour Guide umbrella.",
@@ -270,5 +269,8 @@ export const tours: Tour[] = [
 export const getTourBySlug = (slug: string) =>
   tours.find((t) => t.slug === slug);
 
-export const getMeetingPointBookTour = (tour: Tour) =>
-  getTourBySlug(tour.meetingPointBookSlug) ?? tour;
+// Public site origin, used for absolute URLs in social/SEO meta tags.
+export const SITE_URL = "https://goldentourguide.com";
+
+export const absoluteUrl = (path: string) =>
+  path.startsWith("http") ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
