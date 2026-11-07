@@ -67,20 +67,25 @@ function AffiliatePage() {
     const formData = new FormData(form);
     setSending(true);
     try {
-      await submitAffiliate({
+      const result = await submitAffiliate({
         data: {
-          firstName: String(formData.get("firstName")),
-          lastName: String(formData.get("lastName")),
-          email: String(formData.get("email")),
-          phone: String(formData.get("phone")),
-          note: String(formData.get("note")),
+          firstName: String(formData.get("firstName") ?? ""),
+          lastName: String(formData.get("lastName") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          phone: String(formData.get("phone") ?? ""),
+          note: String(formData.get("note") ?? ""),
+          website: String(formData.get("website") ?? ""),
         },
       });
+      if (!result.ok) {
+        toast.error(result.error);
+        return;
+      }
       toast.success("Application submitted successfully! We will get back to you soon.");
       form.reset();
-    } catch (error) {
+    } catch {
       toast.error(
-        error instanceof Error ? error.message : "Something went wrong. Please try again."
+        "Something went wrong. Please try again or email us at hello@goldentourguide.com.",
       );
     } finally {
       setSending(false);
@@ -188,7 +193,16 @@ function AffiliatePage() {
                 joy.
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+              <form onSubmit={handleSubmit} className="relative mt-8 space-y-6">
+                {/* Honeypot: hidden from people, bots fill it in */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
                 <div className="grid sm:grid-cols-2 gap-6">
                   <label className="block">
                     <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">

@@ -14,14 +14,19 @@ export function ContactSection() {
     const formData = new FormData(form);
     setSending(true);
     try {
-      await submitContact({
+      const result = await submitContact({
         data: {
-          name: String(formData.get("name")),
-          lastName: String(formData.get("lastName")),
-          email: String(formData.get("email")),
-          message: String(formData.get("message")),
+          name: String(formData.get("name") ?? ""),
+          lastName: String(formData.get("lastName") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          message: String(formData.get("message") ?? ""),
+          website: String(formData.get("website") ?? ""),
         },
       });
+      if (!result.ok) {
+        toast.error(result.error);
+        return;
+      }
       toast.success("Message sent — we'll be in touch within 24 hours.");
       form.reset();
     } catch {
@@ -54,8 +59,17 @@ export function ContactSection() {
           <Reveal>
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-white/10 bg-card p-8 space-y-5"
+              className="relative rounded-2xl border border-white/10 bg-card p-8 space-y-5"
             >
+              {/* Honeypot: hidden from people, bots fill it in */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className="block">
                   <span className="text-sm font-medium">First Name</span>
