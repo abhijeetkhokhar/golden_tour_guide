@@ -40,11 +40,17 @@ export type Tour = {
   bookingOptions: { language: string; rezdyUrl: string }[];
   meetingPointRoute: MeetingPointRoute;
   meetingPoint: {
+    /** Page heading, e.g. "Park Guell" → "Park Guell Meeting Point" */
+    title: string;
+    /** Another tour promoted on this meeting point page (as on the live site). */
+    promoSlug?: string;
     videoUrl?: string;
     mapEmbedUrl: string;
-    address: string;
-    mapNote: string;
-    entranceNote: string;
+    /** Paragraphs under "Google Map Direction". Lines wrapped in *…* render as warnings. */
+    mapLines: string[];
+    entranceHeading: string;
+    /** Paragraphs under the meeting point photo. Lines wrapped in *…* render as warnings. */
+    entranceLines: string[];
     entranceImage: string;
   };
 };
@@ -107,14 +113,19 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/park-guell-meeting-point",
     meetingPoint: {
+      title: "Park Guell",
+      promoSlug: "sagrada-familia",
       videoUrl: "https://www.youtube.com/embed/EnnTOdXUo18",
       mapEmbedUrl:
-        "https://www.google.com/maps?q=Ctra.%20del%20Carmel%2C%2023%2C%2008024%20Barcelona%2C%20Spain&output=embed",
-      address: "Ctra. del Carmel, 23, 08024 Barcelona, Spain",
-      mapNote:
+        "https://maps.google.com/maps?q=Ctra.%20del%20Carmel%2C%2023%2C%2008024%20Barcelona%2C%20Spain%20&t=m&z=17&output=embed&iwloc=near",
+      mapLines: [
         "Please note, that any navigation system that instructs you to walk through the Park to reach the meeting point is incorrect. Watch the video above.",
-      entranceNote:
-        "This is your entrance. If you do not see this entrance, that means you are at the wrong place. Watch the video above.",
+        "Address: Ctra. del Carmel, 23, 08024 Barcelona, Spain",
+      ],
+      entranceHeading: "Picture of the Meeting Point Entrance",
+      entranceLines: [
+        "This is your entrance, If you do not see this entrance, that means you are at the wrong place. Watch the video above.",
+      ],
       entranceImage: meetingPointParkGuell,
     },
   },
@@ -154,13 +165,19 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/sagrada-familia-meeting-point",
     meetingPoint: {
+      title: "Sagrada Familia",
+      promoSlug: "park-guell",
       mapEmbedUrl:
-        "https://www.google.com/maps?q=Carrer%20de%20Proven%C3%A7a%2C%20440%2C%2008025%20Barcelona%2C%20Spain&output=embed",
-      address: "Carrer de Provença, 440, 08025 Barcelona, Spain",
-      mapNote:
-        "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign near the Nativity Façade.",
-      entranceNote:
-        "Meet your guide at the Nativity Façade entrance. If you do not see our guide, please contact us immediately.",
+        "https://maps.google.com/maps?q=Carrer%20de%20Mallorca%2C%20418%2C%20L%27Eixample%2C%2008013%20Barcelona&t=m&z=17&output=embed&iwloc=near",
+      mapLines: [
+        "Find your guide holding a Golden Tour Guide sign inside the souvenir shop at C/ de Mallorca, 418, 08013 Barcelona. The souvenir shop name is Ringels, Please check the picture below.",
+        "*Customers must bring an ID to prove their age. If you cannot show the correct proof of age, Sagrada Familia will not allow entry, and you won’t be able to get a refund.*",
+      ],
+      entranceHeading: "Picture of the Meeting Point",
+      entranceLines: [
+        "This is your meeting point, If you do not see this shop, that means you are at the wrong place. The meeting point is conveniently located just a 2-minute walk from the Sagrada Familia metro station.",
+        "*Customers must bring an ID to prove their age. If you cannot show the correct proof of age, Sagrada Familia will not allow entry, and you won’t be able to get a refund.*",
+      ],
       entranceImage: meetingPointSagrada,
     },
   },
@@ -209,13 +226,15 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/royal-palace-meeting-point",
     meetingPoint: {
+      title: "Royal Palace",
       mapEmbedUrl:
-        "https://www.google.com/maps?q=Calle%20de%20Bail%C3%A9n%2C%20s/n%2C%2028071%20Madrid%2C%20Spain&output=embed",
-      address: "Calle de Bailén, s/n, 28071 Madrid, Spain",
-      mapNote:
-        "Please arrive 15 minutes before your scheduled tour time. Look for the guide holding a Golden Tour Guide sign outside the Royal Palace entrance on Calle de Bailén.",
-      entranceNote:
-        "Meet your guide outside the Royal Palace entrance on Calle de Bailén. If you do not see our guide, please contact us immediately.",
+        "https://maps.google.com/maps?q=C.%20de%20Carlos%20III%2C%201%2C%20Centro%2C%2028013%20Madrid&t=m&z=17&output=embed&iwloc=near",
+      mapLines: [
+        "Your guide will be inside the souvenir shop, holding a “Golden Tour Guide” sign at this address: C. de Carlos III, 1, Centro, 28013 Madrid. Please do not go directly to the Royal Palace.",
+        "*Please arrive 15 minutes early to meet your guide and complete the check-in process.*",
+      ],
+      entranceHeading: "Picture of the Meeting Point",
+      entranceLines: [],
       entranceImage: meetingPointRoyalPalace,
     },
   },
@@ -254,13 +273,15 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/bcn-walking-tour-meeting-point",
     meetingPoint: {
+      title: "Barcelona Walking Tour",
       mapEmbedUrl:
-        "https://www.google.com/maps?q=Pla%C3%A7a%20de%20Catalunya%2C%2008002%20Barcelona%2C%20Spain&output=embed",
-      address: "Plaça de Catalunya, 08002 Barcelona, Spain",
-      mapNote:
-        "Meet at Plaça de Catalunya, near the Hard Rock Café. Look for the guide with the Golden Tour Guide umbrella.",
-      entranceNote:
-        "Your guide will be standing near the fountain at Plaça de Catalunya holding a yellow umbrella. Please arrive 10 minutes early.",
+        "https://maps.google.com/maps?q=Pl.%20de%20Catalunya%2C%2031%2C%20L%27Eixample%2C%2008002%20Barcelona&t=m&z=17&output=embed&iwloc=near",
+      mapLines: [
+        "Address: Pl. de Catalunya, 31, L’Eixample, 08002 Barcelona",
+        "Your tour guide will be waiting in front of the Fountain of the Six Putti, holding a blue Golden Tour Guide umbrella for easy recognition.",
+      ],
+      entranceHeading: "Picture of the Meeting Point",
+      entranceLines: [],
       entranceImage: meetingPointWalkingTour,
     },
   },
@@ -268,6 +289,9 @@ export const tours: Tour[] = [
 
 export const getTourBySlug = (slug: string) =>
   tours.find((t) => t.slug === slug);
+
+export const getMeetingPointPromoTour = (tour: Tour) =>
+  tour.meetingPoint.promoSlug ? getTourBySlug(tour.meetingPoint.promoSlug) : undefined;
 
 // Public site origin, used for absolute URLs in social/SEO meta tags.
 export const SITE_URL = "https://goldentourguide.com";

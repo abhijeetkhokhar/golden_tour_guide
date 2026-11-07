@@ -1,22 +1,46 @@
 import { Link } from "@tanstack/react-router";
-import { Check, MapPin, Star, AlertTriangle } from "lucide-react";
+import { MapPin, Star, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
 import { BookNowButton } from "@/components/BookNowButton";
-import type { Tour } from "@/data/tours";
+import { getMeetingPointPromoTour, type Tour } from "@/data/tours";
+
+// Renders a paragraph from the meeting point data. Lines wrapped in *…* are warnings,
+// and lines starting with "Address:" get a map pin — matching the live site's copy.
+function InfoLine({ text }: { text: string }) {
+  if (text.startsWith("*") && text.endsWith("*")) {
+    return (
+      <p className="flex items-start gap-2 text-sm italic text-amber-200/90">
+        <AlertTriangle className="size-4 text-amber-400 shrink-0 mt-0.5" />
+        <span>{text}</span>
+      </p>
+    );
+  }
+  if (text.startsWith("Address:")) {
+    return (
+      <p className="text-sm font-medium text-foreground flex items-start gap-2">
+        <MapPin className="size-4 text-gold shrink-0 mt-0.5" />
+        <span>{text}</span>
+      </p>
+    );
+  }
+  return <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>;
+}
 
 export function MeetingPointDetail({ tour }: { tour: Tour }) {
   const mp = tour.meetingPoint;
+  const promo = getMeetingPointPromoTour(tour);
 
   return (
     <SiteLayout>
-      {/* HERO — Tour Summary */}
+      {/* HERO */}
       <section className="relative pt-20 md:pt-28 pb-12">
         <div className="absolute inset-0 -z-10">
           <img
-            src={tour.image}
-            alt={tour.title}
+            src={(promo ?? tour).image}
+            alt=""
+            aria-hidden
             className="w-full h-full object-cover opacity-20"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/90 to-background" />
@@ -34,70 +58,57 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
+            className="mt-6"
           >
-            <div className="flex flex-wrap gap-2 mb-4 py-6">
-              <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
-                <MapPin className="size-3 text-gold" /> {tour.city}
-              </span>
-              {tour.award && (
-                <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-1 text-xs font-semibold">
-                  {tour.award}
-                </span>
-              )}
-            </div>
-            <h1 className="text-3xl md:text-5xl font-display leading-[1.1]">
-              {tour.title}
+            <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
+              <MapPin className="size-3 text-gold" /> {tour.city}
+            </span>
+            <h1 className="mt-4 text-3xl md:text-5xl font-display leading-[1.1]">
+              {mp.title} <span className="text-gradient-gold">Meeting Point</span>
             </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-1 text-gold">
-                <Star className="size-4 fill-gold" /> {tour.rating.toFixed(1)}
-              </span>
-              <span>{tour.reviews.toLocaleString()} reviews</span>
-            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* BOOKING BAR — top priority */}
-      <section className="py-1 px-6 -mt-2">
-        <div className="max-w-5xl mx-auto">
-          <Reveal>
-            <div className="rounded-2xl border border-gold/20 bg-card/80 backdrop-blur-md p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-              <div className="flex items-center gap-4">
-                <div className="text-center sm:text-left">
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                    {tour.shortTitle} from
-                  </p>
-                  <p className="text-3xl md:text-4xl font-display text-gradient-gold leading-tight">
-                    €{tour.price}
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    per person
-                  </p>
-                </div>
-                <div className="hidden sm:block h-10 w-px bg-white/10" />
-                <div className="hidden sm:flex items-center gap-3 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Check className="size-3 text-gold" /> Skip the queue
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Check className="size-3 text-gold" /> Mobile voucher
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Check className="size-3 text-gold" /> Free cancellation
-                  </span>
+      {/* PROMOTED TOUR (same cross-sell as the live site) */}
+      {promo && (
+        <section className="py-1 px-6 -mt-2">
+          <div className="max-w-5xl mx-auto">
+            <Reveal>
+              <div className="rounded-2xl border border-gold/20 bg-card/80 backdrop-blur-md p-5 shadow-lg">
+                <p className="text-sm font-semibold text-gold text-center sm:text-left">
+                  🌟 Barcelona’s Award-Winning Tour – Book Before It’s Sold Out! 🌟
+                </p>
+                <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-center sm:text-left">
+                    <h2 className="text-xl md:text-2xl font-display">{promo.title}</h2>
+                    <div className="mt-2 flex flex-wrap justify-center sm:justify-start items-center gap-3 text-sm text-muted-foreground">
+                      {promo.award && (
+                        <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-0.5 text-xs font-semibold">
+                          {promo.award}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 text-gold">
+                        <Star className="size-4 fill-gold" /> {promo.rating.toFixed(1)}/5
+                      </span>
+                      <span>Reviews: {promo.reviews.toLocaleString()}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <p className="text-3xl font-display text-gradient-gold">€{promo.price}</p>
+                    <BookNowButton
+                      tour={promo}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-8 py-3.5 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform text-base"
+                    />
+                  </div>
                 </div>
               </div>
-              <BookNowButton
-                tour={tour}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-8 py-3.5 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform text-base"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
-      {/* VIDEO SECTION */}
+      {/* VIDEO DIRECTIONS */}
       {mp.videoUrl && (
         <section className="py-16">
           <div className="max-w-5xl mx-auto px-6">
@@ -105,7 +116,7 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
               <div className="flex items-center gap-3 mb-2">
                 <MapPin className="size-5 text-gold" />
                 <h2 className="text-2xl md:text-3xl font-display">
-                  {tour.shortTitle} Meeting Point Direction
+                  {mp.title} Meeting Point Direction
                 </h2>
               </div>
               <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 p-4 mb-6">
@@ -116,13 +127,10 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
                 </p>
               </div>
               <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
-                <div
-                  className="relative w-full"
-                  style={{ paddingBottom: "56.25%" }}
-                >
+                <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
                   <iframe
                     src={mp.videoUrl}
-                    title={`${tour.shortTitle} Meeting Point Location`}
+                    title={`${mp.title} Meeting Point Direction`}
                     className="absolute inset-0 w-full h-full"
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -139,30 +147,18 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
       <section className={`py-16 ${mp.videoUrl ? "border-t border-white/10" : ""}`}>
         <div className="max-w-5xl mx-auto px-6">
           <Reveal>
-            {!mp.videoUrl && (
-              <div className="flex items-center gap-3 mb-2">
-                <MapPin className="size-5 text-gold" />
-                <h2 className="text-2xl md:text-3xl font-display">
-                  {tour.shortTitle} Meeting Point Direction
-                </h2>
-              </div>
-            )}
             <h2 className="text-2xl md:text-3xl font-display mb-6">
               Google Map Direction
             </h2>
-            <div className="rounded-lg bg-navy-soft/40 border border-white/10 p-5 mb-6">
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {mp.mapNote}
-              </p>
-              <p className="mt-3 text-sm font-medium text-foreground flex items-center gap-2">
-                <MapPin className="size-4 text-gold shrink-0" />
-                <span>Address: {mp.address}</span>
-              </p>
+            <div className="rounded-lg bg-navy-soft/40 border border-white/10 p-5 mb-6 space-y-3">
+              {mp.mapLines.map((line) => (
+                <InfoLine key={line} text={line} />
+              ))}
             </div>
             <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
               <iframe
                 src={mp.mapEmbedUrl}
-                title={`Map to ${tour.shortTitle} meeting point`}
+                title={`Map to ${mp.title} meeting point`}
                 className="w-full h-[400px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -173,23 +169,25 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
         </div>
       </section>
 
-      {/* ENTRANCE PHOTO */}
+      {/* MEETING POINT PHOTO */}
       <section className="py-16 border-t border-white/10">
         <div className="max-w-5xl mx-auto px-6">
           <Reveal>
             <h2 className="text-2xl md:text-3xl font-display mb-4">
-              Picture of the Meeting Point Entrance
+              {mp.entranceHeading}
             </h2>
-            <div className="rounded-lg bg-navy-soft/40 border border-white/10 p-5 mb-6">
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {mp.entranceNote}
-              </p>
-            </div>
+            {mp.entranceLines.length > 0 && (
+              <div className="rounded-lg bg-navy-soft/40 border border-white/10 p-5 mb-6 space-y-3">
+                {mp.entranceLines.map((line) => (
+                  <InfoLine key={line} text={line} />
+                ))}
+              </div>
+            )}
             <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
               <img
                 src={mp.entranceImage}
-                alt={`Meeting point entrance for ${tour.shortTitle}`}
-                className="w-full h-[350px] object-cover"
+                alt={`${mp.title} meeting point`}
+                className="w-full h-auto max-h-[500px] object-cover"
               />
             </div>
           </Reveal>
@@ -215,7 +213,7 @@ export function MeetingPointDetail({ tour }: { tour: Tour }) {
                 WhatsApp us
               </a>
               <a
-                href={`mailto:hello@goldentourguide.com?subject=Meeting point for ${tour.shortTitle}`}
+                href={`mailto:hello@goldentourguide.com?subject=Meeting point for ${mp.title}`}
                 className="inline-flex items-center rounded-full border border-white/20 hover:border-gold hover:text-gold px-6 py-3 font-semibold transition"
               >
                 Email us

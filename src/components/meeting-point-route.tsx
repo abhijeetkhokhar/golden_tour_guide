@@ -18,7 +18,7 @@ export function meetingPointRouteOptions(tourSlug: string) {
       if (!t) return { meta: [{ title: "Meeting Point — Golden Tour Guide" }] };
       return {
         meta: [
-          { title: `${t.shortTitle} Meeting Point — Golden Tour Guide` },
+          { title: `${t.meetingPoint.title} Meeting Point — Golden Tour Guide` },
           {
             name: "description",
             content: `Find the meeting point for ${t.title}. Directions, map and entrance details.`,
