@@ -17,6 +17,13 @@ export const Route = createFileRoute("/about-us")({
   component: AboutPage,
 });
 
+const awards = [
+  { year: 2023, title: "Best Guided Tour Agency", subtitle: "Barcelona Tourism Focus" },
+  { year: 2024, title: "Travellers' Choice Award", subtitle: "Iconic Attractions Excellence" },
+  { year: 2025, title: "Travellers' Choice Award", subtitle: "Tripadvisor" },
+  { year: 2026, title: "Travellers' Choice Award", subtitle: "Tripadvisor" },
+];
+
 const values = [
   {
     icon: Award,
@@ -190,7 +197,7 @@ function AboutPage() {
       {/* AWARDS SECTION */}
       <section className="py-20 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold/5 rounded-full blur-3xl -z-10" />
-        <div className="max-w-4xl mx-auto px-6 text-center">
+        <div className="max-w-5xl mx-auto px-6 text-center">
           <Reveal>
             <div className="inline-flex items-center gap-1 text-gold mb-4">
               {Array.from({ length: 5 }).map((_, i) => (
@@ -205,33 +212,27 @@ function AboutPage() {
               Award-Winning Guided Experiences
             </h3>
             <p className="mt-6 text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              In 2023 and 2024, our Park Güell and Sagrada Família guided walks
-              were rated among the best experiences in Barcelona, achieving high
-              traveller accolades.
+              Every year from 2023 to 2026, our Park Güell and Sagrada Família
+              guided walks have been rated among the best experiences in
+              Barcelona, earning traveller accolades year after year.
             </p>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 max-w-2xl mx-auto">
-              <div className="border border-white/10 bg-card shadow-elegant rounded-2xl p-6 text-center hover:border-gold/30 transition-colors">
-                <span className="block text-3xl font-display text-gradient-gold font-bold">
-                  2023
-                </span>
-                <span className="block text-sm font-semibold mt-1">
-                  Best Guided Tour Agency
-                </span>
-                <span className="block text-xs text-muted-foreground mt-1">
-                  Barcelona Tourism Focus
-                </span>
-              </div>
-              <div className="border border-white/10 bg-card shadow-elegant rounded-2xl p-6 text-center hover:border-gold/30 transition-colors">
-                <span className="block text-3xl font-display text-gradient-gold font-bold">
-                  2024
-                </span>
-                <span className="block text-sm font-semibold mt-1">
-                  Travellers' Choice Award
-                </span>
-                <span className="block text-xs text-muted-foreground mt-1">
-                  Iconic Attractions Excellence
-                </span>
-              </div>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {awards.map((a) => (
+                <div
+                  key={a.year}
+                  className="border border-white/10 bg-card shadow-elegant rounded-2xl p-6 text-center hover:border-gold/30 transition-colors"
+                >
+                  <span className="block text-3xl font-display text-gradient-gold font-bold">
+                    {a.year}
+                  </span>
+                  <span className="block text-sm font-semibold mt-1">
+                    {a.title}
+                  </span>
+                  <span className="block text-xs text-muted-foreground mt-1">
+                    {a.subtitle}
+                  </span>
+                </div>
+              ))}
             </div>
             <p className="mt-8 text-sm text-muted-foreground italic">
               "We're a small, hands-on team — every booking is read by a human,
