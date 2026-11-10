@@ -87,7 +87,7 @@ export const tours: Tour[] = [
       "The Hypostyle Hall of 86 columns",
       "Panoramic city views from the serpentine bench",
     ],
-    award: "Travelers' Choice 2023 & 2024",
+    award: "Travelers' Choice 4+ Years",
     image: parkGuell,
     video: parkVideo,
     bookingOptions: [
@@ -162,7 +162,7 @@ export const tours: Tour[] = [
       "Stained-glass colour explosion",
       "Façades of the Nativity and Passion",
     ],
-    award: "Top Selling 2025",
+    award: "Top Selling",
     image: sagrada,
     video: sagradaVideo,
     bookingOptions: [
