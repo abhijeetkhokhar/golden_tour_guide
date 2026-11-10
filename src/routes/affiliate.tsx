@@ -202,6 +202,7 @@ function AffiliatePage() {
                     </span>
                     <input
                       name="firstName"
+                      maxLength={100}
                       required
                       placeholder="First name here"
                       className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition"
@@ -214,6 +215,7 @@ function AffiliatePage() {
                     </span>
                     <input
                       name="lastName"
+                      maxLength={100}
                       required
                       placeholder="Last name here"
                       className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition"
@@ -229,6 +231,7 @@ function AffiliatePage() {
                     </span>
                     <input
                       name="email"
+                      maxLength={200}
                       type="email"
                       required
                       placeholder="Add email"
@@ -241,6 +244,7 @@ function AffiliatePage() {
                     </span>
                     <input
                       name="phone"
+                      maxLength={50}
                       placeholder="Phone Number"
                       className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition"
                     />
@@ -253,6 +257,7 @@ function AffiliatePage() {
                   </span>
                   <textarea
                     name="note"
+                    maxLength={5000}
                     required
                     rows={5}
                     placeholder="Tell us about yourself and your audience..."

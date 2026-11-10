@@ -106,6 +106,7 @@ function ContactPage() {
                         <input
                           id="name-input"
                           name="name"
+                          maxLength={100}
                           required
                           type="text"
                           className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground"
@@ -122,6 +123,7 @@ function ContactPage() {
                         <input
                           id="lastname-input"
                           name="lastName"
+                          maxLength={100}
                           required
                           type="text"
                           className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground"
@@ -139,6 +141,7 @@ function ContactPage() {
                       <input
                         id="email-input"
                         name="email"
+                        maxLength={200}
                         required
                         type="email"
                         className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground"
@@ -155,6 +158,7 @@ function ContactPage() {
                       <textarea
                         id="message-input"
                         name="message"
+                        maxLength={5000}
                         required
                         rows={5}
                         className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground resize-none"

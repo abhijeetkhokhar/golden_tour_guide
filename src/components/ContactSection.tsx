@@ -75,6 +75,7 @@ export function ContactSection() {
                   <span className="text-sm font-medium">First Name</span>
                   <input
                     name="name"
+                    maxLength={100}
                     required
                     className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold transition"
                   />
@@ -83,6 +84,7 @@ export function ContactSection() {
                   <span className="text-sm font-medium">Last Name</span>
                   <input
                     name="lastName"
+                    maxLength={100}
                     required
                     className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold transition"
                   />
@@ -92,6 +94,7 @@ export function ContactSection() {
                 <span className="text-sm font-medium">Email</span>
                 <input
                   name="email"
+                  maxLength={200}
                   required
                   type="email"
                   className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold transition"
@@ -101,6 +104,7 @@ export function ContactSection() {
                 <span className="text-sm font-medium">How can we help?</span>
                 <textarea
                   name="message"
+                  maxLength={5000}
                   required
                   rows={5}
                   className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold transition"

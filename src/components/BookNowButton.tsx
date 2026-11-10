@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Globe, X } from "lucide-react";
 import type { Tour } from "@/data/tours";
 
@@ -10,6 +10,21 @@ type BookNowButtonProps = {
 export function BookNowButton({ tour, className }: BookNowButtonProps) {
   const [open, setOpen] = useState(false);
   const { bookingOptions } = tour;
+
+  // While the language picker is open: close on Escape and stop the page behind it from scrolling.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   if (bookingOptions.length === 1) {
     return (
