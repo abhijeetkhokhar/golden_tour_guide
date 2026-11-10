@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Sparkles, Star, MessageSquare, Coins } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -9,22 +10,12 @@ import { submitAffiliate } from "@/lib/api/contact.functions";
 
 export const Route = createFileRoute("/affiliate")({
   head: () => ({
-    meta: [
-      { title: "Affiliate Program — Earn 20% Commission" },
-      {
-        name: "description",
-        content:
-          "Join the Golden Tour Guide affiliate program and earn 20% commission on every booking you refer.",
-      },
-      {
-        property: "og:title",
-        content: "Affiliate Program — Golden Tour Guide",
-      },
-      {
-        property: "og:description",
-        content: "Earn 20% commission on every booking you refer.",
-      },
-    ],
+    ...pageHead({
+      path: "/affiliate",
+      title: "Join our Affiliate Program - Golden Tour Guide",
+      description:
+        "Unlock opportunities and earn as you share the joy of exploration - join the Golden Tour Guide Affiliate Program today!",
+    }),
   }),
   component: AffiliatePage,
 });

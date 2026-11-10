@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -10,19 +11,12 @@ type City = (typeof cities)[number];
 
 export const Route = createFileRoute("/tours/")({
   head: () => ({
-    meta: [
-      { title: "All Tours — Golden Tour Guide" },
-      {
-        name: "description",
-        content:
-          "Browse our certified skip-the-line guided tours in Barcelona and Madrid: Park Güell, Sagrada Familia, Royal Palace and more.",
-      },
-      { property: "og:title", content: "All Tours — Golden Tour Guide" },
-      {
-        property: "og:description",
-        content: "Certified skip-the-line guided tours across Spain.",
-      },
-    ],
+    ...pageHead({
+      path: "/tours",
+      title: "All Tours - Golden Tour Guide",
+      description:
+        "Browse our certified skip-the-line guided tours in Barcelona and Madrid: Park Güell, Sagrada Familia, Royal Palace and more.",
+    }),
   }),
   component: ToursPage,
 });

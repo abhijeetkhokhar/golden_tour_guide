@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -9,19 +10,12 @@ import { submitContact } from "@/lib/api/contact.functions";
 
 export const Route = createFileRoute("/contact-us")({
   head: () => ({
-    meta: [
-      { title: "Contact Us — Golden Tour Guide" },
-      {
-        name: "description",
-        content:
-          "Reach out to Golden Tour Guide for questions, private excursions, custom itineraries, or booking assistance in Barcelona and Madrid.",
-      },
-      { property: "og:title", content: "Contact Us — Golden Tour Guide" },
-      {
-        property: "og:description",
-        content: "Get in touch with our certified tour agency. We usually respond in under 24 hours.",
-      },
-    ],
+    ...pageHead({
+      path: "/contact-us",
+      title: "Contact Us - Golden Tour Guide",
+      description:
+        "Connect with us at Golden Tour Guide for personalized travel experiences. Your journey begins with a simple click – reach out to us today.",
+    }),
   }),
   component: ContactPage,
 });

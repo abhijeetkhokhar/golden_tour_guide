@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Star } from "lucide-react";
@@ -13,25 +14,13 @@ import hero from "@/assets/hero-barcelona.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      {
-        title: "Golden Tour Guide — Skip-the-Line Tours in Barcelona & Madrid",
-      },
-      {
-        name: "description",
-        content:
-          "Book certified, award-winning guided tours: Park Güell, Sagrada Familia, Royal Palace and more. Skip-the-line, small groups, real local guides.",
-      },
-      {
-        property: "og:title",
-        content: "Golden Tour Guide — Skip-the-Line Tours in Spain",
-      },
-      {
-        property: "og:description",
-        content:
-          "Award-winning certified guided tours in Barcelona and Madrid.",
-      },
-    ],
+    ...pageHead({
+      path: "/",
+      type: "website",
+      title: "Golden Tour Guide - Award’s: Travelers’ Choice Agency",
+      description:
+        "Embark on unforgettable adventures with Golden Tour Guide. Book your guided tours now and turn your travel dreams into reality.",
+    }),
   }),
   component: HomePage,
 });

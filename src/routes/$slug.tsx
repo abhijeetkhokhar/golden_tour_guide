@@ -6,6 +6,7 @@ import { CTASection } from "@/components/CTASection";
 import { Reveal } from "@/components/Reveal";
 import { BookNowButton } from "@/components/BookNowButton";
 import { absoluteUrl, getTourBySlug, tours, type Tour } from "@/data/tours";
+import { pageHead } from "@/lib/seo";
 import { TourCard } from "@/components/TourCard";
 import { LazyVideo } from "@/components/LazyVideo";
 
@@ -17,16 +18,15 @@ export const Route = createFileRoute("/$slug")({
   },
   head: ({ loaderData }) => {
     const t = loaderData?.tour;
-    if (!t) return { meta: [{ title: "Tour — Golden Tour Guide" }] };
+    if (!t) return { meta: [{ title: "Page not found - Golden Tour Guide" }] };
     return {
-      meta: [
-        { title: `${t.title} — Golden Tour Guide` },
-        { name: "description", content: t.tagline },
-        { property: "og:title", content: t.title },
-        { property: "og:description", content: t.tagline },
-        { property: "og:image", content: absoluteUrl(t.image) },
-        { property: "og:type", content: "product" },
-      ],
+      ...pageHead({
+        path: `/${t.slug}`,
+        type: "product",
+        title: t.seoTitle ?? `${t.title} - Golden Tour Guide`,
+        description: t.seoDescription ?? `${t.tagline} ${t.description}`.slice(0, 160),
+        image: t.image,
+      }),
       scripts: [
         {
           type: "application/ld+json",

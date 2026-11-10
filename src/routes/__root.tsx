@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { siteJsonLd, SITE_NAME } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -78,15 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "Golden Tour Guide — Certified Guided Tours in Spain" },
-        {
-          name: "description",
-          content:
-            "Award-winning certified guided tours in Barcelona and Madrid. Skip-the-line Park Güell, Sagrada Familia, Royal Palace and more.",
-        },
-        { name: "author", content: "Golden Tour Guide" },
-        { property: "og:site_name", content: "Golden Tour Guide" },
-        { property: "og:type", content: "website" },
+        { title: SITE_NAME },
+        { name: "author", content: SITE_NAME },
+        { name: "robots", content: "index, follow, max-image-preview:large" },
+        { property: "og:site_name", content: SITE_NAME },
+        { property: "og:locale", content: "en_US" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [
@@ -101,7 +98,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
           href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap",
         },
-        { rel: "icon", href: "/favicon.png" },
+        // Same logo the old site used, so Google keeps the same icon in search results.
+        { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+        { rel: "icon", type: "image/png", href: "/favicon-32x32.png", sizes: "32x32" },
+        { rel: "icon", type: "image/png", href: "/favicon-192x192.png", sizes: "192x192" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      ],
+      scripts: [
+        { type: "application/ld+json", children: JSON.stringify(siteJsonLd) },
       ],
     }),
     shellComponent: RootShell,

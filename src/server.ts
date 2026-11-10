@@ -37,8 +37,56 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
+// Leftover WordPress URLs that Google still knows about → homepage.
+const LEGACY_TO_HOME = [
+  /^\/hello-world\/?$/,
+  /^\/category\//,
+  /^\/author\//,
+  /^\/metform-form\//,
+  /^\/feed\/?$/,
+  /^\/comments\/feed\/?$/,
+  /^\/wp-login\.php$/,
+  /^\/wp-admin(\/|$)/,
+  /^\/(post|page|category|author|metform-form)-sitemap\.xml$/,
+  /^\/(sitemap_index|wp-sitemap)\.xml$/,
+];
+
+function permanentRedirect(url: URL, pathname: string) {
+  return new Response(null, {
+    status: 301,
+    headers: { location: `${pathname}${url.search}` },
+  });
+}
+
+/**
+ * SEO redirects, done before rendering so they are true 301s:
+ *  - old WordPress-only URLs go to the homepage (or the sitemap)
+ *  - pages are served with a trailing slash like the old site (/about-us → /about-us/)
+ */
+function seoRedirect(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  if (/^\/(sitemap_index|wp-sitemap|page-sitemap)\.xml$/.test(path)) {
+    return permanentRedirect(url, "/sitemap.xml");
+  }
+  if (LEGACY_TO_HOME.some((re) => re.test(path))) {
+    return new Response(null, { status: 301, headers: { location: "/" } });
+  }
+
+  const lastSegment = path.split("/").pop() ?? "";
+  const isInternal = path.startsWith("/_serverFn") || path.startsWith("/_build") || path.startsWith("/assets/");
+  if (path !== "/" && !path.endsWith("/") && !lastSegment.includes(".") && !isInternal) {
+    return permanentRedirect(url, `${path}/`);
+  }
+  return null;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = seoRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

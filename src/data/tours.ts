@@ -37,9 +37,15 @@ export type Tour = {
   award?: string;
   image: string;
   video: string;
+  /** Search result title/description (kept identical to the old site where a page existed). */
+  seoTitle?: string;
+  seoDescription?: string;
   bookingOptions: { language: string; rezdyUrl: string }[];
   meetingPointRoute: MeetingPointRoute;
   meetingPoint: {
+    /** Search result title/description, as on the old site. */
+    seoTitle: string;
+    seoDescription: string;
     /** Page heading, e.g. "Park Guell" → "Park Guell Meeting Point" */
     title: string;
     /** Another tour promoted on this meeting point page (as on the live site). */
@@ -113,6 +119,9 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/park-guell-meeting-point",
     meetingPoint: {
+      seoTitle: "Park Guell - Meeting Point",
+      seoDescription:
+        "Follow our easy directions to the meeting point, ensuring a seamless start to your unforgettable journey with us at Golden Tour Guide.",
       title: "Park Guell",
       promoSlug: "sagrada-familia",
       videoUrl: "https://www.youtube.com/embed/EnnTOdXUo18",
@@ -165,6 +174,9 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/sagrada-familia-meeting-point",
     meetingPoint: {
+      seoTitle: "Sagrada Familia - Meeting Point",
+      seoDescription:
+        "If you have a tour of Sagrada Familia then this is your meeting point.",
       title: "Sagrada Familia",
       promoSlug: "park-guell",
       mapEmbedUrl:
@@ -226,6 +238,9 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/royal-palace-meeting-point",
     meetingPoint: {
+      seoTitle: "Madrid: Royal Palace Meeting Point",
+      seoDescription:
+        "Madrid: Royal Palace Meeting Point. Your guide will be inside the souvenir shop at C. de Carlos III, 1, 28013 Madrid, holding a Golden Tour Guide sign.",
       title: "Royal Palace",
       mapEmbedUrl:
         "https://maps.google.com/maps?q=C.%20de%20Carlos%20III%2C%201%2C%20Centro%2C%2028013%20Madrid&t=m&z=17&output=embed&iwloc=near",
@@ -264,6 +279,9 @@ export const tours: Tour[] = [
     ],
     image: walking,
     video: walkingVideo,
+    seoTitle: "Barcelona Walking Tour: Old Town, Hidden Gems",
+    seoDescription:
+      "Explore Barcelona’s rich history and vibrant culture on a guided walking tour through the Gothic Quarter and Old Town.",
     bookingOptions: [
       {
         language: "English",
@@ -273,6 +291,9 @@ export const tours: Tour[] = [
     ],
     meetingPointRoute: "/bcn-walking-tour-meeting-point",
     meetingPoint: {
+      seoTitle: "Barcelona Walking Tour Meeting Point",
+      seoDescription:
+        "Address: Pl. de Catalunya, 31, L'Eixample, 08002 Barcelona. Your tour guide will be waiting in front of the Fountain of the Six Putti, holding a blue Golden Tour Guide umbrella for easy recognition.",
       title: "Barcelona Walking Tour",
       mapEmbedUrl:
         "https://maps.google.com/maps?q=Pl.%20de%20Catalunya%2C%2031%2C%20L%27Eixample%2C%2008002%20Barcelona&t=m&z=17&output=embed&iwloc=near",
@@ -293,8 +314,4 @@ export const getTourBySlug = (slug: string) =>
 export const getMeetingPointPromoTour = (tour: Tour) =>
   tour.meetingPoint.promoSlug ? getTourBySlug(tour.meetingPoint.promoSlug) : undefined;
 
-// Public site origin, used for absolute URLs in social/SEO meta tags.
-export const SITE_URL = "https://goldentourguide.com";
-
-export const absoluteUrl = (path: string) =>
-  path.startsWith("http") ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
+export { SITE_URL, absoluteUrl } from "@/lib/seo";

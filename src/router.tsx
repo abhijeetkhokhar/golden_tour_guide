@@ -9,6 +9,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Old WordPress URLs end in "/" (e.g. /about-us/) — keep them identical for Google.
+    trailingSlash: "always",
     defaultPreloadStaleTime: 0,
   });
 

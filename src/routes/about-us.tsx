@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Award, Globe2, Heart, Users, ShieldCheck, ArrowRight, Star } from "lucide-react";
@@ -6,19 +7,12 @@ import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/about-us")({
   head: () => ({
-    meta: [
-      { title: "About Us — Golden Tour Guide" },
-      {
-        name: "description",
-        content:
-          "Discover our story, values, and why travelers choose us. Golden Tour Guide is an award-winning agency offering certified guided tours in Barcelona and Madrid.",
-      },
-      { property: "og:title", content: "About Us — Golden Tour Guide" },
-      {
-        property: "og:description",
-        content: "Discover our story. Award-winning certified guided tours in Spain.",
-      },
-    ],
+    ...pageHead({
+      path: "/about-us",
+      title: "About Us - Golden Tour Guide",
+      description:
+        "Join us for a seamless blend of adventure, culture, and unparalleled service. Your next unforgettable travel experience begins with Golden Tour Guide.",
+    }),
   }),
   component: AboutPage,
 });

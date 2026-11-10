@@ -3,6 +3,5 @@
   "buildCommand": "npm run build",
   "installCommand": "npm install",
   "outputDirectory": ".vercel/output/static",
-  "cleanUrls": true,
-  "trailingSlash": false
+  "cleanUrls": true
 }
