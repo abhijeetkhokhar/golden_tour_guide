@@ -1,6 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { Resend } from "resend";
+import {
+  renderNotificationEmail,
+  renderNotificationText,
+  type NotificationEmail,
+} from "./email-template";
 
 /*
  * Form submissions are emailed through Resend (https://resend.com).
@@ -47,43 +52,24 @@ const affiliateSchema = z.object({
 export type ContactInput = z.infer<typeof contactSchema>;
 export type AffiliateInput = z.infer<typeof affiliateSchema>;
 
-// Escape user input before inserting it into email HTML.
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
 // Strip line breaks so user input can't break the subject header.
 function oneLine(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-function row(label: string, value: string) {
-  return `<tr><td style="padding:6px 12px 6px 0;color:#555;vertical-align:top;"><strong>${label}</strong></td><td style="padding:6px 0;">${value}</td></tr>`;
+function madridTime(): string {
+  return new Date().toLocaleString("en-GB", {
+    timeZone: "Europe/Madrid",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
-function emailLayout(title: string, rows: string, bodyLabel: string, body: string) {
-  return `
-    <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#222;max-width:600px;">
-      <h2 style="margin:0 0 16px;color:#b8860b;">${title}</h2>
-      <table style="border-collapse:collapse;">${rows}</table>
-      <hr style="border:none;border-top:1px solid #ddd;margin:20px 0;" />
-      <p style="margin:0 0 8px;"><strong>${bodyLabel}</strong></p>
-      <p style="margin:0;white-space:pre-wrap;">${body}</p>
-      <p style="margin:24px 0 0;font-size:12px;color:#888;">Sent from the goldentourguide.com website. Reply to this email to answer the sender directly.</p>
-    </div>`;
-}
-
-async function sendEmail(opts: {
-  subject: string;
-  html: string;
-  text: string;
-  replyTo: string;
-}): Promise<FormResult> {
+async function sendEmail(subject: string, email: NotificationEmail): Promise<FormResult> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("[forms] RESEND_API_KEY is not set — cannot send email.");
@@ -96,10 +82,10 @@ async function sendEmail(opts: {
     const { error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || DEFAULT_FROM,
       to: [process.env.CONTACT_TO_EMAIL || DEFAULT_TO],
-      replyTo: opts.replyTo,
-      subject: oneLine(opts.subject),
-      html: opts.html,
-      text: opts.text,
+      replyTo: email.replyEmail,
+      subject: oneLine(subject),
+      html: renderNotificationEmail(email),
+      text: renderNotificationText(email),
     });
 
     if (error) {
@@ -118,21 +104,24 @@ export const submitContact = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<FormResult> => {
     if (data.website) return { ok: true }; // bot — pretend success, send nothing
 
-    const submittedAt = new Date().toLocaleString("en-GB", { timeZone: "Europe/Madrid" });
-    console.log("[forms] Contact submission", { email: data.email, submittedAt });
+    const name = `${data.name} ${data.lastName}`;
+    const submitted = madridTime();
+    console.log("[forms] Contact submission", { email: data.email, submitted });
 
-    return sendEmail({
-      subject: `New Contact Message from ${data.name} ${data.lastName}`,
-      replyTo: data.email,
-      html: emailLayout(
-        "New Contact Form Submission",
-        row("Name", `${escapeHtml(data.name)} ${escapeHtml(data.lastName)}`) +
-          row("Email", escapeHtml(data.email)) +
-          row("Submitted", `${submittedAt} (Madrid)`),
-        "Message",
-        escapeHtml(data.message),
-      ),
-      text: `New Contact Form Submission\n\nName: ${data.name} ${data.lastName}\nEmail: ${data.email}\nSubmitted: ${submittedAt} (Madrid)\n\nMessage:\n${data.message}`,
+    return sendEmail(`New enquiry from ${name}`, {
+      badge: "Website enquiry",
+      heading: `New message from ${name}`,
+      intro: "Someone has contacted you through the contact form on goldentourguide.com.",
+      fields: [
+        { label: "Name", value: name },
+        { label: "Email", value: data.email, href: `mailto:${data.email}` },
+        { label: "Received", value: `${submitted} (Madrid time)` },
+      ],
+      bodyLabel: "Message",
+      body: data.message,
+      replyName: name,
+      replyEmail: data.email,
+      replySubject: "Re: Your enquiry to Golden Tour Guide",
     });
   });
 
@@ -141,22 +130,28 @@ export const submitAffiliate = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<FormResult> => {
     if (data.website) return { ok: true };
 
-    const submittedAt = new Date().toLocaleString("en-GB", { timeZone: "Europe/Madrid" });
-    console.log("[forms] Affiliate submission", { email: data.email, submittedAt });
+    const name = `${data.firstName} ${data.lastName}`;
+    const submitted = madridTime();
+    console.log("[forms] Affiliate submission", { email: data.email, submitted });
 
-    return sendEmail({
-      subject: `New Affiliate Application from ${data.firstName} ${data.lastName}`,
-      replyTo: data.email,
-      html: emailLayout(
-        "New Affiliate Application",
-        row("First name", escapeHtml(data.firstName)) +
-          row("Last name", escapeHtml(data.lastName)) +
-          row("Email", escapeHtml(data.email)) +
-          row("Phone", data.phone ? escapeHtml(data.phone) : "Not provided") +
-          row("Submitted", `${submittedAt} (Madrid)`),
-        "Note",
-        escapeHtml(data.note),
-      ),
-      text: `New Affiliate Application\n\nFirst name: ${data.firstName}\nLast name: ${data.lastName}\nEmail: ${data.email}\nPhone: ${data.phone || "Not provided"}\nSubmitted: ${submittedAt} (Madrid)\n\nNote:\n${data.note}`,
+    return sendEmail(`New affiliate application from ${name}`, {
+      badge: "Affiliate application",
+      heading: `${name} wants to join the affiliate program`,
+      intro: "A new application for the 20% commission affiliate program was submitted on goldentourguide.com.",
+      fields: [
+        { label: "Name", value: name },
+        { label: "Email", value: data.email, href: `mailto:${data.email}` },
+        {
+          label: "Phone",
+          value: data.phone || "Not provided",
+          href: data.phone ? `tel:${data.phone.replace(/[^+\d]/g, "")}` : undefined,
+        },
+        { label: "Received", value: `${submitted} (Madrid time)` },
+      ],
+      bodyLabel: "About them & their audience",
+      body: data.note,
+      replyName: name,
+      replyEmail: data.email,
+      replySubject: "Re: Your Golden Tour Guide affiliate application",
     });
   });

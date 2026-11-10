@@ -71,7 +71,7 @@ export const tours: Tour[] = [
     tagline: "Gaudí's mosaic wonderland — without the queue.",
     description:
       "Wander through Gaudí's most playful masterpiece with a certified local guide. Skip the entrance line and discover the stories, symbols and secret viewpoints hidden inside Park Güell's colourful mosaics.",
-    price: 36,
+    price: 30,
     duration: "1h 15m",
     rating: 4.8,
     reviews: 27839,
@@ -146,7 +146,7 @@ export const tours: Tour[] = [
     tagline: "Step inside Gaudí's unfinished symphony of light.",
     description:
       "See why Sagrada Familia is Europe's most awe-inspiring basilica. Skip the line, slip on your audio headset and let a certified guide reveal the geometry, symbolism and stained-glass colour storms inside.",
-    price: 49,
+    price: 54,
     duration: "1h 30m",
     rating: 5,
     reviews: 13839,
@@ -201,7 +201,7 @@ export const tours: Tour[] = [
     tagline: "Walk the halls of Spanish kings and queens.",
     description:
       "Step inside Europe's largest functioning royal palace with a certified Madrid guide. Skip the queue and explore the throne room, royal armoury and 3,000 dazzling rooms of Bourbon grandeur.",
-    price: 37,
+    price: 39,
     duration: "2h",
     rating: 5,
     reviews: 3972,
@@ -261,7 +261,7 @@ export const tours: Tour[] = [
     tagline: "The Barcelona locals love — alleys, plazas and secrets.",
     description:
       "Lace up and follow a local through the labyrinth of the Gothic Quarter, El Born and Las Ramblas. Hidden plazas, Roman ruins, market stalls and the city's best-kept stories — all in 90 minutes.",
-    price: 18,
+    price: 24,
     duration: "1h 30m",
     rating: 4.9,
     reviews: 1820,
