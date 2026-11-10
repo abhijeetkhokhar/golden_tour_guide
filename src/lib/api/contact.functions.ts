@@ -7,12 +7,11 @@ import { Resend } from "resend";
  *
  * Environment variables (set them in Vercel → Project → Settings → Environment Variables):
  *   RESEND_API_KEY     required — your Resend API key (starts with "re_")
- *   RESEND_FROM_EMAIL  optional — sender, e.g. "Golden Tour Guide <info@goldentourguide.com>".
- *                      Must be on a domain verified in Resend. Until then the default
- *                      onboarding@resend.dev only delivers to your Resend account's own email.
+ *   RESEND_FROM_EMAIL  optional — sender (default "Golden Tour Guide <info@goldentourguide.com>").
+ *                      Must be on a domain verified in Resend (goldentourguide.com is verified).
  *   CONTACT_TO_EMAIL   optional — where submissions are delivered (default hello@goldentourguide.com)
  */
-const DEFAULT_FROM = "Golden Tour Guide <onboarding@resend.dev>";
+const DEFAULT_FROM = "Golden Tour Guide <info@goldentourguide.com>";
 const DEFAULT_TO = "hello@goldentourguide.com";
 
 export type FormResult = { ok: true } | { ok: false; error: string };
