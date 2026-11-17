@@ -256,6 +256,7 @@ export const tours: Tour[] = [
       seoDescription:
         "Madrid: Royal Palace Meeting Point. Your guide will be inside the souvenir shop at C. de Carlos III, 1, 28013 Madrid, holding a Golden Tour Guide sign.",
       title: "Royal Palace",
+      promoSlug: "park-guell",
       mapEmbedUrl:
         "https://maps.google.com/maps?q=C.%20de%20Carlos%20III%2C%201%2C%20Centro%2C%2028013%20Madrid&t=m&z=17&output=embed&iwloc=near",
       mapLines: [
@@ -345,6 +346,7 @@ export const tours: Tour[] = [
       seoDescription:
         "Address: Pl. de Catalunya, 31, L'Eixample, 08002 Barcelona. Your tour guide will be waiting in front of the Fountain of the Six Putti, holding a blue Golden Tour Guide umbrella for easy recognition.",
       title: "Barcelona Walking Tour",
+      promoSlug: "sagrada-familia",
       mapEmbedUrl:
         "https://maps.google.com/maps?q=Pl.%20de%20Catalunya%2C%2031%2C%20L%27Eixample%2C%2008002%20Barcelona&t=m&z=17&output=embed&iwloc=near",
       mapLines: [
