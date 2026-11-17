@@ -6,7 +6,7 @@ import type { Tour } from "@/data/tours";
 export function TourCard({ tour, index = 0 }: { tour: Tour; index?: number }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0.001, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}

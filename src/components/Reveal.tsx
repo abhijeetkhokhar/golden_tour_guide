@@ -2,7 +2,9 @@ import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const makeVariants = (delay: number): Variants => ({
-  hidden: { opacity: 0, y: 24 },
+  // 0.001 instead of 0: looks identical, but browsers treat fully transparent text as "not painted",
+  // which would make Google measure the page as loading only after the animation runs.
+  hidden: { opacity: 0.001, y: 24 },
   show: {
     opacity: 1,
     y: 0,

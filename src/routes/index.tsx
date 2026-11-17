@@ -47,7 +47,7 @@ function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 md:pt-32 pb-24 w-full">
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0.001, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-display leading-[1.02] max-w-5xl"
@@ -57,7 +57,7 @@ function HomePage() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.001, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
             className="mt-8 max-w-xl text-lg text-foreground/85"
@@ -67,7 +67,7 @@ function HomePage() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.001, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.45 }}
             className="mt-10 flex flex-wrap gap-4"
