@@ -15,7 +15,9 @@ export function TourCard({ tour, index = 0 }: { tour: Tour; index?: number }) {
       <Link to="/$slug" params={{ slug: tour.slug }} className="block">
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
-            src={tour.image}
+            src={tour.imageCard}
+            srcSet={`${tour.imageCard} 800w, ${tour.image} 1600w`}
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             alt={tour.title}
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110"

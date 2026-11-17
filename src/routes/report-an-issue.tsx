@@ -1,8 +1,287 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
+import { createFileRoute } from "@tanstack/react-router";
+import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { SiteLayout } from "@/components/SiteLayout";
+import { Reveal } from "@/components/Reveal";
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+import { submitContact } from "@/lib/api/contact.functions";
 
-// The live site has /report-an-issue/; send visitors to the contact page.
 export const Route = createFileRoute("/report-an-issue")({
-  beforeLoad: () => {
-    throw redirect({ to: "/contact-us", statusCode: 301 });
-  },
+  head: () => ({
+    ...pageHead({
+      path: "/report-an-issue",
+      breadcrumb: "Report an Issue",
+      title: "Report an Issue - Golden Tour Guide",
+      description:
+        "Easily report an issue or concern through our online form. Whether it’s a technical problem, service error, or customer feedback.",
+    }),
+  }),
+  component: ReportIssuePage,
 });
+
+function ReportIssuePage() {
+  const [sending, setSending] = useState(false);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    setSending(true);
+    try {
+      const result = await submitContact({
+        data: {
+          name: String(formData.get("name") ?? ""),
+          lastName: String(formData.get("lastName") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          message: String(formData.get("message") ?? ""),
+          website: String(formData.get("website") ?? ""),
+          topic: "issue",
+        },
+      });
+      if (!result.ok) {
+        toast.error(result.error);
+        return;
+      }
+      toast.success(
+        "Thank you — your report has been sent. We'll get back to you once our investigation is complete.",
+      );
+      form.reset();
+    } catch {
+      toast.error(
+        "Something went wrong. Please try again or email us directly.",
+      );
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <SiteLayout>
+      <Toaster richColors position="top-center" />
+
+      {/* HEADER SECTION */}
+      <section className="pt-32 md:pt-44 pb-12 border-b border-white/10 relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-soft/20 to-transparent pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-6 text-center md:text-left">
+          <Reveal>
+            <p className="text-xs tracking-[0.4em] text-gold uppercase font-semibold">
+              Get in touch
+            </p>
+            <h1 className="mt-3 text-4xl sm:text-5xl md:text-6xl font-display">
+              Report an <span className="text-gradient-gold">Issue</span>
+            </h1>
+            <div className="mt-4 text-muted-foreground max-w-2xl text-sm sm:text-base space-y-3">
+              <p>Dear Customer,</p>
+              <p>
+                If you experience any issues during your visit—whether related
+                to the tour guide, meeting point, refund, headset, or anything
+                else—please report it to us so we can investigate and resolve
+                the matter.
+              </p>
+              <p>
+                You can send us an email using the address provided below or
+                fill out the form. We will get back to you as soon as our
+                investigation is complete, providing a clear explanation of the
+                outcome.
+              </p>
+              <p>
+                Your feedback is important to us. It helps us improve our
+                service and ensure that every customer enjoys a smooth and
+                worry-free experience.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FORM AND INFO SECTION */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-12 gap-12 items-start">
+            {/* Contact Form Column */}
+            <div className="lg:col-span-7">
+              <Reveal>
+                <div className="rounded-2xl border border-white/10 bg-card p-6 sm:p-8 shadow-elegant">
+                  <h2 className="text-2xl font-display mb-6">Send us a message</h2>
+                  <form onSubmit={handleSubmit} className="relative space-y-6">
+                    {/* Honeypot: hidden from people, bots fill it in */}
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                    />
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      <div>
+                        <label
+                          htmlFor="name-input"
+                          className="block text-sm font-medium text-foreground/80"
+                        >
+                          First Name
+                        </label>
+                        <input
+                          id="name-input"
+                          name="name"
+                          maxLength={100}
+                          required
+                          type="text"
+                          className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground"
+                          placeholder="e.g. Maria"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="lastname-input"
+                          className="block text-sm font-medium text-foreground/80"
+                        >
+                          Last Name
+                        </label>
+                        <input
+                          id="lastname-input"
+                          name="lastName"
+                          maxLength={100}
+                          required
+                          type="text"
+                          className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground"
+                          placeholder="e.g. Garcia"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="email-input"
+                        className="block text-sm font-medium text-foreground/80"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="email-input"
+                        name="email"
+                        maxLength={200}
+                        required
+                        type="email"
+                        className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground"
+                        placeholder="e.g. maria@example.com"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="message-input"
+                        className="block text-sm font-medium text-foreground/80"
+                      >
+                        What happened?
+                      </label>
+                      <textarea
+                        id="message-input"
+                        name="message"
+                        maxLength={5000}
+                        required
+                        rows={5}
+                        className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition text-sm text-foreground resize-none"
+                        placeholder="Tell us which tour and date, and describe the issue (guide, meeting point, refund, headset…)"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-gradient-gold text-gold-foreground px-8 py-3.5 font-semibold shadow-gold hover:scale-[1.02] active:scale-95 transition disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
+                    >
+                      {sending ? "Sending message…" : "Send message"}
+                    </button>
+                  </form>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Contact Details Column */}
+            <div className="lg:col-span-5 space-y-6">
+              <Reveal delay={0.1}>
+                <div className="rounded-2xl border border-white/10 bg-card p-6 flex gap-4 hover:border-gold/30 transition">
+                  <div className="size-12 rounded-xl bg-gradient-gold text-gold-foreground inline-flex items-center justify-center shrink-0 shadow-gold">
+                    <MapPin className="size-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg text-gold">
+                      Visit Our Office
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                      Calle Rossello 132, 3-1, <br />
+                      08036 Barcelona, Spain
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.15}>
+                <div className="rounded-2xl border border-white/10 bg-card p-6 flex gap-4 hover:border-gold/30 transition">
+                  <div className="size-12 rounded-xl bg-gradient-gold text-gold-foreground inline-flex items-center justify-center shrink-0 shadow-gold">
+                    <Mail className="size-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg text-gold">
+                      Email Support
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Our customer team is ready to assist.
+                    </p>
+                    <a
+                      href="mailto:hello@goldentourguide.com"
+                      className="text-sm font-semibold text-foreground hover:text-gold transition block mt-1 underline underline-offset-4"
+                    >
+                      hello@goldentourguide.com
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.2}>
+                <div className="rounded-2xl border border-white/10 bg-card p-6 flex gap-4 hover:border-gold/30 transition">
+                  <div className="size-12 rounded-xl bg-gradient-gold text-gold-foreground inline-flex items-center justify-center shrink-0 shadow-gold">
+                    <Phone className="size-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg text-gold">Call Us</h3>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Available Mon-Fri, 9:00 - 18:00 (CET).
+                    </p>
+                    <a
+                      href="tel:+34623414709"
+                      className="text-sm font-semibold text-foreground hover:text-gold transition block mt-1"
+                    >
+                      +34 623 414 709
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.25}>
+                <a
+                  href="https://wa.me/34623414709"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 p-6 flex gap-4 hover:scale-[1.01] hover:border-emerald-500/60 transition shadow-lg"
+                >
+                  <div className="size-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white inline-flex items-center justify-center shrink-0">
+                    <MessageCircle className="size-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg text-emerald-400">
+                      Direct WhatsApp
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                      Fastest way to reach us for immediate support.
+                    </p>
+                  </div>
+                </a>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}

@@ -10,7 +10,7 @@ export function Footer() {
           <Link to="/" className="flex items-center gap-3">
             <img
               src={logo}
-              alt="Golden Tour Guide"
+              alt=""
               width={48}
               height={48}
               className="h-12 w-auto"
@@ -26,9 +26,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-base font-semibold tracking-widest text-gold uppercase">
+          <p className="text-base font-semibold tracking-widest text-gold uppercase">
             Company
-          </h4>
+          </p>
           <ul className="mt-4 space-y-2 text-base">
             <li>
               <Link to="/about-us" className="hover:text-gold transition">
@@ -55,13 +55,18 @@ export function Footer() {
                 Meeting Points
               </Link>
             </li>
+            <li>
+              <Link to="/report-an-issue" className="hover:text-gold transition">
+                Report an Issue
+              </Link>
+            </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-base font-semibold tracking-widest text-gold uppercase">
+          <p className="text-base font-semibold tracking-widest text-gold uppercase">
             Get in touch
-          </h4>
+          </p>
           <ul className="mt-4 space-y-3 text-base text-muted-foreground">
             <li className="flex gap-2">
               <MapPin className="size-4 mt-0.5 text-gold shrink-0" />

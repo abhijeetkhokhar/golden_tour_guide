@@ -6,7 +6,7 @@ import { CTASection } from "@/components/CTASection";
 import { Reveal } from "@/components/Reveal";
 import { BookNowButton } from "@/components/BookNowButton";
 import { absoluteUrl, getTourBySlug, tours, type Tour } from "@/data/tours";
-import { pageHead } from "@/lib/seo";
+import { canonicalUrl, pageHead } from "@/lib/seo";
 import { TourCard } from "@/components/TourCard";
 import { LazyVideo } from "@/components/LazyVideo";
 
@@ -19,15 +19,18 @@ export const Route = createFileRoute("/$slug")({
   head: ({ loaderData }) => {
     const t = loaderData?.tour;
     if (!t) return { meta: [{ title: "Page not found - Golden Tour Guide" }] };
+    const seo = pageHead({
+      path: `/${t.slug}`,
+      type: "product",
+      title: t.seoTitle ?? `${t.title} - Golden Tour Guide`,
+      description: t.seoDescription ?? `${t.tagline} ${t.description}`.slice(0, 160),
+      image: t.image,
+      breadcrumb: t.title,
+    });
     return {
-      ...pageHead({
-        path: `/${t.slug}`,
-        type: "product",
-        title: t.seoTitle ?? `${t.title} - Golden Tour Guide`,
-        description: t.seoDescription ?? `${t.tagline} ${t.description}`.slice(0, 160),
-        image: t.image,
-      }),
+      ...seo,
       scripts: [
+        ...seo.scripts,
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -36,7 +39,14 @@ export const Route = createFileRoute("/$slug")({
             name: t.title,
             image: absoluteUrl(t.image),
             description: t.description,
-            offers: { "@type": "Offer", price: t.price, priceCurrency: "EUR" },
+            brand: { "@type": "Brand", name: "Golden Tour Guide" },
+            offers: {
+              "@type": "Offer",
+              price: t.price,
+              priceCurrency: "EUR",
+              availability: "https://schema.org/InStock",
+              url: canonicalUrl(`/${t.slug}`),
+            },
             aggregateRating: {
               "@type": "AggregateRating",
               ratingValue: t.rating,
@@ -83,8 +93,7 @@ function TourDetail() {
         <div className="absolute inset-0 -z-10">
           <img
             src={tour.image}
-            alt=""
-            aria-hidden
+            alt={tour.title}
             fetchPriority="high"
             decoding="sync"
             className="w-full h-full object-cover opacity-30"
@@ -180,11 +189,17 @@ function TourDetail() {
       <section className="py-20">
         <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12">
           <Reveal>
-            <h2 className="text-3xl font-display">About this tour</h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              {tour.description}
-            </p>
-            <h3 className="mt-10 text-xl font-display text-gold">Highlights</h3>
+            <h2 className="text-3xl font-display">
+              {tour.overview ? "Tour Overview" : "About this tour"}
+            </h2>
+            {(tour.overview ?? [tour.description]).map((para: string) => (
+              <p key={para} className="mt-4 text-muted-foreground leading-relaxed">
+                {para}
+              </p>
+            ))}
+            <h3 className="mt-10 text-xl font-display text-gold">
+              {tour.overview ? "Tour Highlights" : "Highlights"}
+            </h3>
             <ul className="mt-4 space-y-3">
               {tour.highlights.map((h: string) => (
                 <li key={h} className="flex gap-3 text-sm">
@@ -218,6 +233,66 @@ function TourDetail() {
                   <b className="text-foreground">Group:</b> Small group
                 </p>
               </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* WHAT TO EXPECT — stop-by-stop itinerary (only for tours that have one) */}
+      {tour.itinerary && (
+        <section className="pb-16 md:pb-20">
+          <div className="max-w-5xl mx-auto px-6">
+            <Reveal>
+              <h2 className="text-3xl font-display">What to Expect</h2>
+              <ol className="mt-8 space-y-6">
+                {tour.itinerary.map((s: NonNullable<Tour["itinerary"]>[number], i: number) => (
+                  <li
+                    key={s.stop}
+                    className="rounded-2xl border border-white/10 bg-card p-6 flex gap-5"
+                  >
+                    <span className="shrink-0 size-10 rounded-full bg-gradient-gold text-gold-foreground font-semibold grid place-items-center">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-display">
+                        {s.stop}{" "}
+                        <span className="text-sm font-sans text-gold">({s.duration})</span>
+                      </h3>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                        {s.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* MEETING POINT LOCATION */}
+      <section className="pb-16 md:pb-20">
+        <div className="max-w-5xl mx-auto px-6">
+          <Reveal>
+            <div className="rounded-2xl border border-gold/20 bg-card/80 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 justify-between">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-display flex items-center gap-2">
+                  <MapPin className="size-6 text-gold shrink-0" /> Meeting Point Location
+                </h2>
+                {tour.meetingPoint.mapLines
+                  .filter((l: string) => !l.startsWith("*"))
+                  .map((l: string) => (
+                    <p key={l} className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                      {l}
+                    </p>
+                  ))}
+              </div>
+              <Link
+                to={tour.meetingPointRoute}
+                className="shrink-0 inline-flex items-center justify-center rounded-full border border-gold/50 text-gold hover:bg-gold/10 px-6 py-3 text-sm font-semibold transition"
+              >
+                {tour.meetingPoint.title} meeting point →
+              </Link>
             </div>
           </Reveal>
         </div>

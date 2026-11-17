@@ -12,7 +12,7 @@ import { useEffect, useMemo, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { siteJsonLd, SITE_NAME } from "../lib/seo";
+import { GA_MEASUREMENT_ID, ROBOTS, siteJsonLd, SITE_NAME } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { title: SITE_NAME },
         { name: "author", content: SITE_NAME },
-        { name: "robots", content: "index, follow, max-image-preview:large" },
+        { name: "robots", content: ROBOTS },
         { property: "og:site_name", content: SITE_NAME },
         { property: "og:locale", content: "en_US" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -109,6 +109,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify(siteJsonLd) },
+        // Google Analytics 4 — same property and setup as the old WordPress site.
+        { src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`, async: true },
+        {
+          children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`,
+        },
       ],
     }),
     shellComponent: RootShell,

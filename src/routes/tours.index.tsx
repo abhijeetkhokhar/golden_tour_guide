@@ -13,6 +13,7 @@ export const Route = createFileRoute("/tours/")({
   head: () => ({
     ...pageHead({
       path: "/tours",
+      breadcrumb: "All Tours",
       title: "All Tours - Golden Tour Guide",
       description:
         "Browse our certified skip-the-line guided tours in Barcelona and Madrid: Park Güell, Sagrada Familia, Royal Palace and more.",

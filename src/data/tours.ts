@@ -2,6 +2,11 @@ import parkGuell from "@/assets/tour-park-guell.jpg";
 import sagrada from "@/assets/tour-sagrada-familia.jpg";
 import royalPalace from "@/assets/tour-royal-palace.jpg";
 import walking from "@/assets/tour-walking.jpg";
+// Smaller WebP versions for tour cards (~400px wide on screen).
+import parkGuellCard from "@/assets/tour-park-guell-800.webp";
+import sagradaCard from "@/assets/tour-sagrada-familia-800.webp";
+import royalPalaceCard from "@/assets/tour-royal-palace-800.webp";
+import walkingCard from "@/assets/tour-walking-800.webp";
 
 import parkVideo from "@/assets/park_video.mp4";
 import sagradaVideo from "@/assets/sagrada_video.mp4";
@@ -36,7 +41,13 @@ export type Tour = {
   highlights: string[];
   award?: string;
   image: string;
+  /** 800px WebP version of `image`, used where the photo is shown small (tour cards). */
+  imageCard: string;
   video: string;
+  /** Optional long-form "Tour Overview" paragraphs (shown instead of the short description). */
+  overview?: string[];
+  /** Optional stop-by-stop "What to Expect" itinerary. */
+  itinerary?: { stop: string; duration: string; text: string }[];
   /** Search result title/description (kept identical to the old site where a page existed). */
   seoTitle?: string;
   seoDescription?: string;
@@ -89,6 +100,7 @@ export const tours: Tour[] = [
     ],
     award: "Travelers' Choice 4+ Years",
     image: parkGuell,
+    imageCard: parkGuellCard,
     video: parkVideo,
     bookingOptions: [
       {
@@ -164,6 +176,7 @@ export const tours: Tour[] = [
     ],
     award: "Top Selling",
     image: sagrada,
+    imageCard: sagradaCard,
     video: sagradaVideo,
     bookingOptions: [
       {
@@ -218,6 +231,7 @@ export const tours: Tour[] = [
       "Gasparini Room and Royal Chapel",
     ],
     image: royalPalace,
+    imageCard: royalPalaceCard,
     video: royalVideo,
     bookingOptions: [
       {
@@ -256,7 +270,7 @@ export const tours: Tour[] = [
   {
     slug: "barcelona-walking-tour",
     city: "Barcelona",
-    title: "Barcelona Walking Tour: Old Town, Hidden Gems & Gothic Quarter",
+    title: "Barcelona Walking Tour: Old Town, Hidden Gems & Gothic Quarter Secrets",
     shortTitle: "Old Town Walking Tour",
     tagline: "The Barcelona locals love — alleys, plazas and secrets.",
     description:
@@ -270,15 +284,51 @@ export const tours: Tour[] = [
       "Professional English-speaking local guide",
       "Walking tour of Old Town, Gothic Quarter & El Born",
       "Personal audio headset",
-      "Visits to Cathedral, Las Ramblas, Boqueria, Plaça Reial",
+      "Visits to top highlights: Cathedral, Casa de l’Ardiaca & more",
+      "Small group limited to 20 people",
     ],
     highlights: [
-      "Hidden Gothic plazas",
-      "La Boqueria market",
-      "Plaça Reial & Las Ramblas",
+      "Explore the Gothic Quarter – wander narrow medieval streets filled with legends, hidden courtyards, and centuries of history",
+      "Walk through Barcelona’s historic Old Town, where Roman ruins meet vibrant local life",
+      "Visit iconic landmarks including Las Ramblas, Casa de l’Ardiaca, El Born, and the majestic Barcelona Cathedral",
+      "Discover El Born, one of the city’s most charming and artistic neighborhoods, full of stories and unique architecture",
+      "Admire the exterior of Santa Maria del Mar – a stunning Gothic basilica known as the “Cathedral of the Sea”",
     ],
     image: walking,
+    imageCard: walkingCard,
     video: walkingVideo,
+    overview: [
+      "Experience the best of the city’s history, architecture, and culture on this immersive Barcelona walking tour through the Old Town and Gothic Quarter. Join a passionate local guide and explore over 2,000 years of history as you wander Roman ruins, medieval squares, and hidden alleyways filled with stories.",
+      "Discover must-see landmarks like the Barcelona Cathedral, Casa de l’Ardiaca, El Born, and the vibrant Las Ramblas, while also uncovering lesser-known gems that reveal the city’s authentic character.",
+      "With a small group limited to 20 people and headsets included, you’ll enjoy clear audio and a personalized experience in even the busiest streets. Whether you’re a history lover, culture seeker, or first-time visitor, this Barcelona walking tour offers the perfect introduction to the city.",
+    ],
+    itinerary: [
+      {
+        stop: "Plaça de Catalunya",
+        duration: "10 min",
+        text: "Discover the heart of Barcelona with this engaging walking tour starting at the iconic Plaça de Catalunya. Known as the city’s central hub, this lively square is the perfect starting point to explore the rich history and vibrant culture of Barcelona.",
+      },
+      {
+        stop: "Gothic Quarter (Barri Gòtic)",
+        duration: "30 min",
+        text: "Welcome to the Gothic Quarter, the oldest part of Barcelona. As we walk these narrow medieval streets, imagine the footsteps of Romans, kings, and rebels echoing beneath us. You’ll see a blend of Roman foundations, Gothic arches, and 19th-century restorations. Look around—this area is full of secrets. Here’s where the old Roman forum once stood, and just a few steps away, we’ll pass under the famous Bishop’s Bridge. This is also where Picasso lived and studied. Notice how the architecture reflects centuries of change, yet the spirit of the city remains. I’ll point out some hidden symbols and stories as we go—many of which most tourists completely miss.",
+      },
+      {
+        stop: "El Born",
+        duration: "20 min",
+        text: "Now we’re in El Born, one of the most atmospheric and artistic neighborhoods in Barcelona. This area was once a medieval marketplace, and today it’s known for its bohemian flair, artisan boutiques, and local bars. As we walk these cobbled streets, notice the narrow layout—designed long before cars. You’ll hear stories about how merchants lived and worked here, and how El Born was once a stronghold of Catalan resistance. I’ll point out important landmarks like the old trade guilds and the nearby Born Cultural Center, which reveals ruins from the 1700s. It’s one of the best places to feel the soul of the city.",
+      },
+      {
+        stop: "Casa de l’Ardiaca",
+        duration: "10 min",
+        text: "Now we’ve arrived at one of the Gothic Quarter’s hidden gems — Casa de l’Ardiaca. From the outside, it might look like just another old stone building, but step closer and you’ll notice the beautiful blend of Gothic and Renaissance architecture. This was once the residence of the archdeacon, and today it houses the city’s Historical Archive. But what really captures everyone’s attention is this unique letterbox, added in the 1890s. Take a moment to admire it — see the birds tangled in vines and the turtle at the bottom? It’s a symbolic message about how slowly bureaucracy moves! Inside, there’s a peaceful courtyard with a fountain and palm trees — a perfect photo stop. While we won’t go deep inside during the tour, feel free to return after and explore the exhibits upstairs. This spot is a quiet oasis in the middle of the bustling old city and a great example of Barcelona’s layered history.",
+      },
+      {
+        stop: "Barcelona Cathedral",
+        duration: "20 min",
+        text: "Here we are at the majestic Barcelona Cathedral, officially known as the Cathedral of the Holy Cross and Saint Eulalia. This Gothic masterpiece took over 150 years to complete. As we stand here, take a look at the richly decorated façade and the towers reaching to the sky. Through your headset, I’ll guide you through its fascinating history, including stories of Saint Eulalia, the young martyr whose tomb lies beneath the altar. You’ll also learn about the Gothic cloister filled with palm trees, fountains, and even live geese—a symbol of vigilance. We won’t enter during the tour, but I’ll explain what to look for if you visit inside afterward.",
+      },
+    ],
     seoTitle: "Barcelona Walking Tour: Old Town, Hidden Gems",
     seoDescription:
       "Explore Barcelona’s rich history and vibrant culture on a guided walking tour through the Gothic Quarter and Old Town.",

@@ -12,6 +12,7 @@ export const Route = createFileRoute("/affiliate")({
   head: () => ({
     ...pageHead({
       path: "/affiliate",
+      breadcrumb: "Affiliate Program",
       title: "Join our Affiliate Program - Golden Tour Guide",
       description:
         "Unlock opportunities and earn as you share the joy of exploration - join the Golden Tour Guide Affiliate Program today!",

@@ -10,7 +10,8 @@ import { Testimonials } from "@/components/Testimonials";
 import { CTASection } from "@/components/CTASection";
 import { Reveal } from "@/components/Reveal";
 import { tours } from "@/data/tours";
-import hero from "@/assets/hero-barcelona.jpg";
+import hero1280 from "@/assets/hero-barcelona-1280.webp";
+import hero1920 from "@/assets/hero-barcelona-1920.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,7 +32,9 @@ function HomePage() {
       {/* HERO */}
       <section className="relative min-h-[100svh] flex items-center overflow-hidden">
         <img
-          src={hero}
+          src={hero1920}
+          srcSet={`${hero1280} 1280w, ${hero1920} 1920w`}
+          sizes="100vw"
           alt="Park Güell overlooking Barcelona at golden hour"
           width={1920}
           height={1088}

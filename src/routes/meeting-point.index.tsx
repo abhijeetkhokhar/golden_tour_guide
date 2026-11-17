@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
 import { tours } from "@/data/tours";
-import hero from "@/assets/hero-barcelona.jpg";
+import hero from "@/assets/hero-barcelona-1280.webp";
 
 export const Route = createFileRoute("/meeting-point/")({
   component: MeetingPointPage,

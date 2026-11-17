@@ -38,6 +38,8 @@ const contactSchema = z.object({
   message: text("Message", 5000),
   // Honeypot: hidden field that real visitors never fill in.
   website: z.string().optional(),
+  // Which form sent it: the contact page or the "Report an Issue" page.
+  topic: z.enum(["contact", "issue"]).optional(),
 });
 
 const affiliateSchema = z.object({
@@ -106,12 +108,15 @@ export const submitContact = createServerFn({ method: "POST" })
 
     const name = `${data.name} ${data.lastName}`;
     const submitted = madridTime();
-    console.log("[forms] Contact submission", { email: data.email, submitted });
+    const isIssue = data.topic === "issue";
+    console.log("[forms] Contact submission", { email: data.email, submitted, topic: data.topic });
 
-    return sendEmail(`New enquiry from ${name}`, {
-      badge: "Website enquiry",
-      heading: `New message from ${name}`,
-      intro: "Someone has contacted you through the contact form on goldentourguide.com.",
+    return sendEmail(isIssue ? `Issue reported by ${name}` : `New enquiry from ${name}`, {
+      badge: isIssue ? "Issue report" : "Website enquiry",
+      heading: isIssue ? `${name} reported an issue` : `New message from ${name}`,
+      intro: isIssue
+        ? "A customer submitted the Report an Issue form on goldentourguide.com."
+        : "Someone has contacted you through the contact form on goldentourguide.com.",
       fields: [
         { label: "Name", value: name },
         { label: "Email", value: data.email, href: `mailto:${data.email}` },
@@ -121,7 +126,9 @@ export const submitContact = createServerFn({ method: "POST" })
       body: data.message,
       replyName: name,
       replyEmail: data.email,
-      replySubject: "Re: Your enquiry to Golden Tour Guide",
+      replySubject: isIssue
+        ? "Re: Your issue report to Golden Tour Guide"
+        : "Re: Your enquiry to Golden Tour Guide",
     });
   });
 

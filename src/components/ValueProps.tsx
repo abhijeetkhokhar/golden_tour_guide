@@ -23,6 +23,7 @@ const items = [
 export function ValueProps() {
   return (
     <section className="relative py-20 border-y border-white/10 bg-navy-deep/40">
+      <h2 className="sr-only">Why book with Golden Tour Guide</h2>
       <div className="max-w-7xl mx-auto px-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((it, i) => (
           <Reveal key={it.title} delay={i * 0.08}>

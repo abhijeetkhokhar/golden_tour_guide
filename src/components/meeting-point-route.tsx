@@ -22,6 +22,7 @@ export function meetingPointRouteOptions(tourSlug: string) {
         title: t.meetingPoint.seoTitle,
         description: t.meetingPoint.seoDescription,
         image: t.meetingPoint.entranceImage,
+        breadcrumb: t.meetingPoint.seoTitle,
       });
     },
     component: function MeetingPointPage() {

@@ -12,6 +12,7 @@ export const Route = createFileRoute("/contact-us")({
   head: () => ({
     ...pageHead({
       path: "/contact-us",
+      breadcrumb: "Contact Us",
       title: "Contact Us - Golden Tour Guide",
       description:
         "Connect with us at Golden Tour Guide for personalized travel experiences. Your journey begins with a simple click – reach out to us today.",
