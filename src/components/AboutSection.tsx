@@ -10,7 +10,7 @@ const values = [
   {
     icon: Heart,
     title: "Travellers First",
-    text: "Small groups, real attention, zero rushing.",
+    text: "Real attention, zero rushing.",
   },
   {
     icon: Users,

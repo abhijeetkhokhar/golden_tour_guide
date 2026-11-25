@@ -229,9 +229,6 @@ function TourDetail() {
                   <b className="text-foreground">Languages:</b>{" "}
                   {tour.languages.join(", ")}
                 </p>
-                <p className="mt-1">
-                  <b className="text-foreground">Group:</b> Small group
-                </p>
               </div>
             </div>
           </Reveal>

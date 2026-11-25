@@ -35,7 +35,7 @@ const values = [
   {
     icon: Heart,
     title: "Travellers First",
-    text: "We curate small groups, focus on real attention, and offer zero rushing to give you an authentic experience.",
+    text: "We focus on real attention and offer zero rushing to give you an authentic experience.",
     tag: "Quality",
   },
   {
@@ -126,10 +126,6 @@ function AboutPage() {
                     <li className="flex items-start gap-2">
                       <span className="text-gold mt-0.5">•</span>
                       <span>100% Refundable up to 24 hours prior</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-gold mt-0.5">•</span>
-                      <span>Strictly limited small groups</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-gold mt-0.5">•</span>
@@ -251,8 +247,8 @@ function AboutPage() {
               Ready to explore with us?
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto mb-10 text-sm md:text-base">
-              Browse our small-group guided tours and private excursions. Secure
-              your spot today with flexible cancellations.
+              Browse our guided tours and private excursions. Secure your spot
+              today with flexible cancellations.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link

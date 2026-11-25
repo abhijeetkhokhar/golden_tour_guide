@@ -40,8 +40,8 @@ function ToursPage() {
               guided.
             </h1>
             <p className="mt-5 text-muted-foreground max-w-2xl">
-              Skip-the-line tickets, certified local guides, small groups. Pick
-              your city and start exploring.
+              Skip-the-line tickets and certified local guides. Pick your city
+              and start exploring.
             </p>
           </Reveal>
 

@@ -91,7 +91,6 @@ export const tours: Tour[] = [
       "Skip-the-line entrance to Park Güell",
       "Certified guide from Barcelona Tourism Authority",
       "Personal audio headset",
-      "Small-group experience",
     ],
     highlights: [
       "The mosaic dragon stairway",
@@ -286,7 +285,6 @@ export const tours: Tour[] = [
       "Walking tour of Old Town, Gothic Quarter & El Born",
       "Personal audio headset",
       "Visits to top highlights: Cathedral, Casa de l’Ardiaca & more",
-      "Small group limited to 20 people",
     ],
     highlights: [
       "Explore the Gothic Quarter – wander narrow medieval streets filled with legends, hidden courtyards, and centuries of history",
@@ -301,7 +299,7 @@ export const tours: Tour[] = [
     overview: [
       "Experience the best of the city’s history, architecture, and culture on this immersive Barcelona walking tour through the Old Town and Gothic Quarter. Join a passionate local guide and explore over 2,000 years of history as you wander Roman ruins, medieval squares, and hidden alleyways filled with stories.",
       "Discover must-see landmarks like the Barcelona Cathedral, Casa de l’Ardiaca, El Born, and the vibrant Las Ramblas, while also uncovering lesser-known gems that reveal the city’s authentic character.",
-      "With a small group limited to 20 people and headsets included, you’ll enjoy clear audio and a personalized experience in even the busiest streets. Whether you’re a history lover, culture seeker, or first-time visitor, this Barcelona walking tour offers the perfect introduction to the city.",
+      "With headsets included, you’ll enjoy clear audio and a personalized experience in even the busiest streets. Whether you’re a history lover, culture seeker, or first-time visitor, this Barcelona walking tour offers the perfect introduction to the city.",
     ],
     itinerary: [
       {
