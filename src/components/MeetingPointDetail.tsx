@@ -1,225 +1,241 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, Star, AlertTriangle } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Mail, MapPin, Navigation, Star } from "lucide-react";
 import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
 import { BookNowButton } from "@/components/BookNowButton";
 import { getMeetingPointPromoTour, type Tour } from "@/data/tours";
+import { addressFromMapUrl, mapsLinkFromMapUrl } from "@/lib/meeting-point";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+
+/*
+ * Meeting point page: directions first. Address + "Open in Google Maps" at the top, then the
+ * steps (video, map, photo of the entrance) in order, with help always one tap away.
+ * All copy comes from src/data/tours.ts; the promoted tour card is kept, restyled.
+ */
 
 // Renders a paragraph from the meeting point data. Lines wrapped in *…* are warnings,
 // and lines starting with "Address:" get a map pin — matching the live site's copy.
 function InfoLine({ text }: { text: string }) {
   if (text.startsWith("*") && text.endsWith("*")) {
     return (
-      <p className="flex items-start gap-2 text-sm italic text-amber-200/90">
-        <AlertTriangle className="size-4 text-amber-400 shrink-0 mt-0.5" />
-        <span>{text}</span>
+      <p className="flex items-start gap-3 rounded-xl border border-[#f3d48a] bg-gold-soft p-4 text-[0.9375rem] font-medium text-amber">
+        <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden />
+        <span>{text.slice(1, -1)}</span>
       </p>
     );
   }
   if (text.startsWith("Address:")) {
     return (
-      <p className="text-sm font-medium text-foreground flex items-start gap-2">
-        <MapPin className="size-4 text-gold shrink-0 mt-0.5" />
+      <p className="flex items-start gap-2.5 font-medium text-ink">
+        <MapPin className="mt-1 size-4 shrink-0 text-ink-muted" aria-hidden />
         <span>{text}</span>
       </p>
     );
   }
-  return <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>;
+  return <p className="leading-relaxed text-ink-soft">{text}</p>;
+}
+
+function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  return (
+    <Reveal className="border-t border-line pt-10 first:border-t-0 first:pt-0">
+      <div className="flex items-center gap-3">
+        <span className="tabular grid size-9 shrink-0 place-items-center rounded-full bg-gold font-display font-semibold text-ink">
+          {n}
+        </span>
+        <h2 className="text-2xl md:text-[1.75rem]">{title}</h2>
+      </div>
+      <div className="mt-5 space-y-4">{children}</div>
+    </Reveal>
+  );
 }
 
 export function MeetingPointDetail({ tour }: { tour: Tour }) {
   const mp = tour.meetingPoint;
   const promo = getMeetingPointPromoTour(tour);
+  const address = addressFromMapUrl(mp.mapEmbedUrl);
+  const mapsLink = mapsLinkFromMapUrl(mp.mapEmbedUrl);
+  let step = 0;
 
   return (
     <SiteLayout>
-      {/* HERO */}
-      <section className="relative pt-20 md:pt-28 pb-12">
-        <div className="absolute inset-0 -z-10">
-          <img
-            src={(promo ?? tour).image}
-            alt=""
-            aria-hidden
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/90 to-background" />
-        </div>
-
-        <div className="max-w-5xl mx-auto px-6 pt-8 md:pt-13">
+      {/* TITLE + ADDRESS */}
+      <section className="pt-6 md:pt-8">
+        <div className="page-container">
           <Link
             to="/meeting-point"
-            className="text-sm text-muted-foreground hover:text-gold"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
           >
-            ← All meeting points
+            <ArrowLeft className="size-4" aria-hidden /> All meeting points
           </Link>
 
           <motion.div
-            initial={{ opacity: 0.001, y: 20 }}
+            initial={{ opacity: 0.001, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mt-6"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5"
           >
-            <span className="inline-flex items-center gap-1 rounded-full bg-navy-soft/80 px-3 py-1 text-xs">
-              <MapPin className="size-3 text-gold" /> {tour.city}
+            <span className="chip">
+              <MapPin className="size-3.5 text-ink-muted" aria-hidden /> {tour.city}
             </span>
-            <h1 className="mt-4 text-3xl md:text-5xl font-display leading-[1.1]">
-              {mp.title} <span className="text-gradient-gold">Meeting Point</span>
+            <h1 className="mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+              {mp.title} Meeting Point
             </h1>
           </motion.div>
+
+          {address && (
+            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between md:p-6">
+              <div className="flex items-start gap-3.5">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft">
+                  <MapPin className="size-5 text-amber" aria-hidden />
+                </span>
+                <div>
+                  <p className="text-sm text-ink-muted">Meeting point address</p>
+                  <p className="mt-0.5 text-lg font-semibold text-ink">{address}</p>
+                </div>
+              </div>
+              {mapsLink && (
+                <a
+                  href={mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-dark shrink-0"
+                >
+                  <Navigation className="size-4" aria-hidden /> Open in Google Maps
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
       {/* PROMOTED TOUR (same cross-sell as the live site) */}
       {promo && (
-        <section className="py-1 px-6 -mt-2">
-          <div className="max-w-5xl mx-auto">
-            <Reveal>
-              <div className="rounded-2xl border border-gold/20 bg-card/80 backdrop-blur-md p-5 shadow-lg">
-                <p className="text-sm font-semibold text-gold text-center sm:text-left">
-                  🌟 Barcelona’s Award-Winning Tour – Book Before It’s Sold Out! 🌟
+        <section className="pt-4">
+          <div className="page-container">
+            <div className="grid gap-4 rounded-2xl border border-line bg-sand/50 p-4 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center md:p-5">
+              <img
+                src={promo.imageCard}
+                alt=""
+                loading="lazy"
+                className="hidden aspect-square w-28 rounded-xl object-cover sm:block"
+              />
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-amber">
+                  <Star className="size-4 fill-gold text-gold" aria-hidden />
+                  Barcelona’s Award-Winning Tour – Book Before It’s Sold Out!
                 </p>
-                <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="text-center sm:text-left">
-                    <h2 className="text-xl md:text-2xl font-display">{promo.title}</h2>
-                    <div className="mt-2 flex flex-wrap justify-center sm:justify-start items-center gap-3 text-sm text-muted-foreground">
-                      {promo.award && (
-                        <span className="rounded-full bg-gradient-gold text-gold-foreground px-3 py-0.5 text-xs font-semibold">
-                          {promo.award}
-                        </span>
-                      )}
-                      <span className="inline-flex items-center gap-1 text-gold">
-                        <Star className="size-4 fill-gold" /> {promo.rating.toFixed(1)}/5
-                      </span>
-                      <span>Reviews: {promo.reviews.toLocaleString()}</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <p className="text-3xl font-display text-gradient-gold">€{promo.price}</p>
-                    <BookNowButton
-                      tour={promo}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-8 py-3.5 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform text-base"
+                <h2 className="mt-1.5 text-xl leading-snug">{promo.title}</h2>
+                <div className="tabular mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink-muted">
+                  {promo.award && <span className="chip chip-gold">{promo.award}</span>}
+                  <span className="inline-flex items-center gap-1">
+                    <Star className="size-4 fill-gold text-gold" aria-hidden />
+                    <span className="font-semibold text-ink">{promo.rating.toFixed(1)}/5</span>
+                  </span>
+                  <span>Reviews: {promo.reviews.toLocaleString("en-US")}</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 sm:justify-end">
+                <p className="tabular text-sm text-ink-muted">
+                  From <span className="font-display text-2xl font-semibold text-ink">€{promo.price}</span>
+                </p>
+                <BookNowButton tour={promo} className="btn btn-primary" />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* DIRECTIONS | HELP */}
+      <section className="py-12 md:py-16">
+        <div className="page-container grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+          <div className="min-w-0 space-y-10">
+            {mp.videoUrl && (
+              <Step n={++step} title={`${mp.title} Meeting Point Direction`}>
+                <InfoLine text="*To avoid losing your tour and money, please ensure that you watch the entire video.*" />
+                <div className="overflow-hidden rounded-2xl border border-line bg-sand shadow-card">
+                  <div className="relative aspect-video w-full">
+                    <iframe
+                      src={mp.videoUrl}
+                      title={`${mp.title} Meeting Point Direction`}
+                      className="absolute inset-0 size-full"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
                     />
                   </div>
                 </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
+              </Step>
+            )}
 
-      {/* VIDEO DIRECTIONS */}
-      {mp.videoUrl && (
-        <section className="py-16">
-          <div className="max-w-5xl mx-auto px-6">
-            <Reveal>
-              <div className="flex items-center gap-3 mb-2">
-                <MapPin className="size-5 text-gold" />
-                <h2 className="text-2xl md:text-3xl font-display">
-                  {mp.title} Meeting Point Direction
-                </h2>
-              </div>
-              <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 p-4 mb-6">
-                <AlertTriangle className="size-5 text-amber-400 shrink-0 mt-0.5" />
-                <p className="text-sm text-amber-200/90">
-                  To avoid losing your tour and money, please ensure that you
-                  watch the entire video.
-                </p>
-              </div>
-              <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
-                <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
-                  <iframe
-                    src={mp.videoUrl}
-                    title={`${mp.title} Meeting Point Direction`}
-                    className="absolute inset-0 w-full h-full"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* GOOGLE MAP DIRECTION */}
-      <section className={`py-16 ${mp.videoUrl ? "border-t border-white/10" : ""}`}>
-        <div className="max-w-5xl mx-auto px-6">
-          <Reveal>
-            <h2 className="text-2xl md:text-3xl font-display mb-6">
-              Google Map Direction
-            </h2>
-            <div className="rounded-lg bg-navy-soft/40 border border-white/10 p-5 mb-6 space-y-3">
+            <Step n={++step} title="Google Map Direction">
               {mp.mapLines.map((line) => (
                 <InfoLine key={line} text={line} />
               ))}
-            </div>
-            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
-              <iframe
-                src={mp.mapEmbedUrl}
-                title={`Map to ${mp.title} meeting point`}
-                className="w-full h-[400px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* MEETING POINT PHOTO */}
-      <section className="py-16 border-t border-white/10">
-        <div className="max-w-5xl mx-auto px-6">
-          <Reveal>
-            <h2 className="text-2xl md:text-3xl font-display mb-4">
-              {mp.entranceHeading}
-            </h2>
-            {mp.entranceLines.length > 0 && (
-              <div className="rounded-lg bg-navy-soft/40 border border-white/10 p-5 mb-6 space-y-3">
-                {mp.entranceLines.map((line) => (
-                  <InfoLine key={line} text={line} />
-                ))}
+              <div className="overflow-hidden rounded-2xl border border-line bg-sand shadow-card">
+                <iframe
+                  src={mp.mapEmbedUrl}
+                  title={`Map to ${mp.title} meeting point`}
+                  className="h-[22rem] w-full md:h-[26rem]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
               </div>
-            )}
-            <div className="rounded-2xl overflow-hidden border border-white/10 shadow-elegant">
-              <img
-                src={mp.entranceImage}
-                alt={`${mp.title} meeting point`}
-                className="w-full h-auto max-h-[500px] object-cover"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </Step>
 
-      {/* CTA */}
-      <section className="py-16 border-t border-white/10">
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <Reveal>
-            <h2 className="text-2xl font-display">Still have questions?</h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Reach out to us via WhatsApp or email — we'll help you find the
-              exact spot.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-4 justify-center">
-              <a
-                href="https://wa.me/34623414709"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-gold text-gold-foreground px-6 py-3 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition-transform"
+            <Step n={++step} title={mp.entranceHeading}>
+              {mp.entranceLines.map((line) => (
+                <InfoLine key={line} text={line} />
+              ))}
+              <div className="overflow-hidden rounded-2xl border border-line bg-sand shadow-card">
+                <img
+                  src={mp.entranceImage}
+                  alt={`${mp.title} meeting point`}
+                  loading="lazy"
+                  className="h-auto max-h-[32rem] w-full object-cover"
+                />
+              </div>
+            </Step>
+          </div>
+
+          {/* Help: sticky beside the steps on desktop, after them on mobile */}
+          <aside aria-label="Help finding the meeting point">
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-float lg:sticky lg:top-28">
+              <h2 className="text-xl">Still have questions?</h2>
+              <p className="mt-2 text-[0.9375rem] text-ink-soft">
+                Reach out to us via WhatsApp or email — we'll help you find the exact spot.
+              </p>
+              <div className="mt-5 grid gap-2.5">
+                <a
+                  href="https://wa.me/34623414709"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-dark w-full"
+                >
+                  <WhatsAppIcon className="size-4" /> WhatsApp us
+                </a>
+                <a
+                  href={`mailto:hello@goldentourguide.com?subject=Meeting point for ${mp.title}`}
+                  className="btn btn-secondary w-full"
+                >
+                  <Mail className="size-4" aria-hidden /> Email us
+                </a>
+              </div>
+              <Link
+                to="/$slug"
+                params={{ slug: tour.slug }}
+                className="mt-5 flex items-center gap-3 border-t border-line pt-5 text-sm transition-colors hover:text-ink"
               >
-                WhatsApp us
-              </a>
-              <a
-                href={`mailto:hello@goldentourguide.com?subject=Meeting point for ${mp.title}`}
-                className="inline-flex items-center rounded-full border border-white/20 hover:border-gold hover:text-gold px-6 py-3 font-semibold transition"
-              >
-                Email us
-              </a>
+                <img src={tour.imageCard} alt="" loading="lazy" className="size-12 rounded-lg object-cover" />
+                <span className="min-w-0">
+                  <span className="block text-ink-muted">Your tour</span>
+                  <span className="block truncate font-semibold text-ink">{tour.shortTitle}</span>
+                </span>
+              </Link>
             </div>
-          </Reveal>
+          </aside>
         </div>
       </section>
     </SiteLayout>

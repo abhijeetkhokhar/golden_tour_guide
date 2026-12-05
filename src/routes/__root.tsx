@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useMemo, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -16,18 +17,18 @@ import { GA_MEASUREMENT_ID, ROBOTS, siteJsonLd, SITE_NAME } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-5">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-display text-gold">404</h1>
-        <h2 className="mt-4 text-xl font-semibold">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="font-display text-7xl font-semibold text-ink tabular">404</p>
+        <h1 className="mt-4 text-2xl">Page not found</h1>
+        <p className="mt-2 text-ink-soft">
           The page you're looking for has wandered off the map.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-full bg-gradient-gold text-gold-foreground px-5 py-2 text-sm font-semibold shadow-gold"
-          >
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/tours" className="btn btn-primary">
+            Browse tours
+          </Link>
+          <Link to="/" className="btn btn-secondary">
             Go home
           </Link>
         </div>
@@ -50,23 +51,23 @@ function ErrorComponent({ error: rawError, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="text-2xl">This page didn't load</h1>
+        <p className="mt-2 text-ink-soft">
           Something went wrong on our end. Try refreshing or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-gradient-gold text-gold-foreground px-5 py-2 text-sm font-semibold shadow-gold"
+            className="btn btn-primary"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-full border border-white/20 px-5 py-2 text-sm font-medium hover:border-gold hover:text-gold"
+            className="btn btn-secondary"
           >
             Go home
           </a>
@@ -99,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
         },
         // Site icon: the gold "G" guide mark from the logo, on navy.
         { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
@@ -141,7 +142,10 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      {/* Respect the visitor's "reduce motion" setting for every framer-motion animation. */}
+      <MotionConfig reducedMotion="user">
+        <Outlet />
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

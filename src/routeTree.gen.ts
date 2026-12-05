@@ -9,49 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SagradaFamiliaMeetingPointRouteImport } from './routes/sagrada-familia-meeting-point'
-import { Route as RoyalPalaceMeetingPointRouteImport } from './routes/royal-palace-meeting-point'
-import { Route as ReportAnIssueRouteImport } from './routes/report-an-issue'
-import { Route as ParkGuellMeetingPointRouteImport } from './routes/park-guell-meeting-point'
-import { Route as MeetingPointRouteImport } from './routes/meeting-point'
-import { Route as ContactUsRouteImport } from './routes/contact-us'
-import { Route as BcnWalkingTourMeetingPointRouteImport } from './routes/bcn-walking-tour-meeting-point'
-import { Route as AffiliateRouteImport } from './routes/affiliate'
-import { Route as AboutUsRouteImport } from './routes/about-us'
-import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ToursIndexRouteImport } from './routes/tours.index'
+import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AffiliateRouteImport } from './routes/affiliate'
+import { Route as BcnWalkingTourMeetingPointRouteImport } from './routes/bcn-walking-tour-meeting-point'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as MeetingPointRouteImport } from './routes/meeting-point'
+import { Route as ParkGuellMeetingPointRouteImport } from './routes/park-guell-meeting-point'
+import { Route as ReportAnIssueRouteImport } from './routes/report-an-issue'
+import { Route as RoyalPalaceMeetingPointRouteImport } from './routes/royal-palace-meeting-point'
+import { Route as SagradaFamiliaMeetingPointRouteImport } from './routes/sagrada-familia-meeting-point'
 import { Route as MeetingPointIndexRouteImport } from './routes/meeting-point.index'
+import { Route as ToursIndexRouteImport } from './routes/tours.index'
 
-const SagradaFamiliaMeetingPointRoute =
-  SagradaFamiliaMeetingPointRouteImport.update({
-    id: '/sagrada-familia-meeting-point',
-    path: '/sagrada-familia-meeting-point',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const RoyalPalaceMeetingPointRoute = RoyalPalaceMeetingPointRouteImport.update({
-  id: '/royal-palace-meeting-point',
-  path: '/royal-palace-meeting-point',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReportAnIssueRoute = ReportAnIssueRouteImport.update({
-  id: '/report-an-issue',
-  path: '/report-an-issue',
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ParkGuellMeetingPointRoute = ParkGuellMeetingPointRouteImport.update({
-  id: '/park-guell-meeting-point',
-  path: '/park-guell-meeting-point',
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MeetingPointRoute = MeetingPointRouteImport.update({
-  id: '/meeting-point',
-  path: '/meeting-point',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactUsRoute = ContactUsRouteImport.update({
-  id: '/contact-us',
-  path: '/contact-us',
+const AffiliateRoute = AffiliateRouteImport.update({
+  id: '/affiliate',
+  path: '/affiliate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BcnWalkingTourMeetingPointRoute =
@@ -60,35 +49,46 @@ const BcnWalkingTourMeetingPointRoute =
     path: '/bcn-walking-tour-meeting-point',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AffiliateRoute = AffiliateRouteImport.update({
-  id: '/affiliate',
-  path: '/affiliate',
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutUsRoute = AboutUsRouteImport.update({
-  id: '/about-us',
-  path: '/about-us',
+const MeetingPointRoute = MeetingPointRouteImport.update({
+  id: '/meeting-point',
+  path: '/meeting-point',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SlugRoute = SlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
+const ParkGuellMeetingPointRoute = ParkGuellMeetingPointRouteImport.update({
+  id: '/park-guell-meeting-point',
+  path: '/park-guell-meeting-point',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const ReportAnIssueRoute = ReportAnIssueRouteImport.update({
+  id: '/report-an-issue',
+  path: '/report-an-issue',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoyalPalaceMeetingPointRoute = RoyalPalaceMeetingPointRouteImport.update({
+  id: '/royal-palace-meeting-point',
+  path: '/royal-palace-meeting-point',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SagradaFamiliaMeetingPointRoute =
+  SagradaFamiliaMeetingPointRouteImport.update({
+    id: '/sagrada-familia-meeting-point',
+    path: '/sagrada-familia-meeting-point',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MeetingPointIndexRoute = MeetingPointIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MeetingPointRoute,
 } as any)
 const ToursIndexRoute = ToursIndexRouteImport.update({
   id: '/tours/',
   path: '/tours/',
   getParentRoute: () => rootRouteImport,
-} as any)
-const MeetingPointIndexRoute = MeetingPointIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => MeetingPointRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -200,67 +200,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sagrada-familia-meeting-point': {
-      id: '/sagrada-familia-meeting-point'
-      path: '/sagrada-familia-meeting-point'
-      fullPath: '/sagrada-familia-meeting-point'
-      preLoaderRoute: typeof SagradaFamiliaMeetingPointRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/royal-palace-meeting-point': {
-      id: '/royal-palace-meeting-point'
-      path: '/royal-palace-meeting-point'
-      fullPath: '/royal-palace-meeting-point'
-      preLoaderRoute: typeof RoyalPalaceMeetingPointRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/report-an-issue': {
-      id: '/report-an-issue'
-      path: '/report-an-issue'
-      fullPath: '/report-an-issue'
-      preLoaderRoute: typeof ReportAnIssueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/park-guell-meeting-point': {
-      id: '/park-guell-meeting-point'
-      path: '/park-guell-meeting-point'
-      fullPath: '/park-guell-meeting-point'
-      preLoaderRoute: typeof ParkGuellMeetingPointRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/meeting-point': {
-      id: '/meeting-point'
-      path: '/meeting-point'
-      fullPath: '/meeting-point'
-      preLoaderRoute: typeof MeetingPointRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact-us': {
-      id: '/contact-us'
-      path: '/contact-us'
-      fullPath: '/contact-us'
-      preLoaderRoute: typeof ContactUsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bcn-walking-tour-meeting-point': {
-      id: '/bcn-walking-tour-meeting-point'
-      path: '/bcn-walking-tour-meeting-point'
-      fullPath: '/bcn-walking-tour-meeting-point'
-      preLoaderRoute: typeof BcnWalkingTourMeetingPointRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/affiliate': {
-      id: '/affiliate'
-      path: '/affiliate'
-      fullPath: '/affiliate'
-      preLoaderRoute: typeof AffiliateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about-us': {
-      id: '/about-us'
-      path: '/about-us'
-      fullPath: '/about-us'
-      preLoaderRoute: typeof AboutUsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$slug': {
@@ -270,18 +214,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tours/': {
-      id: '/tours/'
-      path: '/tours'
-      fullPath: '/tours/'
-      preLoaderRoute: typeof ToursIndexRouteImport
+    '/affiliate': {
+      id: '/affiliate'
+      path: '/affiliate'
+      fullPath: '/affiliate'
+      preLoaderRoute: typeof AffiliateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bcn-walking-tour-meeting-point': {
+      id: '/bcn-walking-tour-meeting-point'
+      path: '/bcn-walking-tour-meeting-point'
+      fullPath: '/bcn-walking-tour-meeting-point'
+      preLoaderRoute: typeof BcnWalkingTourMeetingPointRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meeting-point': {
+      id: '/meeting-point'
+      path: '/meeting-point'
+      fullPath: '/meeting-point'
+      preLoaderRoute: typeof MeetingPointRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/park-guell-meeting-point': {
+      id: '/park-guell-meeting-point'
+      path: '/park-guell-meeting-point'
+      fullPath: '/park-guell-meeting-point'
+      preLoaderRoute: typeof ParkGuellMeetingPointRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report-an-issue': {
+      id: '/report-an-issue'
+      path: '/report-an-issue'
+      fullPath: '/report-an-issue'
+      preLoaderRoute: typeof ReportAnIssueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/royal-palace-meeting-point': {
+      id: '/royal-palace-meeting-point'
+      path: '/royal-palace-meeting-point'
+      fullPath: '/royal-palace-meeting-point'
+      preLoaderRoute: typeof RoyalPalaceMeetingPointRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sagrada-familia-meeting-point': {
+      id: '/sagrada-familia-meeting-point'
+      path: '/sagrada-familia-meeting-point'
+      fullPath: '/sagrada-familia-meeting-point'
+      preLoaderRoute: typeof SagradaFamiliaMeetingPointRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/meeting-point/': {
@@ -290,6 +283,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/meeting-point/'
       preLoaderRoute: typeof MeetingPointIndexRouteImport
       parentRoute: typeof MeetingPointRoute
+    }
+    '/tours/': {
+      id: '/tours/'
+      path: '/tours'
+      fullPath: '/tours/'
+      preLoaderRoute: typeof ToursIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }

@@ -1,99 +1,105 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import logo from "@/assets/main_logo.png";
+import logo from "@/assets/logo_light.png";
+import skyline from "@/assets/hero-barcelona-1280.webp";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+
+/*
+ * Footer, after the MotionSites "Wayfinder" pattern, kept compact: on a soft paper ground,
+ * row 1 holds the logo, one line about us and the links; row 2 the contact details and the
+ * copyright, centred; then a slim monochrome view of the city, like an engraving. The view is
+ * our own Barcelona photograph, toned in CSS (no drawn illustration).
+ */
+
+const links = [
+  { to: "/tours", label: "Tours" },
+  { to: "/meeting-point", label: "Meeting Points" },
+  { to: "/about-us", label: "About" },
+  { to: "/affiliate", label: "Affiliate" },
+  { to: "/contact-us", label: "Contact" },
+  { to: "/report-an-issue", label: "Report an Issue" },
+];
+
+const linkClass =
+  "text-[0.9375rem] font-medium text-ink underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors duration-200 hover:decoration-gold";
+const contactClass =
+  "inline-flex items-center gap-2 whitespace-nowrap text-sm text-ink-soft transition-colors duration-200 hover:text-ink";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-navy-deep/60">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="sm:col-span-2 lg:col-span-2">
-          <Link to="/" className="flex items-center gap-3">
-            <img
-              src={logo}
-              alt=""
-              width={48}
-              height={48}
-              className="h-12 w-auto"
-            />
-            <span className="font-display text-xl text-gold">
-              Golden Tour Guide
-            </span>
-          </Link>
-          <p className="mt-4 max-w-md text-base text-muted-foreground">
-            A dedicated and award winning travel agency providing certified
-            guided tours, private excursions, and group tours across Spain.
-          </p>
+    <footer className="relative overflow-hidden bg-ivory">
+      <div className="page-container relative z-10 pt-10 md:pt-12">
+        {/* Row 1: logo and one line about us, then the links */}
+        <div className="flex flex-col items-center gap-6 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
+          <div className="flex flex-col items-center gap-3 lg:flex-row lg:gap-5">
+            <Link to="/" aria-label="Golden Tour Guide, home" className="shrink-0">
+              <img src={logo} alt="Golden Tour Guide" width={369} height={196} className="h-12 w-auto md:h-14" />
+            </Link>
+            <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
+              A dedicated and award winning travel agency providing certified guided tours, private
+              excursions, and group tours across Spain.
+            </p>
+          </div>
+
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <div>
-          <p className="text-base font-semibold tracking-widest text-gold uppercase">
-            Company
-          </p>
-          <ul className="mt-4 space-y-2 text-base">
-            <li>
-              <Link to="/about-us" className="hover:text-gold transition">
-                About us
-              </Link>
+        {/* Row 2: contact details and the copyright */}
+        <div className="mt-7 flex flex-col items-center gap-2.5 border-t border-line pt-5 text-center">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <li className="inline-flex items-center gap-2 text-sm text-ink-soft">
+              <MapPin className="size-4 text-ink-muted" aria-hidden />
+              Calle Rossello 132, 3-1, 08036 Barcelona, Spain
             </li>
             <li>
-              <Link to="/contact-us" className="hover:text-gold transition">
-                Contact us
-              </Link>
-            </li>
-            <li>
-              <Link to="/affiliate" className="hover:text-gold transition">
-                Join Affiliate
-              </Link>
-            </li>
-            <li>
-              <Link to="/tours" className="hover:text-gold transition">
-                All Tours
-              </Link>
-            </li>
-            <li>
-              <Link to="/meeting-point" className="hover:text-gold transition">
-                Meeting Points
-              </Link>
-            </li>
-            <li>
-              <Link to="/report-an-issue" className="hover:text-gold transition">
-                Report an Issue
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-base font-semibold tracking-widest text-gold uppercase">
-            Get in touch
-          </p>
-          <ul className="mt-4 space-y-3 text-base text-muted-foreground">
-            <li className="flex gap-2">
-              <MapPin className="size-4 mt-0.5 text-gold shrink-0" />
-              <span>Calle Rossello 132, 3-1, 08036 Barcelona, Spain</span>
-            </li>
-            <li className="flex gap-2">
-              <Mail className="size-4 mt-0.5 text-gold shrink-0" />
-              <a
-                href="mailto:hello@goldentourguide.com"
-                className="hover:text-gold"
-              >
+              <a href="mailto:hello@goldentourguide.com" className={contactClass}>
+                <Mail className="size-4 text-ink-muted" aria-hidden />
                 hello@goldentourguide.com
               </a>
             </li>
-            <li className="flex gap-2">
-              <Phone className="size-4 mt-0.5 text-gold shrink-0" />
-              <a href="tel:+34623414709" className="hover:text-gold">
+            <li>
+              <a href="tel:+34623414709" className={`tabular ${contactClass}`}>
+                <Phone className="size-4 text-ink-muted" aria-hidden />
                 +34 623 414 709
               </a>
             </li>
+            <li>
+              <a
+                href="https://wa.me/34623414709"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={contactClass}
+              >
+                <WhatsAppIcon className="size-4 text-whatsapp" />
+                WhatsApp
+              </a>
+            </li>
           </ul>
+          <p className="text-xs text-ink-muted">
+            © {new Date().getFullYear()} Golden Tour Guide S.L, All rights reserved.{" "}
+            <span className="tabular whitespace-nowrap">NIF: B09790684.</span>
+          </p>
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Golden Tour Guide S.L, All rights reserved.
-        NIF: B09790684.
+      {/* The city as an engraving: our photo, desaturated and inked into the paper (a slim strip) */}
+      <div className="relative -mt-1 h-20 sm:h-24 md:h-28" aria-hidden>
+        <img
+          src={skyline}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover object-[50%_55%] mix-blend-multiply [filter:grayscale(1)_contrast(1.5)_brightness(1.12)] opacity-40 [mask-image:linear-gradient(to_bottom,transparent_0%,black_70%)]"
+        />
       </div>
     </footer>
   );
