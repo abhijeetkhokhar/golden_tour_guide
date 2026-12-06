@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
           href: "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
         },
-        // Site icon: the gold "G" guide mark from the logo, on navy.
+        // Site icon: the "G" guide mark from the logo, transparent background (apple-touch-icon on white, since iOS turns transparency black).
         { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
         { rel: "icon", type: "image/png", href: "/favicon-32x32.png", sizes: "32x32" },
         { rel: "icon", type: "image/png", href: "/favicon-192x192.png", sizes: "192x192" },
