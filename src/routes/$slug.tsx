@@ -365,9 +365,8 @@ function TourDetail() {
 
       <CTASection />
 
-      {/* Sticky booking bar (mobile + tablet). No blur or transform here: either would trap the
-          Book Now language picker (position: fixed) inside this bar. z-[60] keeps the picker
-          above the header and the WhatsApp button. */}
+      {/* Sticky booking bar (mobile + tablet). z-[60] keeps it above the header and the WhatsApp
+          button; the Book Now popups render at <body> level with z-[70], above this bar. */}
       <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-white lg:hidden">
         <div className="page-container flex items-center justify-between gap-4 py-3">
           <div className="min-w-0">

@@ -5,9 +5,11 @@ import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo_light.png";
 import { tours } from "@/data/tours";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 /*
- * Header: a calm white bar with plain links (no dropdowns) and a dark "Book a tour" button. Booking links are not part of the header.
+ * Header: a calm white bar with plain links, a language switcher and a dark "Book a tour" button.
+ * Booking links are not part of the header.
  */
 
 type NavLink = { to: string; label: string; exact?: boolean };
@@ -33,7 +35,9 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // Tour detail pages live at /<slug>, so mark "Tours" active on them too.
-  const onTourDetail = tours.some((t) => pathname.replace(/\/$/, "") === `/${t.slug}`);
+  const onTourDetail = tours.some(
+    (t) => pathname.replace(/\/$/, "") === `/${t.slug}`,
+  );
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -53,7 +57,8 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) close();
+      if (headerRef.current && !headerRef.current.contains(e.target as Node))
+        close();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
@@ -70,11 +75,17 @@ export function Navbar() {
     <header
       ref={headerRef}
       className={`sticky top-0 z-50 bg-white transition-[border-color,box-shadow] duration-200 ${
-        scrolled || open ? "border-b border-line shadow-xs" : "border-b border-transparent"
+        scrolled || open
+          ? "border-b border-line shadow-xs"
+          : "border-b border-transparent"
       }`}
     >
       <div className="page-container flex h-[4.5rem] items-center justify-between gap-4 md:h-20">
-        <Link to="/" className="flex shrink-0 items-center" aria-label="Golden Tour Guide, home">
+        <Link
+          to="/"
+          className="flex shrink-0 items-center"
+          aria-label="Golden Tour Guide, home"
+        >
           <img
             src={logo}
             alt="Golden Tour Guide"
@@ -98,8 +109,12 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link to="/tours" className="btn btn-dark btn-sm hidden sm:inline-flex">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <LanguageSwitcher />
+          <Link
+            to="/tours"
+            className="btn btn-dark btn-sm hidden sm:inline-flex"
+          >
             Book a tour
           </Link>
           <button
@@ -110,7 +125,11 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            {open ? (
+              <X className="size-5" aria-hidden />
+            ) : (
+              <Menu className="size-5" aria-hidden />
+            )}
           </button>
         </div>
       </div>

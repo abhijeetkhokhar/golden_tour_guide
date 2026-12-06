@@ -51,7 +51,15 @@ export type Tour = {
   /** Search result title/description (kept identical to the old site where a page existed). */
   seoTitle?: string;
   seoDescription?: string;
-  bookingOptions: { language: string; rezdyUrl: string }[];
+  /**
+   * Booking options (one per language, or per tour type). With more than one, Book Now first asks
+   * the visitor to pick one, then opens that product's Rezdy calendar in a popup on our site. The
+   * product number is read from `rezdyUrl` (rezdy.com/<number>/…); set `calendarId` only if a
+   * calendar ever needs a different number than its link.
+   */
+  bookingOptions: { label: string; rezdyUrl: string; calendarId?: string }[];
+  /** What the options differ by: "language" (default) or "tour" (e.g. standard vs small group). */
+  bookingChoice?: "language" | "tour";
   meetingPointRoute: MeetingPointRoute;
   meetingPoint: {
     /** Search result title/description, as on the old site. */
@@ -71,7 +79,6 @@ export type Tour = {
     entranceImage: string;
   };
 };
-
 
 export const tours: Tour[] = [
   {
@@ -103,27 +110,27 @@ export const tours: Tour[] = [
     video: parkVideo,
     bookingOptions: [
       {
-        language: "English",
+        label: "English",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/494710/english-park-g-ell-guided-tour",
       },
       {
-        language: "French",
+        label: "French",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/504291/french-park-g-ell-guided-tour",
       },
       {
-        language: "German",
+        label: "German",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/531124/german-park-g-ell-guided-tour",
       },
       {
-        language: "Italian",
+        label: "Italian",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/667422/italian-park-g-ell-guided-tour",
       },
       {
-        language: "Spanish",
+        label: "Spanish",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/531128/spanish-park-g-ell-guided-tour",
       },
@@ -177,11 +184,16 @@ export const tours: Tour[] = [
     image: sagrada,
     imageCard: sagradaCard,
     video: sagradaVideo,
+    bookingChoice: "tour",
     bookingOptions: [
       {
-        language: "English",
+        label: "Standard-Group Tour",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/552427/english-sagrada-familia-skip-the-line-tour-with-certified-guide",
+      },
+      {
+        label: "Small-Group Tour",
+        rezdyUrl: "https://goldentourguide.rezdy.com/723119",
       },
     ],
     meetingPointRoute: "/sagrada-familia-meeting-point",
@@ -234,17 +246,17 @@ export const tours: Tour[] = [
     video: royalVideo,
     bookingOptions: [
       {
-        language: "English",
+        label: "English",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/620299/madrid-royal-palace-guided-tour-with-skip-the-line-tickets",
       },
       {
-        language: "Spanish",
+        label: "Spanish",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/647370/spanish-royal-palace-guided-tour-with-skip-the-line-tickets",
       },
       {
-        language: "Italian",
+        label: "Italian",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/767031/italian-royal-palace-guided-tour-with-skip-the-line-tickets",
       },
@@ -270,7 +282,8 @@ export const tours: Tour[] = [
   {
     slug: "barcelona-walking-tour",
     city: "Barcelona",
-    title: "Barcelona Walking Tour: Old Town, Hidden Gems & Gothic Quarter Secrets",
+    title:
+      "Barcelona Walking Tour: Old Town, Hidden Gems & Gothic Quarter Secrets",
     shortTitle: "Old Town Walking Tour",
     tagline: "The Barcelona locals love — alleys, plazas and secrets.",
     description:
@@ -333,7 +346,7 @@ export const tours: Tour[] = [
       "Explore Barcelona’s rich history and vibrant culture on a guided walking tour through the Gothic Quarter and Old Town.",
     bookingOptions: [
       {
-        language: "English",
+        label: "English",
         rezdyUrl:
           "https://goldentourguide.rezdy.com/710228/barcelona-walking-tour-old-town-hidden-gems-gothic-quarter-secrets",
       },
@@ -362,6 +375,8 @@ export const getTourBySlug = (slug: string) =>
   tours.find((t) => t.slug === slug);
 
 export const getMeetingPointPromoTour = (tour: Tour) =>
-  tour.meetingPoint.promoSlug ? getTourBySlug(tour.meetingPoint.promoSlug) : undefined;
+  tour.meetingPoint.promoSlug
+    ? getTourBySlug(tour.meetingPoint.promoSlug)
+    : undefined;
 
 export { SITE_URL, absoluteUrl } from "@/lib/seo";
