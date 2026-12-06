@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import logo from "@/assets/logo_light.png";
 import skyline from "@/assets/hero-barcelona-1280.webp";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -20,6 +20,18 @@ const links = [
   { to: "/report-an-issue", label: "Report an Issue" },
 ];
 
+// Our profiles on review/booking platforms.
+const profiles = [
+  {
+    href: "https://www.getyourguide.com/en-gb/golden-tour-guide-s246575/",
+    label: "GetYourGuide",
+  },
+  {
+    href: "https://www.tripadvisor.com/Attraction_Review-g187497-d23932384-Reviews-Golden_Tour_Guide-Barcelona_Catalonia.html",
+    label: "Tripadvisor",
+  },
+];
+
 const linkClass =
   "text-[0.9375rem] font-medium text-ink underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors duration-200 hover:decoration-gold";
 const contactClass =
@@ -32,12 +44,22 @@ export function Footer() {
         {/* Row 1: logo and one line about us, then the links */}
         <div className="flex flex-col items-center gap-6 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
           <div className="flex flex-col items-center gap-3 lg:flex-row lg:gap-5">
-            <Link to="/" aria-label="Golden Tour Guide, home" className="shrink-0">
-              <img src={logo} alt="Golden Tour Guide" width={369} height={196} className="h-12 w-auto md:h-14" />
+            <Link
+              to="/"
+              aria-label="Golden Tour Guide, home"
+              className="shrink-0"
+            >
+              <img
+                src={logo}
+                alt="Golden Tour Guide"
+                width={369}
+                height={196}
+                className="h-12 w-auto md:h-14"
+              />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-              A dedicated and award winning travel agency providing certified guided tours, private
-              excursions, and group tours across Spain.
+              A dedicated and award winning travel agency providing certified
+              guided tours, private excursions, and group tours across Spain.
             </p>
           </div>
 
@@ -62,7 +84,10 @@ export function Footer() {
               Calle Rossello 132, 3-1, 08036 Barcelona, Spain
             </li>
             <li>
-              <a href="mailto:hello@goldentourguide.com" className={contactClass}>
+              <a
+                href="mailto:hello@goldentourguide.com"
+                className={contactClass}
+              >
                 <Mail className="size-4 text-ink-muted" aria-hidden />
                 hello@goldentourguide.com
               </a>
@@ -85,8 +110,31 @@ export function Footer() {
               </a>
             </li>
           </ul>
+          <ul
+            aria-label="Find us on"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+          >
+            <li className="text-sm text-ink-muted">Find us on</li>
+            {profiles.map((p) => (
+              <li key={p.label}>
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`font-medium !text-ink ${contactClass} hover:underline decoration-gold decoration-2 underline-offset-4`}
+                >
+                  {p.label}
+                  <ArrowUpRight
+                    className="size-3.5 text-ink-muted"
+                    aria-hidden
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
           <p className="text-xs text-ink-muted">
-            © {new Date().getFullYear()} Golden Tour Guide S.L, All rights reserved.{" "}
+            © {new Date().getFullYear()} Golden Tour Guide S.L, All rights
+            reserved.{" "}
             <span className="tabular whitespace-nowrap">NIF: B09790684.</span>
           </p>
         </div>

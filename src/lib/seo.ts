@@ -6,13 +6,16 @@ export const SITE_NAME = "Golden Tour Guide";
 export const DEFAULT_OG_IMAGE = "/og-image.jpg";
 
 /** Same indexing directives the old site sent on every page. */
-export const ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+export const ROBOTS =
+  "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 /** Google Analytics 4 property used by the old site — kept so reporting continues uninterrupted. */
 export const GA_MEASUREMENT_ID = "G-E51DB5C0E0";
 
 export const absoluteUrl = (path: string) =>
-  path.startsWith("http") ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
+  path.startsWith("http")
+    ? path
+    : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 
 /** Canonical URL for a route path, always with a trailing slash (as on the old site). */
 export const canonicalUrl = (path: string) => {
@@ -31,12 +34,25 @@ type PageSeo = {
 };
 
 /** WebPage + BreadcrumbList structured data for one page (the old site had both on every page). */
-export function pageJsonLd({ path, title, description, image, breadcrumb }: PageSeo) {
+export function pageJsonLd({
+  path,
+  title,
+  description,
+  image,
+  breadcrumb,
+}: PageSeo) {
   const url = canonicalUrl(path);
   const home = `${SITE_URL}/`;
   const crumbs = [
-    { "@type": "ListItem", position: 1, name: "Home", ...(breadcrumb ? { item: home } : {}) },
-    ...(breadcrumb ? [{ "@type": "ListItem", position: 2, name: breadcrumb }] : []),
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      ...(breadcrumb ? { item: home } : {}),
+    },
+    ...(breadcrumb
+      ? [{ "@type": "ListItem", position: 2, name: breadcrumb }]
+      : []),
   ];
   return {
     "@context": "https://schema.org",
@@ -49,11 +65,18 @@ export function pageJsonLd({ path, title, description, image, breadcrumb }: Page
         description,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
-        primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(image ?? DEFAULT_OG_IMAGE) },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: absoluteUrl(image ?? DEFAULT_OG_IMAGE),
+        },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         inLanguage: "en-US",
       },
-      { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: crumbs },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: crumbs,
+      },
     ],
   };
 }
@@ -77,7 +100,12 @@ export function pageHead(seo: PageSeo) {
       { name: "twitter:image", content: img },
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(pageJsonLd(seo)) }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(pageJsonLd(seo)),
+      },
+    ],
   };
 }
 
@@ -111,6 +139,11 @@ export const siteJsonLd = {
         "A dedicated and award winning travel agency providing certified guided tours, private excursions, and group tours across Spain.",
       email: "hello@goldentourguide.com",
       telephone: "+34 623 414 709",
+      // Our profiles elsewhere (also linked in the footer), so Google ties them to this business.
+      sameAs: [
+        "https://www.getyourguide.com/en-gb/golden-tour-guide-s246575/",
+        "https://www.tripadvisor.com/Attraction_Review-g187497-d23932384-Reviews-Golden_Tour_Guide-Barcelona_Catalonia.html",
+      ],
       taxID: "B09790684",
       address: {
         "@type": "PostalAddress",
