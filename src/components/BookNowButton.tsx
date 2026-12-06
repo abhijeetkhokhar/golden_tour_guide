@@ -55,31 +55,31 @@ export function BookNowButton({ tour, className }: BookNowButtonProps) {
           <button
             type="button"
             aria-label="Close"
-            className="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-navy-deep/45"
             onClick={() => setOpen(false)}
           />
-          <div className="relative w-full max-w-md rounded-2xl border border-gold/20 bg-card p-6 shadow-gold">
+          <div className="relative w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-float sm:p-7">
             <button
               type="button"
               aria-label="Close"
               onClick={() => setOpen(false)}
-              className="absolute top-4 right-4 rounded-full p-1.5 text-muted-foreground hover:text-foreground hover:bg-white/10 transition"
+              className="absolute top-4 right-4 inline-flex size-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sand hover:text-ink"
             >
               <X className="size-4" />
             </button>
 
             <div className="flex items-center gap-3">
-              <div className="rounded-full bg-gold/10 p-2.5">
-                <Globe className="size-5 text-gold" />
+              <div className="rounded-full bg-gold-soft p-2.5">
+                <Globe className="size-5 text-amber" />
               </div>
               <div>
                 <h2
                   id="language-picker-title"
-                  className="text-xl font-display"
+                  className="text-xl"
                 >
                   Choose your language
                 </h2>
-                <p className="text-sm text-muted-foreground mt-0.5">
+                <p className="text-sm text-ink-muted mt-0.5">
                   {tour.shortTitle}
                 </p>
               </div>
@@ -93,10 +93,10 @@ export function BookNowButton({ tour, className }: BookNowButtonProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between rounded-xl border border-white/10 bg-navy-soft/50 px-4 py-3.5 text-sm font-medium hover:border-gold/40 hover:bg-gold/5 transition group"
+                  className="group flex min-h-12 items-center justify-between rounded-xl border border-line bg-white px-4 py-3.5 text-[0.9375rem] font-medium text-ink transition-colors duration-200 hover:border-ink hover:bg-ivory"
                 >
                   {language}
-                  <ArrowUpRight className="size-4 text-gold opacity-60 group-hover:opacity-100 transition" />
+                  <ArrowUpRight className="size-4 text-ink-muted transition-colors group-hover:text-ink" aria-hidden />
                 </a>
               ))}
             </div>

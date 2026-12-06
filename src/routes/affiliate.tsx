@@ -1,8 +1,9 @@
 import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Sparkles, Star, MessageSquare, Coins } from "lucide-react";
+import { ArrowDown, Check, Send } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
+import { AffiliateSteps } from "@/components/AffiliateSteps";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
@@ -27,27 +28,6 @@ const perks = [
   "Real-time dashboard and monthly payouts",
   "Marketing materials and ready-to-use creatives",
   "Dedicated affiliate manager",
-];
-
-const steps = [
-  {
-    title: "Sign Up",
-    description:
-      "Joining our affiliate program is free and easy. Simply complete the registration form, and your application will be reviewed by our team.",
-    icon: Star,
-  },
-  {
-    title: "Promote",
-    description:
-      "Once approved, you'll gain access to our marketing materials. Share these materials on your website, blog, or social media to attract potential travelers.",
-    icon: MessageSquare,
-  },
-  {
-    title: "Earn Commissions",
-    description:
-      "Whenever a customer referred by you books a trip or service with us, you'll earn a 20% commission. Commissions are paid on a monthly basis.",
-    icon: Coins,
-  },
 ];
 
 function AffiliatePage() {
@@ -87,105 +67,63 @@ function AffiliatePage() {
   return (
     <SiteLayout>
       <Toaster richColors position="top-center" />
-      <section className="pt-24 md:pt-40 pb-24 relative overflow-hidden">
-        <div className="absolute -top-32 -left-32 size-[500px] rounded-full bg-gold/10 blur-3xl" />
-        <div className="absolute -bottom-32 -right-32 size-[500px] rounded-full bg-navy-soft/40 blur-3xl" />
-        <div className="relative max-w-5xl mx-auto px-6 text-center">
-          <Reveal>
-            <Sparkles className="size-8 text-gold mx-auto animate-sparkle" />
-            <p className="mt-3 text-xs tracking-[0.4em] text-gold uppercase">
-              Affiliate program
-            </p>
-            <h1 className="mt-3 text-5xl md:text-7xl font-display leading-[1.05]">
-              Earn <span className="text-gradient-gold">20%</span> on every
-              booking.
+
+      {/* HERO */}
+      <section className="pt-8 pb-14 md:pt-12 md:pb-20">
+        <div className="page-container grid items-center gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <h1 className="text-[clamp(2.5rem,1.6rem+3.6vw,4.25rem)] leading-[1.02] tracking-[-0.03em]">
+              Earn 20% on every booking.
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft">
               Whether you share your content on social media, your website, or
-              both, we have a program that’s built for you. <br></br>
+              both, we have a program that’s built for you.
+            </p>
+            <p className="mt-3 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft">
               From sponsored activities to earning commission with affiliate links, explore the
               ways you can grow your online presence and earn with Golden Tour
               Guide.
             </p>
-            <a
-              href="#apply-now"
-              className="mt-10 inline-flex items-center rounded-full bg-gradient-gold text-gold-foreground px-8 py-4 font-semibold shadow-gold hover:scale-[1.03] active:scale-95 transition"
-            >
-              Apply now
+            <a href="#apply-now" className="btn btn-primary btn-lg mt-8">
+              Apply now <ArrowDown className="size-4" aria-hidden />
             </a>
+          </Reveal>
+
+          {/* What you get */}
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-float md:p-7">
+              <p className="tabular font-display text-6xl font-semibold tracking-tight text-ink">20%</p>
+              <p className="mt-1 text-sm text-ink-muted">commission on every booking</p>
+              <h2 className="mt-6 border-t border-line pt-6 text-xl">What you get</h2>
+              <ul className="mt-4 space-y-3">
+                {perks.map((p) => (
+                  <li key={p} className="flex gap-3 text-ink">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-success-soft">
+                      <Check className="size-3.5 text-success" aria-hidden />
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="pb-16">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-8 items-stretch">
-          {/* Perks Section (What you get) */}
-          <div className="lg:col-span-5">
-            <Reveal>
-              <div className="rounded-2xl border border-white/10 bg-card p-8 h-full animate-fadeIn">
-                <h2 className="text-2xl font-display text-gold">
-                  What you get
-                </h2>
-                <ul className="mt-6 space-y-4">
-                  {perks.map((p) => (
-                    <li
-                      key={p}
-                      className="flex gap-3 text-sm text-muted-foreground"
-                    >
-                      <Check className="size-5 text-gold shrink-0" /> {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
+      <AffiliateSteps />
 
-          {/* How It Works Section */}
-          <div className="lg:col-span-7">
-            <Reveal delay={0.1}>
-              <div className="rounded-2xl border border-white/10 bg-card p-8 h-full animate-fadeIn">
-                <h2 className="text-2xl font-display text-white">
-                  How It Works
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Make money through your website, blog, or offline.
-                </p>
-                <div className="mt-6 space-y-6">
-                  {steps.map((s, idx) => (
-                    <div key={idx} className="flex gap-4 items-start">
-                      <div className="size-12 rounded-xl bg-gold text-gold-foreground flex items-center justify-center shrink-0 shadow-sm">
-                        <s.icon className="size-5" />
-                      </div>
-                      <div>
-                        <h3 className="font-display text-lg text-white font-semibold">
-                          {s.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                          {s.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section id="apply-now" className="pb-24 scroll-mt-24">
-        <div className="max-w-3xl mx-auto px-6">
+      {/* APPLICATION FORM */}
+      <section id="apply-now" className="scroll-mt-24 py-16 md:py-20">
+        <div className="page-container max-w-3xl">
           <Reveal>
-            <div className="rounded-2xl border border-white/10 bg-card p-8 md:p-12 shadow-elegant">
-              <h2 className="text-3xl font-display text-center text-white">
-                Join Us Now !
-              </h2>
-              <p className="mt-2 text-sm text-center text-muted-foreground max-w-lg mx-auto">
-                let’s help travelers experience the world with confidence and
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8 md:p-10">
+              <h2 className="section-title text-center">Join Us Now!</h2>
+              <p className="mx-auto mt-2 max-w-lg text-center text-ink-soft">
+                Let’s help travelers experience the world with confidence and
                 joy.
               </p>
 
-              <form onSubmit={handleSubmit} className="relative mt-8 space-y-6">
+              <form onSubmit={handleSubmit} className="relative mt-8 space-y-5">
                 {/* Honeypot: hidden from people, bots fill it in */}
                 <input
                   type="text"
@@ -195,66 +133,63 @@ function AffiliatePage() {
                   aria-hidden="true"
                   className="absolute -left-[9999px] h-0 w-0 opacity-0"
                 />
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <label className="block">
-                    <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
-                      First Name{" "}
-                      <span className="text-red-500 font-sans">*</span>
+                    <span className="field-label">
+                      First Name<span className="req" aria-hidden>*</span>
                     </span>
                     <input
                       name="firstName"
                       maxLength={100}
                       required
+                      autoComplete="given-name"
                       placeholder="First name here"
-                      className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition"
+                      className="field-input"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
-                      Last Name{" "}
-                      <span className="text-red-500 font-sans">*</span>
+                    <span className="field-label">
+                      Last Name<span className="req" aria-hidden>*</span>
                     </span>
                     <input
                       name="lastName"
                       maxLength={100}
                       required
+                      autoComplete="family-name"
                       placeholder="Last name here"
-                      className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition"
+                      className="field-input"
                     />
                   </label>
                 </div>
-
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <label className="block">
-                    <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
-                      Email Address{" "}
-                      <span className="text-red-500 font-sans">*</span>
+                    <span className="field-label">
+                      Email Address<span className="req" aria-hidden>*</span>
                     </span>
                     <input
                       name="email"
                       maxLength={200}
                       type="email"
                       required
+                      autoComplete="email"
                       placeholder="Add email"
-                      className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition"
+                      className="field-input"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                      Phone
-                    </span>
+                    <span className="field-label">Phone</span>
                     <input
                       name="phone"
                       maxLength={50}
+                      autoComplete="tel"
                       placeholder="Phone Number"
-                      className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition"
+                      className="field-input"
                     />
                   </label>
                 </div>
-
                 <label className="block">
-                  <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1">
-                    Note <span className="text-red-500 font-sans">*</span>
+                  <span className="field-label">
+                    Note<span className="req" aria-hidden>*</span>
                   </span>
                   <textarea
                     name="note"
@@ -262,19 +197,13 @@ function AffiliatePage() {
                     required
                     rows={5}
                     placeholder="Tell us about yourself and your audience..."
-                    className="mt-2 w-full rounded-lg bg-background border border-white/10 px-4 py-3 text-white placeholder-muted-foreground/60 focus:outline-none focus:border-gold transition resize-y"
+                    className="field-input"
                   />
                 </label>
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="inline-flex items-center justify-center rounded-lg bg-gold text-gold-foreground px-8 py-3.5 font-semibold tracking-wider hover:bg-gold/90 hover:scale-[1.02] active:scale-95 transition disabled:opacity-60 disabled:pointer-events-none uppercase text-sm cursor-pointer"
-                  >
-                    {sending ? "Applying…" : "Apply Now"}
-                  </button>
-                </div>
+                <button type="submit" disabled={sending} className="btn btn-primary btn-lg w-full sm:w-auto">
+                  <Send className="size-4" aria-hidden />
+                  {sending ? "Applying…" : "Apply Now"}
+                </button>
               </form>
             </div>
           </Reveal>
