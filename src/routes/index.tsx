@@ -12,15 +12,26 @@ import { StatsBand } from "@/components/StatsBand";
 import { tours } from "@/data/tours";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead({
+  head: () => {
+    const seo = pageHead({
       path: "/",
       type: "website",
       title: "Golden Tour Guide - Award’s: Travelers’ Choice Agency",
       description:
         "Embark on unforgettable adventures with Golden Tour Guide. Book your guided tours now and turn your travel dreams into reality.",
-    }),
-  }),
+    });
+    return {
+      ...seo,
+      meta: [
+        ...seo.meta,
+        // ChatGPT business profile verification (homepage only).
+        {
+          name: "business-profile-verification",
+          content: "Yk4C-P4VhYeWk-mBE-X_Im98LxLwsNi_b9w_XAS0qZw",
+        },
+      ],
+    };
+  },
   component: HomePage,
 });
 
